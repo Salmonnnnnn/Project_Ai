@@ -3423,6 +3423,290 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
         </div>
     </div>
 
+    <!-- ================================================================= -->
+    <!-- 📡 SOCIAL HUB — หาทำไปเรื่อย | thedailyfindz.ai                   -->
+    <!-- ================================================================= -->
+    <div class="white-card" id="socialHubPanel" style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:16px;padding:20px;margin-bottom:16px;color:var(--text-main);box-shadow:var(--shadow-card)">
+        <!-- Header & Action Row -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;border-bottom:1px solid var(--border-soft);padding-bottom:12px">
+            <div style="max-width:760px">
+                <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.35);border-radius:99px;padding:3px 10px;color:#0284c7;font-size:0.75rem;font-weight:800;margin-bottom:6px">
+                    📡 OFFICIAL SOCIAL APIS • LIVE METRICS & PUBLISHER
+                </div>
+                <h2 style="font-size:1.35rem;font-weight:900;color:var(--text-main);margin:0 0 4px 0;letter-spacing:-0.3px;display:flex;align-items:center;gap:8px">
+                    <span>📡</span> Social Hub — หาทำไปเรื่อย | thedailyfindz.ai
+                </h2>
+                <div style="font-size:0.82rem;color:var(--text-sub);line-height:1.4">
+                    ศูนย์ควบคุมโซเชียลมีเดียทางการ: ดึงยอดผู้ติดตาม/ยอดวิวแบบเรียลไทม์จาก YouTube Data API v3, Meta Graph API v21.0 (IG & FB) และ TikTok API v2 พร้อมระบบโพสต์คลิปอัตโนมัติ 2 ขั้นตอน (Safe 2-Step Gate)
+                </div>
+                <div style="margin-top:6px">
+                    <a href="docs/SOCIAL_API_SETUP.md" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:800;color:#0284c7;text-decoration:none;background:var(--bg-sub);border:1px solid var(--border-col);padding:4px 10px;border-radius:6px">
+                        <span>📖 อ่านคู่มือวิธีเชื่อมต่อและขอคีย์ API ใน docs/SOCIAL_API_SETUP.md</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+                <button type="button" id="btnRefreshSocialStats" class="cozy-btn" onclick="loadSocialHubStats(true)" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;border:none;font-weight:800;font-size:0.82rem;padding:8px 16px;border-radius:8px;box-shadow:0 3px 10px rgba(2,132,199,0.25);display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+                    🔄 รีเฟรชยอดจริง
+                </button>
+                <div style="font-size:0.72rem;color:var(--text-sub)">
+                    อัปเดตล่าสุด: <strong id="socialHubUpdatedAt" style="color:var(--text-main)">ยังไม่ได้โหลด</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. 4 Platform Stat Cards Grid -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px">
+            <!-- YouTube Stat Card -->
+            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #ef4444;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                        <strong style="color:#ef4444;font-size:0.9rem;display:flex;align-items:center;gap:6px">🔴 YouTube</strong>
+                        <span class="pill" id="socialBadge_youtube" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    </div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_youtube">@thedailyfindz.ai</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">ผู้ติดตาม</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_youtube">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">ยอดวิวรวม</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_youtube">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">วิดีโอ</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_youtube">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="socialStatusNote_youtube" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+            </div>
+
+            <!-- Instagram Stat Card -->
+            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #ec4899;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                        <strong style="color:#ec4899;font-size:0.9rem;display:flex;align-items:center;gap:6px">📸 Instagram</strong>
+                        <span class="pill" id="socialBadge_instagram" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    </div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_instagram">thedailyfindz.ai</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_instagram">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Reach/Views</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_instagram">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">โพสต์/Reels</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_instagram">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="socialStatusNote_instagram" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+            </div>
+
+            <!-- Facebook Stat Card -->
+            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #3b82f6;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                        <strong style="color:#3b82f6;font-size:0.9rem;display:flex;align-items:center;gap:6px">📘 Facebook Page</strong>
+                        <span class="pill" id="socialBadge_facebook" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    </div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_facebook">หาทำไปเรื่อย</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_facebook">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">ยอดวิวรวม</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_facebook">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">โพสต์รวม</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_facebook">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="socialStatusNote_facebook" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+            </div>
+
+            <!-- TikTok Stat Card -->
+            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #14b8a6;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                        <strong style="color:#14b8a6;font-size:0.9rem;display:flex;align-items:center;gap:6px">🎵 TikTok</strong>
+                        <span class="pill" id="socialBadge_tiktok" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    </div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_tiktok">@thedailyfindz.ai</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_tiktok">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Likes สะสม</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_tiktok">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">วิดีโอ</div>
+                            <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_tiktok">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="socialStatusNote_tiktok" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+            </div>
+        </div>
+
+        <!-- 2. Auto-Post Form Card -->
+        <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
+                <div>
+                    <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
+                        🚀 ระบบโพสต์คลิปวิดีโออัตโนมัติ (Autonomous Cross-Platform Video Publisher)
+                    </strong>
+                    <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px">
+                        เลือกไฟล์วิดีโอที่เรนเดอร์เสร็จแล้วจากโฟลเดอร์ outbox แล้วกระจายโพสต์ลงโซเชียลมีเดียด้วยระบบตรวจสอบความถูกต้อง 2 ขั้นตอน
+                    </div>
+                </div>
+                <span class="pill" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);font-weight:800;font-size:0.75rem">
+                    🔒 Safe 2-Step Gate
+                </span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr;gap:12px">
+                <!-- Video Select Row -->
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                        <label for="socialHubVideoSelect" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
+                            🎬 เลือกไฟล์วิดีโอจากโฟลเดอร์ outbox (media/outbox/):
+                        </label>
+                        <button type="button" class="cozy-btn" onclick="loadSocialHubOutbox()" style="font-size:0.72rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col);color:var(--text-main)">
+                            🔄 รีเฟรชไฟล์ outbox
+                        </button>
+                    </div>
+                    <select id="socialHubVideoSelect" class="input-clean" style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem">
+                        <option value="">-- กำลังสแกนไฟล์ใน media/outbox/ --</option>
+                    </select>
+                    <div style="font-size:0.71rem;color:var(--text-sub);margin-top:3px">
+                        💡 วางไฟล์วิดีโอ .mp4 หรือ .mov ในโฟลเดอร์ <code>media/outbox/</code> (ระบบล็อกให้เข้าถึงเฉพาะโฟลเดอร์นี้เพื่อความปลอดภัย)
+                    </div>
+                </div>
+
+                <!-- Title Input Row with Char Counter -->
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                        <label for="socialHubTitleInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
+                            📝 หัวข้อคลิป / Title:
+                        </label>
+                        <span style="font-size:0.72rem;color:var(--text-sub)">
+                            <span id="socialHubTitleCharCount" style="font-weight:800;color:var(--text-main)">0</span>/100 ตัวอักษร
+                        </span>
+                    </div>
+                    <input type="text" id="socialHubTitleInput" maxlength="100" class="input-clean" placeholder="ระบุหัวข้อคลิป (เช่น 3 เคล็ดลับจัดโต๊ะทำงานสไตล์มินิมอล | thedailyfindz)..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem" oninput="document.getElementById('socialHubTitleCharCount').textContent = this.value.length">
+                </div>
+
+                <!-- Description Input Row -->
+                <div>
+                    <label for="socialHubDescInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:4px">
+                        📄 คำอธิบายคลิป & แฮชแท็ก (Description & Hashtags):
+                    </label>
+                    <textarea id="socialHubDescInput" rows="3" class="input-clean" placeholder="คำอธิบายวิดีโอ แฮชแท็ก #thedailyfindz #หาทำไปเรื่อย และลิงก์สินค้าสำหรับตะกร้า..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem"></textarea>
+                </div>
+
+                <!-- Platforms and Privacy Settings Row -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px">
+                    <!-- Platform Checkboxes -->
+                    <div>
+                        <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
+                            🌐 เลือกแพลตฟอร์มปลายทาง (Platforms):
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px">
+                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_youtube">
+                                <input type="checkbox" id="socialPlat_youtube" value="youtube" disabled>
+                                <span>🔴 YouTube (Shorts/Video)</span>
+                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_youtube"></span>
+                            </label>
+                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_instagram">
+                                <input type="checkbox" id="socialPlat_instagram" value="instagram" disabled>
+                                <span>📸 Instagram Reels</span>
+                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_instagram"></span>
+                            </label>
+                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_facebook">
+                                <input type="checkbox" id="socialPlat_facebook" value="facebook" disabled>
+                                <span>📘 Facebook Page / Reels</span>
+                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_facebook"></span>
+                            </label>
+                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_tiktok">
+                                <input type="checkbox" id="socialPlat_tiktok" value="tiktok" disabled>
+                                <span>🎵 TikTok</span>
+                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_tiktok"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Radios -->
+                    <div>
+                        <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
+                            🔒 ระดับการมองเห็น (Privacy):
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:8px">
+                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
+                                <input type="radio" name="socialPrivacy" value="private" id="socialPrivacyPrivate" checked>
+                                <span>🔒 ส่วนตัว (Private / Self-only — ปลอดภัยสำหรับทดสอบ)</span>
+                            </label>
+                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
+                                <input type="radio" name="socialPrivacy" value="public" id="socialPrivacyPublic">
+                                <span>🌍 สาธารณะ (Public — ผู้ชมทุกคนเห็นได้ทันที)</span>
+                            </label>
+                        </div>
+                        <div style="font-size:0.7rem;color:var(--text-sub);margin-top:10px;line-height:1.4">
+                            ⚠️ <strong>ข้อจำกัด:</strong> IG Reels รองรับเฉพาะโหมดสาธารณะ • TikTok ที่ยังไม่ผ่าน audit โพสต์ได้เฉพาะส่วนตัว (Self-only)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons Row -->
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px">
+                    <button type="button" id="btnSocialPreview" class="cozy-btn gold" onclick="previewSocialPost()" style="font-size:0.86rem;font-weight:800;padding:8px 18px;display:inline-flex;align-items:center;gap:6px">
+                        👀 ตรวจสอบก่อนโพสต์
+                    </button>
+                    <button type="button" id="btnSocialConfirm" class="cozy-btn green" onclick="confirmSocialPost()" disabled style="font-size:0.86rem;font-weight:800;padding:8px 18px;opacity:0.4;cursor:not-allowed;display:inline-flex;align-items:center;gap:6px">
+                        🚀 ยืนยันโพสต์จริง
+                    </button>
+                    <span id="socialPostStatusMsg" style="font-size:0.8rem;color:var(--text-sub);font-weight:600"></span>
+                </div>
+            </div>
+
+            <!-- Preview Box (Step 1 Result) -->
+            <div id="socialHubPreviewBox" style="display:none;background:var(--bg-card);border:1px dashed #f59e0b;border-radius:10px;padding:14px;margin-top:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <strong style="color:#f59e0b;font-size:0.88rem;display:flex;align-items:center;gap:6px">
+                        <span>👀</span> ผลการตรวจสอบความพร้อมก่อนโพสต์ (Pre-flight Validation & Dry Run)
+                    </strong>
+                    <span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.72rem;font-weight:800">Dry-Run OK</span>
+                </div>
+                <div id="socialHubPreviewContent" style="font-size:0.8rem;color:var(--text-main);line-height:1.6"></div>
+            </div>
+
+            <!-- Results Box (Step 2 Result) -->
+            <div id="socialHubResultsBox" style="display:none;background:var(--bg-card);border:1px solid #10b981;border-radius:10px;padding:14px;margin-top:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <strong style="color:#10b981;font-size:0.88rem;display:flex;align-items:center;gap:6px">
+                        <span>📢</span> ผลการส่งโพสต์จริงไปยังเครือข่ายโซเชียล (Live Posting Results)
+                    </strong>
+                    <span class="pill" style="background:#dcfce7;color:#166534;font-size:0.72rem;font-weight:800">Executed</span>
+                </div>
+                <div id="socialHubResultsContent" style="font-size:0.82rem;color:var(--text-main);line-height:1.6"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- 2. YouTube AdSense & Monetization Milestone Strip -->
     <div class="white-card" style="background:#0f172a;border:1px solid rgba(239,68,68,0.35);border-radius:14px;padding:18px 22px;margin-bottom:16px;color:#f8fafc;box-shadow:0 8px 24px rgba(15,23,42,0.2)">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px">
@@ -12579,6 +12863,344 @@ function copyGeneratedStudioScript() {{
     }}
 }}
 
+// =====================================================================
+// 📡 SOCIAL HUB — REAL STATS & CROSS-PLATFORM VIDEO PUBLISHER
+// =====================================================================
+let _socialStatsCache = null;
+let _pendingSocialPost = null;
+
+async function loadSocialHubStats(force = false) {{
+    const btn = document.getElementById('btnRefreshSocialStats');
+    const updateEl = document.getElementById('socialHubUpdatedAt');
+    if (btn) {{
+        btn.disabled = true;
+        btn.textContent = '⏳ กำลังดึงยอด...';
+    }}
+    try {{
+        const url = '/api/social/stats' + (force ? '?force=1' : '');
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        _socialStatsCache = data;
+
+        if (updateEl && data.updated_at) {{
+            const dt = new Date(data.updated_at);
+            updateEl.textContent = dt.toLocaleTimeString('th-TH', {{ hour: '2-digit', minute: '2-digit', second: '2-digit' }});
+        }}
+
+        const platforms = ['youtube', 'instagram', 'facebook', 'tiktok'];
+        platforms.forEach(plat => {{
+            const p = (data.platforms && data.platforms[plat]) ? data.platforms[plat] : {{}};
+            const badge = document.getElementById('socialBadge_' + plat);
+            const handleEl = document.getElementById('socialHandle_' + plat);
+            const followEl = document.getElementById('socialFollowers_' + plat);
+            const viewsEl = document.getElementById('socialViews_' + plat);
+            const postsEl = document.getElementById('socialPosts_' + plat);
+            const noteEl = document.getElementById('socialStatusNote_' + plat);
+            const cb = document.getElementById('socialPlat_' + plat);
+            const hint = document.getElementById('socialPlatHint_' + plat);
+            const lbl = document.getElementById('socialPlatLabel_' + plat);
+
+            if (badge) {{
+                if (p.connected) {{
+                    badge.textContent = '🟢 เชื่อมต่อแล้ว';
+                    badge.style.background = '#dcfce7';
+                    badge.style.color = '#166534';
+                }} else {{
+                    badge.textContent = '⚪ ยังไม่เชื่อมต่อ';
+                    badge.style.background = 'var(--pill-bg, #e2e8f0)';
+                    badge.style.color = 'var(--pill-txt, #64748b)';
+                }}
+            }}
+
+            if (handleEl && p.handle) {{
+                handleEl.textContent = p.handle;
+            }}
+
+            if (followEl) {{
+                followEl.textContent = (p.followers !== null && p.followers !== undefined)
+                    ? Number(p.followers).toLocaleString()
+                    : '-';
+            }}
+            if (viewsEl) {{
+                viewsEl.textContent = (p.views !== null && p.views !== undefined)
+                    ? Number(p.views).toLocaleString()
+                    : '-';
+            }}
+            if (postsEl) {{
+                postsEl.textContent = (p.posts !== null && p.posts !== undefined)
+                    ? Number(p.posts).toLocaleString()
+                    : '-';
+            }}
+
+            if (noteEl) {{
+                if (p.missing_env && p.missing_env.length > 0) {{
+                    noteEl.innerHTML = `<span style="color:#ef4444">⚠️ ขาดคีย์: ${{p.missing_env.join(', ')}}</span>`;
+                }} else if (p.error) {{
+                    noteEl.innerHTML = `<span style="color:#f59e0b">⚠️ ${{p.error}}</span>`;
+                }} else if (p.connected) {{
+                    noteEl.innerHTML = `<span style="color:#10b981">✅ เชื่อมต่อยอดจริงแล้ว ${{p.can_post ? '• พร้อมโพสต์' : '• อ่านยอดได้'}}</span>`;
+                }} else {{
+                    noteEl.innerHTML = `<span style="color:var(--text-sub)">ยังไม่ได้ตั้งค่า API</span>`;
+                }}
+            }}
+
+            if (cb) {{
+                cb.disabled = !p.can_post;
+                if (!p.can_post) {{
+                    cb.checked = false;
+                    if (lbl) {{
+                        lbl.style.opacity = '0.6';
+                        lbl.style.cursor = 'not-allowed';
+                    }}
+                    if (hint) {{
+                        const missing = (p.missing_env && p.missing_env.length) ? p.missing_env.join(', ') : 'ขาดสิทธิ์โพสต์';
+                        hint.textContent = `(ปิดการเลือก: ${{missing}})`;
+                    }}
+                }} else {{
+                    if (lbl) {{
+                        lbl.style.opacity = '1';
+                        lbl.style.cursor = 'pointer';
+                    }}
+                    if (hint) hint.textContent = '(พร้อมโพสต์)';
+                }}
+            }}
+        }});
+    }} catch (err) {{
+        console.error('loadSocialHubStats error:', err);
+        if (updateEl) updateEl.textContent = 'เกิดข้อผิดพลาดในการโหลด';
+    }} finally {{
+        if (btn) {{
+            btn.disabled = false;
+            btn.textContent = '🔄 รีเฟรชยอดจริง';
+        }}
+    }}
+}}
+
+async function loadSocialHubOutbox() {{
+    const sel = document.getElementById('socialHubVideoSelect');
+    if (!sel) return;
+    try {{
+        const res = await fetch('/api/social/outbox');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const videos = data.videos || [];
+        sel.innerHTML = '';
+        if (videos.length === 0) {{
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = '-- ไม่พบไฟล์วิดีโอใน media/outbox/ (กรุณาวางไฟล์ .mp4 หรือ .mov) --';
+            sel.appendChild(opt);
+        }} else {{
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = `-- เลือกวิดีโอจากโฟลเดอร์ outbox (${{videos.length}} ไฟล์) --`;
+            sel.appendChild(defaultOpt);
+            videos.forEach(v => {{
+                const opt = document.createElement('option');
+                opt.value = v.path;
+                opt.textContent = `${{v.name}} (${{Number(v.size_mb).toFixed(1)}} MB)`;
+                sel.appendChild(opt);
+            }});
+        }}
+    }} catch (err) {{
+        console.error('loadSocialHubOutbox error:', err);
+        sel.innerHTML = '<option value="">-- ไม่สามารถโหลดรายชื่อไฟล์ได้ --</option>';
+    }}
+}}
+
+async function previewSocialPost() {{
+    const videoSelect = document.getElementById('socialHubVideoSelect');
+    const titleInput = document.getElementById('socialHubTitleInput');
+    const descInput = document.getElementById('socialHubDescInput');
+    const privacyRadio = document.querySelector('input[name="socialPrivacy"]:checked');
+    const statusMsg = document.getElementById('socialPostStatusMsg');
+    const previewBox = document.getElementById('socialHubPreviewBox');
+    const previewContent = document.getElementById('socialHubPreviewContent');
+    const confirmBtn = document.getElementById('btnSocialConfirm');
+
+    if (statusMsg) statusMsg.textContent = '';
+    if (confirmBtn) {{
+        confirmBtn.disabled = true;
+        confirmBtn.style.opacity = '0.4';
+        confirmBtn.style.cursor = 'not-allowed';
+    }}
+
+    const video_path = videoSelect ? videoSelect.value : '';
+    const title = titleInput ? titleInput.value.trim() : '';
+    const description = descInput ? descInput.value.trim() : '';
+    const privacy = privacyRadio ? privacyRadio.value : 'private';
+
+    const platforms = [];
+    ['youtube', 'instagram', 'facebook', 'tiktok'].forEach(p => {{
+        const cb = document.getElementById('socialPlat_' + p);
+        if (cb && cb.checked) platforms.push(p);
+    }});
+
+    if (!video_path) {{
+        alert('กรุณาเลือกไฟล์วิดีโอจากโฟลเดอร์ outbox');
+        if (videoSelect) videoSelect.focus();
+        return;
+    }}
+    if (!title) {{
+        alert('กรุณาระบุหัวข้อคลิป (Title)');
+        if (titleInput) titleInput.focus();
+        return;
+    }}
+    if (platforms.length === 0) {{
+        alert('กรุณาเลือกอย่างน้อย 1 แพลตฟอร์มที่ต้องการโพสต์');
+        return;
+    }}
+
+    if (statusMsg) statusMsg.textContent = '⏳ กำลังส่งข้อมูลตรวจสอบ (Dry-run pre-flight check)...';
+
+    try {{
+        const payload = {{
+            video_path: video_path,
+            title: title,
+            description: description,
+            platforms: platforms,
+            privacy: privacy,
+            confirm: false
+        }};
+
+        const res = await fetch('/api/social/post', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify(payload)
+        }});
+
+        const data = await res.json();
+        if (!res.ok || data.error) {{
+            const errMsg = data.error || ('เกิดข้อผิดพลาด HTTP ' + res.status);
+            if (statusMsg) statusMsg.innerHTML = `<span style="color:#ef4444">❌ ${{errMsg}}</span>`;
+            alert('ไม่ผ่านการตรวจสอบ: ' + errMsg);
+            return;
+        }}
+
+        _pendingSocialPost = payload;
+
+        if (previewContent && data.preview) {{
+            const p = data.preview;
+            let html = `<div><strong>🎬 ไฟล์:</strong> ${{p.video_name || p.video_path}} (${{p.size_mb ? Number(p.size_mb).toFixed(1) + ' MB' : '-'}})</div>`;
+            html += `<div><strong>📝 หัวข้อ:</strong> ${{p.title}}</div>`;
+            html += `<div><strong>📄 รายละเอียด:</strong> ${{p.description ? p.description.substring(0, 120) + (p.description.length > 120 ? '...' : '') : '(ไม่มี)'}}</div>`;
+            html += `<div><strong>🌐 แพลตฟอร์มที่เลือก:</strong> ${{p.platforms ? p.platforms.join(', ') : '-'}}</div>`;
+            html += `<div><strong>🔒 ระดับการมองเห็น:</strong> ${{p.privacy === 'public' ? '🌍 สาธารณะ (Public)' : '🔒 ส่วนตัว (Private / Self-only)'}}</div>`;
+
+            if (p.platforms && p.platforms.includes('instagram')) {{
+                html += `<div style="margin-top:6px;padding:6px 10px;background:rgba(236,72,153,0.1);border-radius:6px;border-left:3px solid #ec4899;color:var(--text-main);font-size:0.75rem">⚠️ <strong>Instagram Reels:</strong> Meta จะดาวน์โหลดไฟล์ผ่าน URL สาธารณะ ตรวจสอบว่าตั้งค่า SOCIAL_PUBLIC_VIDEO_BASE_URL เรียบร้อยแล้ว</div>`;
+            }}
+            if (p.platforms && p.platforms.includes('tiktok')) {{
+                html += `<div style="margin-top:6px;padding:6px 10px;background:rgba(20,184,166,0.1);border-radius:6px;border-left:3px solid #14b8a6;color:var(--text-main);font-size:0.75rem">ℹ️ <strong>TikTok API:</strong> หากแอปยังไม่ผ่าน audit คลิปจะถูกส่งเป็นโหมดส่วนตัว (Self-only) อัตโนมัติ</div>`;
+            }}
+
+            previewContent.innerHTML = html;
+        }}
+
+        if (previewBox) previewBox.style.display = 'block';
+        if (confirmBtn) {{
+            confirmBtn.disabled = false;
+            confirmBtn.style.opacity = '1';
+            confirmBtn.style.cursor = 'pointer';
+        }}
+        if (statusMsg) statusMsg.innerHTML = '<span style="color:#10b981">✅ ตรวจสอบความถูกต้องเรียบร้อย — กดยืนยันโพสต์จริงเพื่อดำเนินการ</span>';
+    }} catch (err) {{
+        console.error('previewSocialPost error:', err);
+        if (statusMsg) statusMsg.innerHTML = `<span style="color:#ef4444">❌ ${{err.message}}</span>`;
+    }}
+}}
+
+async function confirmSocialPost() {{
+    if (!_pendingSocialPost) {{
+        alert('กรุณากด "ตรวจสอบก่อนโพสต์" ก่อนดำเนินการ');
+        return;
+    }}
+
+    const msg = `⚠️ ยืนยันการโพสต์คลิปวิดีโอไปยังโซเชียลมีเดียจริงผ่าน API ทางการ?\n\n` +
+        `• หัวข้อ: ${{_pendingSocialPost.title}}\n` +
+        `• แพลตฟอร์ม: ${{_pendingSocialPost.platforms.join(', ')}}\n` +
+        `• ระดับการมองเห็น: ${{_pendingSocialPost.privacy}}\n\n` +
+        `ระบบจะทำการอัปโหลดไฟล์วิดีโอไปยังเซิร์ฟเวอร์ของแต่ละแพลตฟอร์มทันที`;
+
+    if (!confirm(msg)) {{
+        return;
+    }}
+
+    const confirmBtn = document.getElementById('btnSocialConfirm');
+    const previewBtn = document.getElementById('btnSocialPreview');
+    const statusMsg = document.getElementById('socialPostStatusMsg');
+    const resultsBox = document.getElementById('socialHubResultsBox');
+    const resultsContent = document.getElementById('socialHubResultsContent');
+
+    if (confirmBtn) {{
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = '🚀 กำลังอัปโหลดคลิป...';
+    }}
+    if (previewBtn) previewBtn.disabled = true;
+    if (statusMsg) statusMsg.textContent = '⏳ ระบบกำลังเชื่อมต่อ API และอัปโหลดวิดีโอ กรุณารอสักครู่...';
+
+    try {{
+        const payload = Object.assign({{}}, _pendingSocialPost, {{ confirm: true }});
+        const res = await fetch('/api/social/post', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify(payload)
+        }});
+
+        const data = await res.json();
+        if (!res.ok || data.error) {{
+            const errMsg = data.error || ('เกิดข้อผิดพลาด HTTP ' + res.status);
+            if (statusMsg) statusMsg.innerHTML = `<span style="color:#ef4444">❌ โพสต์ไม่สำเร็จ: ${{errMsg}}</span>`;
+            alert('เกิดข้อผิดพลาดในการโพสต์: ' + errMsg);
+            return;
+        }}
+
+        if (resultsContent && data.results) {{
+            let html = '<div style="display:flex;flex-direction:column;gap:8px">';
+            Object.keys(data.results).forEach(plat => {{
+                const r = data.results[plat];
+                const platName = plat.toUpperCase();
+                if (r.ok) {{
+                    html += `<div style="padding:8px 12px;background:rgba(16,185,129,0.1);border-radius:8px;border-left:4px solid #10b981">
+                        <strong>🟢 ${{platName}}:</strong> สำเร็จ! 
+                        ${{r.post_id ? `<span style="font-size:0.75rem;color:var(--text-sub)">(ID: ${{r.post_id}})</span>` : ''}}
+                        ${{r.url ? ` • <a href="${{r.url}}" target="_blank" style="color:#0284c7;font-weight:700">เปิดดูโพสต์ ↗</a>` : ''}}
+                        ${{r.status ? `<span style="font-size:0.75rem;color:#10b981"> [${{r.status}}]</span>` : ''}}
+                    </div>`;
+                }} else {{
+                    html += `<div style="padding:8px 12px;background:rgba(239,68,68,0.1);border-radius:8px;border-left:4px solid #ef4444">
+                        <strong>❌ ${{platName}}:</strong> ไม่สำเร็จ - ${{r.error || r.status || 'ข้อผิดพลาดไม่ทราบสาเหตุ'}}
+                    </div>`;
+                }}
+            }});
+            html += '</div>';
+            resultsContent.innerHTML = html;
+        }}
+
+        if (resultsBox) resultsBox.style.display = 'block';
+        if (statusMsg) statusMsg.innerHTML = '<span style="color:#10b981">🎉 ดำเนินการโพสต์เสร็จสิ้นแล้ว! ดูผลลัพธ์ด้านล่าง</span>';
+        _pendingSocialPost = null;
+
+        // Auto reload stats after 2 seconds
+        setTimeout(() => {{
+            loadSocialHubStats(true);
+        }}, 2000);
+
+    }} catch (err) {{
+        console.error('confirmSocialPost error:', err);
+        if (statusMsg) statusMsg.innerHTML = `<span style="color:#ef4444">❌ ${{err.message}}</span>`;
+    }} finally {{
+        if (confirmBtn) {{
+            confirmBtn.disabled = true;
+            confirmBtn.style.opacity = '0.4';
+            confirmBtn.style.cursor = 'not-allowed';
+            confirmBtn.textContent = '🚀 ยืนยันโพสต์จริง';
+        }}
+        if (previewBtn) previewBtn.disabled = false;
+    }}
+}}
+
 function calculateStoreUnitEconomics() {{
     const price = parseFloat(document.getElementById('calcProdPriceInput')?.value || document.getElementById('calcProdPrice')?.value || 29);
     const feePct = parseFloat(document.getElementById('calcGatewayFeeInput')?.value || document.getElementById('calcGatewayFee')?.value || 4.9);
@@ -14744,7 +15366,11 @@ function switchPage(pageId) {{
         }}
     }}
 
-    if (pageId === 'page-meme-studio') generateEnterpriseViralScript();
+    if (pageId === 'page-meme-studio') {{
+        generateEnterpriseViralScript();
+        loadSocialHubStats();
+        loadSocialHubOutbox();
+    }}
     if (pageId === 'page-store-studio') calculateStoreUnitEconomics();
     if (pageId === 'page-tech-studio') selectTechStudioModule(currentTechModuleKey);
     if (pageId === 'page-tokens') initTokenAndSkillPage();
@@ -14764,6 +15390,8 @@ window.addEventListener('load', () => {{
     initRealtimeLogs();
     renderIsometricCompany();
     generateEnterpriseViralScript();
+    loadSocialHubStats();
+    loadSocialHubOutbox();
     calculateStoreUnitEconomics();
     selectTechStudioModule('LIQUIDITY_SCANNER');
     renderMonthlyPnlCalendar();

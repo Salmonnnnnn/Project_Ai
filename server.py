@@ -24,9 +24,22 @@ from engine.github_pusher import GitHubAutoPusher
 from engine.llm_router import MultiLLMRouter
 from engine.mt5_bridge import xm_bridge_hub, check_xauusd_market_status
 from engine.token_economy import TokenEconomyEngine
+from engine.social_hub import SocialHub, SocialHubValidationError
 
 GLOBAL_ROOM = None
 LATEST_REPORT = None
+
+_SOCIAL_HUB = None
+_SOCIAL_HUB_LOCK = threading.Lock()
+
+
+def get_social_hub() -> SocialHub:
+    """Lazily create a single shared SocialHub instance."""
+    global _SOCIAL_HUB
+    with _SOCIAL_HUB_LOCK:
+        if _SOCIAL_HUB is None:
+            _SOCIAL_HUB = SocialHub()
+        return _SOCIAL_HUB
 
 # Autonomous 24/7 background self-learning daemon telemetry and state
 AUTONOMOUS_LEARNING_CONFIG = {
@@ -318,6 +331,21 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             return
 
         path = self.path.split("?")[0]
+        if path in ("/api/social/stats", "/api/social/status", "/api/social/outbox"):
+            try:
+                hub = get_social_hub()
+                if path == "/api/social/stats":
+                    query = self.path.split("?", 1)[1] if "?" in self.path else ""
+                    force = any(part in ("force=1", "force=true") for part in query.split("&"))
+                    self._send_json(hub.get_stats(force=force))
+                elif path == "/api/social/status":
+                    self._send_json(hub.status())
+                else:
+                    self._send_json({"status": "ok", "videos": hub.list_outbox()})
+            except Exception as exc:
+                self._send_json({"error": f"social hub error: {type(exc).__name__}"}, status=500)
+            return
+
         if path in ("/api/free_llm_quota", "/api/free_llm_quota/"):
             econ = getattr(room, "token_economy", None) or TokenEconomyEngine(self.db)
             rep = econ.get_economy_report()
@@ -358,6 +386,26 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             body = {}
 
         path = self.path.split("?")[0]
+        if path == "/api/social/post":
+            if not isinstance(body, dict):
+                self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
+                return
+            try:
+                res = get_social_hub().post_video(
+                    video_path=body.get("video_path"),
+                    title=body.get("title"),
+                    description=body.get("description") or "",
+                    platforms=body.get("platforms"),
+                    privacy=body.get("privacy") or "private",
+                    confirm=body.get("confirm") is True,
+                )
+                self._send_json(res)
+            except SocialHubValidationError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"social hub error: {type(exc).__name__}"}, status=500)
+            return
+
         if path in ("/api/failover_check", "/api/failover_check/", "/api/free_llm_quota", "/api/free_llm_quota/"):
             econ = getattr(room, "token_economy", None) or TokenEconomyEngine(self.db)
             res = econ.check_failover_status(body)

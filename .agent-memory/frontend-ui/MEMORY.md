@@ -519,6 +519,36 @@
     * Regenerated `reports/latest_dashboard.html` (1.2MB).
     * Node check: `node --check /tmp/dash_script_*.js` verified all extracted `<script>` blocks with 0 syntax errors.
 
+- **Social Hub — หาทำไปเรื่อย | thedailyfindz.ai Official API Integration (November 2026)**:
+  - **Panel Component (`#socialHubPanel`)**:
+    * Positioned at the top of YouTube/Meme Studio page (`page-meme-studio`) immediately following the hero banner.
+    * Adapts dynamically to light and dark themes using CSS variables (`--bg-card`, `--bg-sub`, `--border-col`, `--text-main`, `--text-sub`).
+    * Includes direct reference link to `docs/SOCIAL_API_SETUP.md` for API credential setup.
+    * Real-time refresh button (`#btnRefreshSocialStats`) calling `loadSocialHubStats(true)` with loading state and relative timestamp display (`#socialHubUpdatedAt`).
+  - **4 Official Platform Stat Cards**:
+    * YouTube Data API v3 (`🔴 YouTube`): followers/subs (`#socialFollowers_youtube`), total views (`#socialViews_youtube`), video count (`#socialPosts_youtube`), handle `@thedailyfindz.ai` (`#socialHandle_youtube`), connection status badge (`#socialBadge_youtube`), and error/missing env note (`#socialStatusNote_youtube`).
+    * Instagram Graph API (`📸 Instagram`): followers (`#socialFollowers_instagram`), views/reach (`#socialViews_instagram`), media posts (`#socialPosts_instagram`), handle (`#socialHandle_instagram`), and badge (`#socialBadge_instagram`).
+    * Facebook Page (`📘 Facebook Page`): followers (`#socialFollowers_facebook`), views (`#socialViews_facebook`), posts (`#socialPosts_facebook`), page name (`#socialHandle_facebook`), and badge (`#socialBadge_facebook`).
+    * TikTok API v2 (`🎵 TikTok`): followers (`#socialFollowers_tiktok`), likes count (`#socialViews_tiktok`), videos (`#socialPosts_tiktok`), handle (`#socialHandle_tiktok`), and badge (`#socialBadge_tiktok`).
+  - **Autonomous Cross-Platform Video Publisher & 2-Step Gate**:
+    * Outbox Video Selector (`#socialHubVideoSelect`) dynamically populated from `GET /api/social/outbox` with reload button.
+    * Title input (`#socialHubTitleInput`) with live character counter (`#socialHubTitleCharCount` / 100 max chars).
+    * Description textarea (`#socialHubDescInput`) for captions and hashtags.
+    * Platform checkboxes (`#socialPlat_youtube`, `#socialPlat_instagram`, `#socialPlat_facebook`, `#socialPlat_tiktok`): disabled with tooltip and opacity if `can_post` is false.
+    * Privacy radio buttons: 🔒 ส่วนตัว (Private / Self-only) vs. 🌍 สาธารณะ (Public).
+    * 2-Step Gate validation:
+      1. Step 1: `previewSocialPost()` calls `POST /api/social/post` with `confirm: false` (dry-run pre-flight check), displaying formatted preview box (`#socialHubPreviewBox`).
+      2. Step 2: `confirmSocialPost()` unlocks `btnSocialConfirm`, prompts native browser confirmation, then posts with `confirm: true` and renders live results (`#socialHubResultsBox`) with post IDs and clickable URLs.
+  - **JavaScript Engine Functions**:
+    * `loadSocialHubStats(force)`
+    * `loadSocialHubOutbox()`
+    * `previewSocialPost()`
+    * `confirmSocialPost()`
+    * Hooked into `switchPage('page-meme-studio')` and `window.addEventListener('load')`.
+  - **Verification & Rigor**:
+    * Verified Python compilation: `python3 -m py_compile engine/dashboard_generator.py` exited with 0 errors.
+    * Extracted inline `<script>` tags from generated HTML and verified via `node --check` with 0 syntax errors.
+
 
 
 

@@ -1,0 +1,676 @@
+"""
+Social Media Integration Hub — "หาทำไปเรื่อย | thedailyfindz.ai"
+
+Real follower/view stats + video posting via OFFICIAL APIs only:
+- YouTube Data API v3 (stats via API key, upload via OAuth refresh token + resumable upload)
+- Meta Graph API v21.0 (Facebook Page stats/video, Instagram stats/Reels)
+- TikTok API v2 (user info stats, Content Posting API FILE_UPLOAD)
+
+Safety:
+- Missing env -> no network call, platform reported as not connected.
+- post_video() is a dry run unless confirm=True (no network calls in dry run).
+- Video path must resolve inside media/outbox/ (path traversal blocked).
+- Secrets/tokens are never returned, logged or included in error text.
+"""
+import json
+import os
+import re
+import threading
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
+
+import requests
+
+try:
+    from dotenv import load_dotenv
+except Exception:  # pragma: no cover - python-dotenv is in requirements.txt
+    load_dotenv = None
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+if load_dotenv is not None:
+    try:
+        load_dotenv(PROJECT_ROOT / ".env", override=False)
+    except Exception:
+        pass
+
+BRAND_NAME = "หาทำไปเรื่อย | thedailyfindz.ai"
+PLATFORMS = ("youtube", "instagram", "facebook", "tiktok")
+VIDEO_EXTENSIONS = (".mp4", ".mov")
+PRIVACY_OPTIONS = ("private", "unlisted", "public")
+
+GRAPH_VERSION = "v21.0"
+GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_VERSION}"
+GRAPH_VIDEO_BASE = f"https://graph-video.facebook.com/{GRAPH_VERSION}"
+YOUTUBE_CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels"
+GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
+YOUTUBE_UPLOAD_URL = (
+    "https://www.googleapis.com/upload/youtube/v3/videos"
+    "?uploadType=resumable&part=snippet,status"
+)
+TIKTOK_USER_INFO_URL = (
+    "https://open.tiktokapis.com/v2/user/info/"
+    "?fields=display_name,follower_count,likes_count,video_count"
+)
+TIKTOK_INIT_URL = "https://open.tiktokapis.com/v2/post/publish/video/init/"
+
+STATS_TIMEOUT = 10
+UPLOAD_TIMEOUT = 600
+CACHE_TTL_SECONDS = 300
+IG_MAX_POLLS = 30
+IG_POLL_INTERVAL = 5
+YOUTUBE_TITLE_MAX = 100
+TIKTOK_SINGLE_CHUNK_MAX_BYTES = 64 * 1024 * 1024
+DEFAULT_YOUTUBE_HANDLE = "@thedailyfindz.ai"
+
+# Env requirements per platform
+STATS_ENV = {
+    "youtube": ["YOUTUBE_API_KEY"],
+    "instagram": ["META_IG_USER_ID", "META_PAGE_ACCESS_TOKEN"],
+    "facebook": ["META_PAGE_ID", "META_PAGE_ACCESS_TOKEN"],
+    "tiktok": ["TIKTOK_ACCESS_TOKEN"],
+}
+POST_ENV = {
+    "youtube": ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"],
+    "instagram": ["META_IG_USER_ID", "META_PAGE_ACCESS_TOKEN", "SOCIAL_PUBLIC_VIDEO_BASE_URL"],
+    "facebook": ["META_PAGE_ID", "META_PAGE_ACCESS_TOKEN"],
+    "tiktok": ["TIKTOK_ACCESS_TOKEN"],
+}
+SECRET_ENV = (
+    "YOUTUBE_API_KEY",
+    "YOUTUBE_CLIENT_SECRET",
+    "YOUTUBE_REFRESH_TOKEN",
+    "META_PAGE_ACCESS_TOKEN",
+    "TIKTOK_ACCESS_TOKEN",
+)
+
+IG_PUBLIC_URL_ERROR = (
+    "Instagram Reels ต้องใช้ลิงก์วิดีโอสาธารณะ (public URL) ที่ Meta ดาวน์โหลดได้ — "
+    "กรุณาตั้งค่า SOCIAL_PUBLIC_VIDEO_BASE_URL ใน .env (เช่น https://cdn.example.com/outbox) "
+    "แล้วอัปโหลดไฟล์วิดีโอชื่อเดียวกันไว้ที่ URL นั้นก่อนโพสต์"
+)
+IG_PRIVATE_ERROR = (
+    "Instagram Reels ไม่รองรับการโพสต์แบบส่วนตัว — เลือก privacy=public หากต้องการโพสต์ลง Instagram"
+)
+TIKTOK_AUDIT_NOTE = (
+    "แอป TikTok ที่ยังไม่ผ่าน audit โพสต์ได้เฉพาะ privacy SELF_ONLY (ส่วนตัว) เท่านั้น; "
+    "TikTok ประมวลผลวิดีโอแบบ async — ตรวจสอบสถานะในแอป TikTok"
+)
+
+_SECRET_QUERY_RE = re.compile(
+    r"((?:key|access_token|refresh_token|client_secret|token|code)=)[^&\s\"']+",
+    re.IGNORECASE,
+)
+_BEARER_RE = re.compile(r"(Bearer\s+)[A-Za-z0-9\-\._~\+/=]+", re.IGNORECASE)
+
+
+class SocialHubValidationError(ValueError):
+    """Raised for invalid post_video() input (maps to HTTP 400)."""
+
+
+class SocialAPIError(Exception):
+    """Raised for API/network failures (message is sanitized before exposing)."""
+
+
+def _utc_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _to_int(value):
+    try:
+        if value is None or value == "":
+            return None
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+class SocialHub:
+    def __init__(self, session=None, env: dict = None, base_dir=None,
+                 sleep_fn=None, clock=None, cache_ttl: int = CACHE_TTL_SECONDS,
+                 ig_max_polls: int = IG_MAX_POLLS, ig_poll_interval: float = IG_POLL_INTERVAL):
+        self.session = session if session is not None else requests.Session()
+        # When env is given (tests), it is used exclusively; otherwise os.environ (live, after load_dotenv).
+        self._env_override = dict(env) if env is not None else None
+        self.base_dir = Path(base_dir).resolve() if base_dir else PROJECT_ROOT
+        self.outbox_dir = self.base_dir / "media" / "outbox"
+        self.log_path = self.base_dir / "data" / "social_post_log.jsonl"
+        self.sleep_fn = sleep_fn if sleep_fn is not None else time.sleep
+        self.clock = clock if clock is not None else time.time
+        self.cache_ttl = cache_ttl
+        self.ig_max_polls = ig_max_polls
+        self.ig_poll_interval = ig_poll_interval
+        self._cache = None
+        self._cache_ts = 0.0
+        self._lock = threading.Lock()
+        self._log_lock = threading.Lock()
+        self._runtime_secrets = set()
+
+    # ------------------------------------------------------------------ helpers
+    def _env(self, name: str) -> str:
+        if self._env_override is not None:
+            val = self._env_override.get(name, "")
+        else:
+            val = os.environ.get(name, "")
+        return (val or "").strip()
+
+    def _missing(self, names) -> list:
+        return [n for n in names if not self._env(n)]
+
+    def _sanitize(self, text) -> str:
+        msg = str(text or "")
+        secrets = {self._env(n) for n in SECRET_ENV} | set(self._runtime_secrets)
+        for s in secrets:
+            if s and len(s) >= 4:
+                msg = msg.replace(s, "***")
+        msg = _SECRET_QUERY_RE.sub(r"\1***", msg)
+        msg = _BEARER_RE.sub(r"\1***", msg)
+        msg = msg.replace("\n", " ").strip()
+        return msg[:300]
+
+    @staticmethod
+    def _api_error_message(resp) -> str:
+        status = getattr(resp, "status_code", "?")
+        detail = ""
+        try:
+            data = resp.json()
+            err = data.get("error") if isinstance(data, dict) else None
+            if isinstance(err, dict):
+                detail = err.get("message") or err.get("code") or ""
+            elif isinstance(err, str):
+                detail = data.get("error_description") or err
+        except Exception:
+            detail = ""
+        return f"HTTP {status}" + (f": {detail}" if detail else "")
+
+    def _check(self, resp):
+        """Return parsed JSON or raise SocialAPIError on HTTP/API failure."""
+        status = getattr(resp, "status_code", 0) or 0
+        if status >= 400:
+            raise SocialAPIError(self._api_error_message(resp))
+        try:
+            data = resp.json()
+        except Exception:
+            data = {}
+        return data if isinstance(data, dict) else {}
+
+    @staticmethod
+    def _empty_platform(handle=None) -> dict:
+        return {
+            "connected": False,
+            "handle": handle,
+            "followers": None,
+            "views": None,
+            "posts": None,
+            "error": None,
+            "missing_env": [],
+            "can_post": False,
+        }
+
+    # ------------------------------------------------------------------ status
+    def status(self) -> dict:
+        platforms = {}
+        for p in PLATFORMS:
+            ms = self._missing(STATS_ENV[p])
+            mp = self._missing(POST_ENV[p])
+            platforms[p] = {
+                "stats_configured": not ms,
+                "post_configured": not mp,
+                "missing_stats_env": ms,
+                "missing_post_env": mp,
+            }
+        return {
+            "brand": BRAND_NAME,
+            "platforms": platforms,
+            "outbox_dir": "media/outbox",
+            "public_video_base_url_set": bool(self._env("SOCIAL_PUBLIC_VIDEO_BASE_URL")),
+        }
+
+    # ------------------------------------------------------------------ stats
+    def get_stats(self, force: bool = False) -> dict:
+        with self._lock:
+            now = self.clock()
+            if not force and self._cache is not None and (now - self._cache_ts) < self.cache_ttl:
+                return self._cache
+            result = {
+                "updated_at": _utc_iso(),
+                "brand": BRAND_NAME,
+                "platforms": {
+                    "youtube": self._platform_stats("youtube", self._youtube_stats),
+                    "instagram": self._platform_stats("instagram", self._instagram_stats),
+                    "facebook": self._platform_stats("facebook", self._facebook_stats),
+                    "tiktok": self._platform_stats("tiktok", self._tiktok_stats),
+                },
+            }
+            self._cache = result
+            self._cache_ts = now
+            return result
+
+    def _platform_stats(self, platform: str, fetcher) -> dict:
+        p = self._empty_platform()
+        if platform == "youtube":
+            p["handle"] = self._env("YOUTUBE_CHANNEL_HANDLE") or DEFAULT_YOUTUBE_HANDLE
+        p["can_post"] = not self._missing(POST_ENV[platform])
+        missing = self._missing(STATS_ENV[platform])
+        if missing:
+            p["missing_env"] = missing
+            return p
+        try:
+            p.update(fetcher())
+            p["connected"] = True
+        except Exception as exc:
+            p["connected"] = False
+            p["error"] = self._sanitize(exc)
+        return p
+
+    def _youtube_stats(self) -> dict:
+        handle = self._env("YOUTUBE_CHANNEL_HANDLE") or DEFAULT_YOUTUBE_HANDLE
+        resp = self.session.get(
+            YOUTUBE_CHANNELS_URL,
+            params={"part": "statistics,snippet", "forHandle": handle, "key": self._env("YOUTUBE_API_KEY")},
+            timeout=STATS_TIMEOUT,
+        )
+        data = self._check(resp)
+        items = data.get("items") or []
+        if not items:
+            raise SocialAPIError(f"ไม่พบช่อง YouTube สำหรับ handle {handle}")
+        item = items[0]
+        stats = item.get("statistics", {}) or {}
+        snippet = item.get("snippet", {}) or {}
+        return {
+            "handle": snippet.get("customUrl") or handle,
+            "followers": _to_int(stats.get("subscriberCount")),
+            "views": _to_int(stats.get("viewCount")),
+            "posts": _to_int(stats.get("videoCount")),
+        }
+
+    def _facebook_stats(self) -> dict:
+        resp = self.session.get(
+            f"{GRAPH_BASE}/{self._env('META_PAGE_ID')}",
+            params={"fields": "name,followers_count,fan_count", "access_token": self._env("META_PAGE_ACCESS_TOKEN")},
+            timeout=STATS_TIMEOUT,
+        )
+        data = self._check(resp)
+        followers = _to_int(data.get("followers_count"))
+        if followers is None:
+            followers = _to_int(data.get("fan_count"))
+        return {"handle": data.get("name"), "followers": followers, "views": None, "posts": None}
+
+    def _instagram_stats(self) -> dict:
+        resp = self.session.get(
+            f"{GRAPH_BASE}/{self._env('META_IG_USER_ID')}",
+            params={"fields": "username,followers_count,media_count", "access_token": self._env("META_PAGE_ACCESS_TOKEN")},
+            timeout=STATS_TIMEOUT,
+        )
+        data = self._check(resp)
+        username = data.get("username")
+        return {
+            "handle": f"@{username}" if username else None,
+            "followers": _to_int(data.get("followers_count")),
+            "views": None,
+            "posts": _to_int(data.get("media_count")),
+        }
+
+    def _tiktok_stats(self) -> dict:
+        resp = self.session.get(
+            TIKTOK_USER_INFO_URL,
+            headers={"Authorization": f"Bearer {self._env('TIKTOK_ACCESS_TOKEN')}"},
+            timeout=STATS_TIMEOUT,
+        )
+        data = self._check(resp)
+        err = data.get("error") or {}
+        if isinstance(err, dict) and err.get("code") not in (None, "", "ok"):
+            raise SocialAPIError(f"TikTok: {err.get('message') or err.get('code')}")
+        user = (data.get("data") or {}).get("user") or {}
+        return {
+            "handle": user.get("display_name"),
+            "followers": _to_int(user.get("follower_count")),
+            "views": None,
+            "posts": _to_int(user.get("video_count")),
+            "likes": _to_int(user.get("likes_count")),
+        }
+
+    # ------------------------------------------------------------------ outbox
+    def _ensure_outbox(self):
+        self.outbox_dir.mkdir(parents=True, exist_ok=True)
+        keep = self.outbox_dir / ".gitkeep"
+        if not keep.exists():
+            try:
+                keep.touch()
+            except OSError:
+                pass
+
+    def list_outbox(self) -> list:
+        self._ensure_outbox()
+        items = []
+        for f in sorted(self.outbox_dir.iterdir()):
+            if f.is_file() and f.suffix.lower() in VIDEO_EXTENSIONS:
+                items.append({
+                    "name": f.name,
+                    "path": f"media/outbox/{f.name}",
+                    "size_mb": round(f.stat().st_size / (1024 * 1024), 2),
+                })
+        return items
+
+    def _resolve_video(self, video_path) -> Path:
+        if not video_path or not isinstance(video_path, str):
+            raise SocialHubValidationError("ต้องระบุ video_path")
+        self._ensure_outbox()
+        outbox = self.outbox_dir.resolve()
+        p = Path(video_path)
+        if p.is_absolute():
+            candidate = p
+        elif p.parts[:2] == ("media", "outbox"):
+            candidate = self.base_dir / p
+        else:
+            candidate = outbox / p
+        resolved = candidate.resolve()
+        if resolved == outbox or outbox not in resolved.parents:
+            raise SocialHubValidationError("video_path ต้องอยู่ในโฟลเดอร์ media/outbox/ เท่านั้น")
+        if resolved.suffix.lower() not in VIDEO_EXTENSIONS:
+            raise SocialHubValidationError("รองรับเฉพาะไฟล์ .mp4 หรือ .mov")
+        if not resolved.is_file():
+            raise SocialHubValidationError(f"ไม่พบไฟล์วิดีโอ: {resolved.name}")
+        return resolved
+
+    @staticmethod
+    def _normalize_platforms(platforms) -> list:
+        if isinstance(platforms, str):
+            platforms = [x for x in platforms.split(",")]
+        if not isinstance(platforms, (list, tuple)) or not platforms:
+            raise SocialHubValidationError("ต้องเลือกอย่างน้อย 1 แพลตฟอร์ม (youtube, instagram, facebook, tiktok)")
+        out = []
+        for item in platforms:
+            name = str(item).strip().lower()
+            if name not in PLATFORMS:
+                raise SocialHubValidationError(f"แพลตฟอร์มไม่ถูกต้อง: {name}")
+            if name not in out:
+                out.append(name)
+        return out
+
+    @staticmethod
+    def _content_type(path: Path) -> str:
+        return "video/quicktime" if path.suffix.lower() == ".mov" else "video/mp4"
+
+    @staticmethod
+    def _caption(title: str, description: str) -> str:
+        return f"{title}\n\n{description}".strip() if description else title
+
+    @staticmethod
+    def _platform_privacy(platform: str, privacy: str) -> str:
+        if platform == "youtube":
+            return privacy
+        if platform == "tiktok":
+            return "PUBLIC_TO_EVERYONE" if privacy == "public" else "SELF_ONLY"
+        if platform == "facebook":
+            return "published" if privacy == "public" else "unpublished"
+        return "public (Reels)" if privacy == "public" else "not supported"
+
+    # ------------------------------------------------------------------ posting
+    def post_video(self, video_path, title, description="", platforms=None,
+                   privacy="private", confirm=False) -> dict:
+        path = self._resolve_video(video_path)
+        plats = self._normalize_platforms(platforms)
+        title = (title or "").strip() if isinstance(title, str) else ""
+        if not title:
+            raise SocialHubValidationError("ต้องระบุ title")
+        if "youtube" in plats and len(title) > YOUTUBE_TITLE_MAX:
+            raise SocialHubValidationError(f"YouTube title ต้องยาวไม่เกิน {YOUTUBE_TITLE_MAX} ตัวอักษร")
+        description = description if isinstance(description, str) else ""
+        privacy = (privacy or "private").strip().lower() if isinstance(privacy, str) else "private"
+        if privacy not in PRIVACY_OPTIONS:
+            raise SocialHubValidationError("privacy ต้องเป็น private, unlisted หรือ public")
+
+        size = path.stat().st_size
+        if confirm is not True:
+            warnings = []
+            if "tiktok" in plats:
+                warnings.append(TIKTOK_AUDIT_NOTE)
+            if "instagram" in plats:
+                if not self._env("SOCIAL_PUBLIC_VIDEO_BASE_URL"):
+                    warnings.append(IG_PUBLIC_URL_ERROR)
+                if privacy != "public":
+                    warnings.append(IG_PRIVATE_ERROR)
+            return {
+                "dry_run": True,
+                "preview": {
+                    "video": f"media/outbox/{path.name}",
+                    "size_mb": round(size / (1024 * 1024), 2),
+                    "title": title,
+                    "description": description,
+                    "platforms": plats,
+                    "privacy": privacy,
+                    "platform_privacy": {p: self._platform_privacy(p, privacy) for p in plats},
+                    "missing_env": {p: self._missing(POST_ENV[p]) for p in plats},
+                    "warnings": warnings,
+                    "message": "ยังไม่ได้โพสต์จริง — ส่ง confirm=true เพื่อโพสต์",
+                },
+            }
+
+        handlers = {
+            "youtube": self._post_youtube,
+            "instagram": self._post_instagram,
+            "facebook": self._post_facebook,
+            "tiktok": self._post_tiktok,
+        }
+        results = {}
+        for p in plats:
+            res = {"ok": False, "post_id": None, "url": None, "status": "failed", "error": None}
+            missing = self._missing(POST_ENV[p])
+            if p == "instagram" and "SOCIAL_PUBLIC_VIDEO_BASE_URL" in missing:
+                res["error"] = IG_PUBLIC_URL_ERROR
+            elif missing:
+                res["status"] = "not_configured"
+                res["error"] = "ยังไม่ได้ตั้งค่า env: " + ", ".join(missing)
+            else:
+                try:
+                    res.update(handlers[p](path, title, description, privacy, size))
+                except Exception as exc:
+                    res.update({"ok": False, "status": "failed", "error": self._sanitize(exc)})
+            if res.get("error"):
+                res["error"] = self._sanitize(res["error"])
+            results[p] = res
+            self._log_attempt(p, path, title, privacy, res)
+        return {"dry_run": False, "results": results}
+
+    def _log_attempt(self, platform, path, title, privacy, res):
+        entry = {
+            "ts": _utc_iso(),
+            "platform": platform,
+            "video": path.name,
+            "title": title,
+            "privacy": privacy,
+            "ok": bool(res.get("ok")),
+            "post_id": res.get("post_id"),
+            "url": res.get("url"),
+            "status": res.get("status"),
+            "error": res.get("error"),
+        }
+        try:
+            with self._log_lock:
+                self.log_path.parent.mkdir(parents=True, exist_ok=True)
+                with open(self.log_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+
+    # --- YouTube
+    def _youtube_access_token(self) -> str:
+        resp = self.session.post(
+            GOOGLE_TOKEN_URL,
+            data={
+                "client_id": self._env("YOUTUBE_CLIENT_ID"),
+                "client_secret": self._env("YOUTUBE_CLIENT_SECRET"),
+                "refresh_token": self._env("YOUTUBE_REFRESH_TOKEN"),
+                "grant_type": "refresh_token",
+            },
+            timeout=STATS_TIMEOUT,
+        )
+        data = self._check(resp)
+        token = data.get("access_token")
+        if not token:
+            raise SocialAPIError("YouTube: ไม่ได้รับ access token จาก Google")
+        self._runtime_secrets.add(token)
+        return token
+
+    def _post_youtube(self, path, title, description, privacy, size) -> dict:
+        token = self._youtube_access_token()
+        ctype = self._content_type(path)
+        metadata = {
+            "snippet": {
+                "title": title,
+                "description": description,
+                "tags": ["หาทำไปเรื่อย", "thedailyfindz"],
+                "categoryId": "24",
+            },
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
+        }
+        init = self.session.post(
+            YOUTUBE_UPLOAD_URL,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json; charset=UTF-8",
+                "X-Upload-Content-Type": ctype,
+                "X-Upload-Content-Length": str(size),
+            },
+            json=metadata,
+            timeout=STATS_TIMEOUT * 3,
+        )
+        self._check(init)
+        location = (getattr(init, "headers", {}) or {}).get("Location") or \
+                   (getattr(init, "headers", {}) or {}).get("location")
+        if not location:
+            raise SocialAPIError("YouTube: ไม่ได้รับ upload URL (Location header)")
+        with open(path, "rb") as f:
+            up = self.session.put(
+                location,
+                headers={"Authorization": f"Bearer {token}", "Content-Type": ctype, "Content-Length": str(size)},
+                data=f,
+                timeout=UPLOAD_TIMEOUT,
+            )
+        data = self._check(up)
+        vid = data.get("id")
+        if not vid:
+            raise SocialAPIError("YouTube: อัปโหลดเสร็จแต่ไม่ได้รับ video id")
+        return {"ok": True, "post_id": vid, "url": f"https://youtu.be/{vid}",
+                "status": f"uploaded ({privacy})", "error": None}
+
+    # --- Facebook
+    def _post_facebook(self, path, title, description, privacy, size) -> dict:
+        page_id = self._env("META_PAGE_ID")
+        published = privacy == "public"
+        with open(path, "rb") as f:
+            resp = self.session.post(
+                f"{GRAPH_VIDEO_BASE}/{page_id}/videos",
+                data={
+                    "access_token": self._env("META_PAGE_ACCESS_TOKEN"),
+                    "title": title,
+                    "description": description,
+                    "published": "true" if published else "false",
+                },
+                files={"source": (path.name, f, self._content_type(path))},
+                timeout=UPLOAD_TIMEOUT,
+            )
+        data = self._check(resp)
+        vid = data.get("id")
+        if not vid:
+            raise SocialAPIError("Facebook: ไม่ได้รับ video id")
+        return {"ok": True, "post_id": str(vid), "url": f"https://www.facebook.com/{vid}",
+                "status": "published" if published else "uploaded (unpublished)", "error": None}
+
+    # --- Instagram Reels
+    def _post_instagram(self, path, title, description, privacy, size) -> dict:
+        base_url = self._env("SOCIAL_PUBLIC_VIDEO_BASE_URL")
+        if not base_url:
+            return {"ok": False, "status": "failed", "error": IG_PUBLIC_URL_ERROR}
+        if privacy != "public":
+            return {"ok": False, "status": "skipped", "error": IG_PRIVATE_ERROR}
+        ig_id = self._env("META_IG_USER_ID")
+        token = self._env("META_PAGE_ACCESS_TOKEN")
+        video_url = f"{base_url.rstrip('/')}/{quote(path.name)}"
+        create = self.session.post(
+            f"{GRAPH_BASE}/{ig_id}/media",
+            data={"media_type": "REELS", "video_url": video_url,
+                  "caption": self._caption(title, description), "access_token": token},
+            timeout=STATS_TIMEOUT * 3,
+        )
+        container_id = self._check(create).get("id")
+        if not container_id:
+            raise SocialAPIError("Instagram: ไม่ได้รับ container id")
+        status_code = None
+        for _ in range(self.ig_max_polls):
+            poll = self.session.get(
+                f"{GRAPH_BASE}/{container_id}",
+                params={"fields": "status_code", "access_token": token},
+                timeout=STATS_TIMEOUT,
+            )
+            status_code = self._check(poll).get("status_code")
+            if status_code == "FINISHED":
+                break
+            if status_code in ("ERROR", "EXPIRED"):
+                raise SocialAPIError(f"Instagram: container status {status_code}")
+            self.sleep_fn(self.ig_poll_interval)
+        if status_code != "FINISHED":
+            return {"ok": False, "post_id": str(container_id), "status": "timeout",
+                    "error": "Instagram: ประมวลผลวิดีโอไม่เสร็จภายในเวลาที่กำหนด"}
+        pub = self.session.post(
+            f"{GRAPH_BASE}/{ig_id}/media_publish",
+            data={"creation_id": container_id, "access_token": token},
+            timeout=STATS_TIMEOUT * 3,
+        )
+        media_id = self._check(pub).get("id")
+        if not media_id:
+            raise SocialAPIError("Instagram: ไม่ได้รับ media id หลัง publish")
+        return {"ok": True, "post_id": str(media_id), "url": None, "status": "published", "error": None}
+
+    # --- TikTok
+    def _post_tiktok(self, path, title, description, privacy, size) -> dict:
+        if size > TIKTOK_SINGLE_CHUNK_MAX_BYTES:
+            return {"ok": False, "status": "failed", "note": TIKTOK_AUDIT_NOTE,
+                    "error": "TikTok: ไฟล์ใหญ่เกิน 64MB (รองรับเฉพาะอัปโหลดแบบ chunk เดียว)"}
+        token = self._env("TIKTOK_ACCESS_TOKEN")
+        privacy_level = self._platform_privacy("tiktok", privacy)
+        init = self.session.post(
+            TIKTOK_INIT_URL,
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"},
+            json={
+                "post_info": {
+                    "title": self._caption(title, description)[:2200],
+                    "privacy_level": privacy_level,
+                    "disable_duet": False,
+                    "disable_comment": False,
+                    "disable_stitch": False,
+                },
+                "source_info": {
+                    "source": "FILE_UPLOAD",
+                    "video_size": size,
+                    "chunk_size": size,
+                    "total_chunk_count": 1,
+                },
+            },
+            timeout=STATS_TIMEOUT * 3,
+        )
+        data = self._check(init)
+        err = data.get("error") or {}
+        if isinstance(err, dict) and err.get("code") not in (None, "", "ok"):
+            raise SocialAPIError(f"TikTok: {err.get('message') or err.get('code')}")
+        d = data.get("data") or {}
+        publish_id, upload_url = d.get("publish_id"), d.get("upload_url")
+        if not publish_id or not upload_url:
+            raise SocialAPIError("TikTok: ไม่ได้รับ publish_id/upload_url")
+        with open(path, "rb") as f:
+            up = self.session.put(
+                upload_url,
+                headers={
+                    "Content-Type": self._content_type(path),
+                    "Content-Length": str(size),
+                    "Content-Range": f"bytes 0-{size - 1}/{size}",
+                },
+                data=f,
+                timeout=UPLOAD_TIMEOUT,
+            )
+        self._check(up)
+        return {"ok": True, "post_id": str(publish_id), "url": None,
+                "status": f"processing ({privacy_level})", "error": None, "note": TIKTOK_AUDIT_NOTE}

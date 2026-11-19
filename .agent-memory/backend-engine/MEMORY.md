@@ -330,4 +330,16 @@
 - Fixed `test_xm_bridge_trade_chart_data_and_bot_entries` in `engine/mt5_bridge.py`:
   - Resolved discrepancy in `get_trade_chart_data()` where `demo_equity` used raw initial `self.account_info["equity"]` (`10093.20`) instead of matching the terminal point of `demo_equities` curve (`10340.50` with PnL `$340.50`).
   - Added `is_demo_live = self.is_connected and bool(self.account_info.get("is_demo", False))` guard: when live MT5 EA heartbeat is connected, live broker equity is reflected; in simulated/benchmark mode (when not connected), defaults seamlessly to `10340.50` (`demo_equities[-1]`) and PnL `$340.50`, satisfying the contract for `test_xm_bridge_trade_chart_data_and_bot_entries`.
+- Added Social Media Integration Hub ("หาทำไปเรื่อย | thedailyfindz.ai") & OAuth Setup:
+  - `engine/social_hub.py`: Multi-channel social stats & video posting engine using official APIs:
+    * YouTube Data API v3: channel statistics & OAuth 2.0 resumable video upload.
+    * Meta Graph API v21.0: Facebook Page video posting & Instagram Reels async container creation/polling.
+    * TikTok Content Posting API v2: user info stats & single-chunk FILE_UPLOAD.
+    * Safety & Security: Path traversal prevention (enforced within `media/outbox/`), dry-run preview (`confirm=False`), zero external network calls without configured credentials, and dynamic token redaction/sanitization in logs (`data/social_post_log.jsonl`) and error strings.
+  - `media/outbox/.gitkeep`: Created staging outbox directory for local video files.
+  - `scripts/youtube_oauth_setup.py`: CLI helper generating offline Google consent URL (`youtube.upload`, `youtube.readonly`), running one-shot local callback listener on port 8765, and exchanging authorization code for `YOUTUBE_REFRESH_TOKEN` without writing secrets to persistent logs.
+  - `.env.example`: Added Section 4 with YouTube, Meta Graph, and TikTok credentials.
+  - `server.py`: Integrated singleton `get_social_hub()` and REST endpoints `GET /api/social/status`, `GET /api/social/stats` (`?force=1` cache bypass), `GET /api/social/outbox`, and `POST /api/social/post`.
+  - `tests/test_social_hub.py`: Created test suite covering platform config/status, mocked stats queries, validation and path traversal guards, dry run vs confirmed posting flows, token sanitization, OAuth helper utilities, and server endpoints.
+
 
