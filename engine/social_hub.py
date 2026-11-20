@@ -63,7 +63,9 @@ IG_MAX_POLLS = 30
 IG_POLL_INTERVAL = 5
 YOUTUBE_TITLE_MAX = 100
 TIKTOK_SINGLE_CHUNK_MAX_BYTES = 64 * 1024 * 1024
-DEFAULT_YOUTUBE_HANDLE = "@thedailyfindz.ai"
+DEFAULT_YOUTUBE_HANDLE = "@thedailyfindz"
+DEFAULT_INSTAGRAM_HANDLE = "thedailyfindz.ai"
+DEFAULT_TIKTOK_HANDLE = "thedailyfindz.ai"
 
 # Env requirements per platform
 STATS_ENV = {
@@ -149,6 +151,21 @@ class SocialHub:
         self._runtime_secrets = set()
 
     # ------------------------------------------------------------------ helpers
+    def _reload_dotenv_if_live(self):
+        if self._env_override is None and load_dotenv is not None:
+            try:
+                load_dotenv(self.base_dir / ".env", override=True)
+            except Exception:
+                pass
+
+    def _is_public_sync_enabled(self) -> bool:
+        val = self._env("SOCIAL_PUBLIC_SYNC").lower()
+        if val in ("1", "true", "yes"):
+            return True
+        if val in ("0", "false", "no"):
+            return False
+        return self._env_override is None
+
     def _env(self, name: str) -> str:
         if self._env_override is not None:
             val = self._env_override.get(name, "")
@@ -211,6 +228,7 @@ class SocialHub:
 
     # ------------------------------------------------------------------ status
     def status(self) -> dict:
+        self._reload_dotenv_if_live()
         platforms = {}
         for p in PLATFORMS:
             ms = self._missing(STATS_ENV[p])
@@ -230,6 +248,7 @@ class SocialHub:
 
     # ------------------------------------------------------------------ stats
     def get_stats(self, force: bool = False) -> dict:
+        self._reload_dotenv_if_live()
         with self._lock:
             now = self.clock()
             if not force and self._cache is not None and (now - self._cache_ts) < self.cache_ttl:
@@ -252,15 +271,51 @@ class SocialHub:
         p = self._empty_platform()
         if platform == "youtube":
             p["handle"] = self._env("YOUTUBE_CHANNEL_HANDLE") or DEFAULT_YOUTUBE_HANDLE
+        elif platform == "instagram":
+            h = (self._env("INSTAGRAM_HANDLE") or DEFAULT_INSTAGRAM_HANDLE).lstrip("@")
+            p["handle"] = f"@{h}" if h else None
+        elif platform == "tiktok":
+            h = (self._env("TIKTOK_HANDLE") or DEFAULT_TIKTOK_HANDLE).lstrip("@")
+            p["handle"] = f"@{h}" if h else None
         p["can_post"] = not self._missing(POST_ENV[platform])
         missing = self._missing(STATS_ENV[platform])
+        public_fetchers = {
+            "youtube": self._youtube_public_stats,
+            "instagram": self._instagram_public_stats,
+            "tiktok": self._tiktok_public_stats,
+        }
+        pub_fn = public_fetchers.get(platform)
         if missing:
+            if self._is_public_sync_enabled() and pub_fn is not None:
+                try:
+                    pub_data = pub_fn()
+                    p.update(pub_data)
+                    p["connected"] = True
+                    p["missing_env"] = []
+                    p["mode"] = pub_data.get("mode") or "public_live"
+                    return p
+                except Exception as exc:
+                    p["connected"] = False
+                    p["missing_env"] = missing
+                    p["error"] = self._sanitize(exc)
+                    return p
             p["missing_env"] = missing
             return p
         try:
             p.update(fetcher())
             p["connected"] = True
+            p["mode"] = "official_api"
         except Exception as exc:
+            if self._is_public_sync_enabled() and pub_fn is not None:
+                try:
+                    pub_data = pub_fn()
+                    p.update(pub_data)
+                    p["connected"] = True
+                    p["missing_env"] = []
+                    p["mode"] = pub_data.get("mode") or "public_live"
+                    return p
+                except Exception:
+                    pass
             p["connected"] = False
             p["error"] = self._sanitize(exc)
         return p
@@ -287,16 +342,237 @@ class SocialHub:
         }
 
     def _facebook_stats(self) -> dict:
+        page_id = self._env("META_PAGE_ID")
+        token = self._env("META_PAGE_ACCESS_TOKEN")
         resp = self.session.get(
-            f"{GRAPH_BASE}/{self._env('META_PAGE_ID')}",
-            params={"fields": "name,followers_count,fan_count", "access_token": self._env("META_PAGE_ACCESS_TOKEN")},
+            f"{GRAPH_BASE}/{page_id}",
+            params={
+                "fields": "name,username,link,followers_count,fan_count,published_posts.limit(25){id}",
+                "access_token": token,
+            },
             timeout=STATS_TIMEOUT,
         )
-        data = self._check(resp)
+        if getattr(resp, "status_code", 0) >= 400:
+            resp = self.session.get(
+                f"{GRAPH_BASE}/{page_id}",
+                params={"fields": "name,followers_count,fan_count,access_token", "access_token": token},
+                timeout=STATS_TIMEOUT,
+            )
+            data = self._check(resp)
+            page_token = data.get("access_token")
+            if page_token and self._env_override is None:
+                os.environ["META_PAGE_ACCESS_TOKEN"] = page_token
+        else:
+            data = self._check(resp)
         followers = _to_int(data.get("followers_count"))
         if followers is None:
             followers = _to_int(data.get("fan_count"))
-        return {"handle": data.get("name"), "followers": followers, "views": None, "posts": None}
+        posts = None
+        pub_posts = data.get("published_posts")
+        if isinstance(pub_posts, dict):
+            posts = len(pub_posts.get("data") or [])
+        return {
+            "handle": data.get("name"),
+            "username": data.get("username"),
+            "profile_url": data.get("link") or f"https://www.facebook.com/{page_id}",
+            "followers": followers,
+            "views": None,
+            "posts": posts,
+        }
+
+    @staticmethod
+    def _parse_compact_number(raw: str, default: int = 0) -> int:
+        if not raw:
+            return default
+        s = str(raw).strip().replace(",", "").upper()
+        m = re.match(r"^([0-9]+(?:\.[0-9]+)?)\s*([KMB])?$", s)
+        if not m:
+            digits = re.sub(r"[^0-9]", "", s)
+            return int(digits) if digits else default
+        num = float(m.group(1))
+        suffix = m.group(2)
+        if suffix == "K":
+            num *= 1_000
+        elif suffix == "M":
+            num *= 1_000_000
+        elif suffix == "B":
+            num *= 1_000_000_000
+        return int(round(num))
+
+    def _youtube_public_stats(self) -> dict:
+        handle = self._env("YOUTUBE_CHANNEL_HANDLE") or DEFAULT_YOUTUBE_HANDLE
+        if not handle.startswith("@"):
+            handle = f"@{handle}"
+        candidates = [handle] + (["@thedailyfindz"] if handle != "@thedailyfindz" else [])
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        for h in candidates:
+            resp = self.session.get(f"https://www.youtube.com/{h}", headers=headers, timeout=STATS_TIMEOUT)
+            if getattr(resp, "status_code", 0) != 200:
+                continue
+            html = getattr(resp, "text", "") or ""
+            title = None
+            channel_id = None
+            description = ""
+            m_meta = re.search(
+                r'"channelMetadataRenderer":\{"title":"([^"]+)","description":"([^"]*)",'
+                r'"rssUrl":"[^"]*","externalId":"([^"]+)"',
+                html,
+            )
+            if m_meta:
+                title, description, channel_id = m_meta.group(1), m_meta.group(2), m_meta.group(3)
+            else:
+                m_og = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+                if m_og and m_og.group(1) != "YouTube":
+                    title = m_og.group(1)
+                m_cid = re.search(r'"externalId":"(UC[A-Za-z0-9_-]+)"', html)
+                if m_cid:
+                    channel_id = m_cid.group(1)
+                m_desc = re.search(r'<meta property="og:description" content="([^"]*)"', html)
+                if m_desc:
+                    description = m_desc.group(1)
+            if not title and not channel_id:
+                continue
+            subs = 0
+            m_sub = re.search(
+                r'"subscriberCountText":\{(?:"simpleText"|"accessibility":\{"accessibilityData":\{"label"):"([0-9.,KMB]+)\s+subscriber',
+                html,
+                re.IGNORECASE,
+            ) or re.search(r'([0-9.,KMB]+)\s+subscribers?', html, re.IGNORECASE)
+            if m_sub:
+                subs = self._parse_compact_number(m_sub.group(1), 0)
+            videos = 0
+            m_vid = re.search(
+                r'"videosCountText":\{[^}]*"([0-9.,KMB]+)\s+video',
+                html,
+                re.IGNORECASE,
+            ) or re.search(r'"videoCountText":\{[^}]*"([0-9.,KMB]+)\s+video', html, re.IGNORECASE)
+            if m_vid:
+                videos = self._parse_compact_number(m_vid.group(1), 0)
+            views = 0
+            m_view = re.search(
+                r'"viewCountText":\{[^}]*"([0-9.,KMB]+)\s+view',
+                html,
+                re.IGNORECASE,
+            )
+            if m_view:
+                views = self._parse_compact_number(m_view.group(1), 0)
+            return {
+                "handle": h,
+                "channel_name": title or h,
+                "channel_id": channel_id,
+                "description": description,
+                "profile_url": f"https://www.youtube.com/{h}",
+                "followers": subs,
+                "views": views,
+                "posts": videos,
+            }
+        raise SocialAPIError(f"ไม่พบช่อง YouTube สาธารณะสำหรับ {handle}")
+
+    def _instagram_public_stats(self) -> dict:
+        page_id = self._env("META_PAGE_ID")
+        page_token = self._env("META_PAGE_ACCESS_TOKEN")
+        if page_id and page_token:
+            try:
+                resp = self.session.get(
+                    f"{GRAPH_BASE}/{page_id}",
+                    params={
+                        "fields": "instagram_business_account{id,username,name,followers_count,media_count}",
+                        "access_token": page_token,
+                    },
+                    timeout=STATS_TIMEOUT,
+                )
+                if getattr(resp, "status_code", 0) == 200:
+                    data = resp.json() if hasattr(resp, "json") else {}
+                    ig = data.get("instagram_business_account") if isinstance(data, dict) else None
+                    if isinstance(ig, dict) and ig.get("id"):
+                        if self._env_override is None:
+                            os.environ["META_IG_USER_ID"] = str(ig["id"])
+                        username = ig.get("username") or DEFAULT_INSTAGRAM_HANDLE
+                        return {
+                            "handle": f"@{username.lstrip('@')}",
+                            "channel_name": ig.get("name") or f"@{username.lstrip('@')}",
+                            "profile_url": f"https://www.instagram.com/{username.lstrip('@')}/",
+                            "followers": _to_int(ig.get("followers_count")) or 0,
+                            "views": 0,
+                            "posts": _to_int(ig.get("media_count")) or 0,
+                            "mode": "official_api",
+                        }
+            except Exception:
+                pass
+
+        handle = (self._env("INSTAGRAM_HANDLE") or DEFAULT_INSTAGRAM_HANDLE).lstrip("@")
+        resp = self.session.get(
+            f"https://www.instagram.com/{handle}/",
+            headers={"User-Agent": "facebookexternalhit/1.1"},
+            timeout=STATS_TIMEOUT,
+        )
+        if getattr(resp, "status_code", 0) != 200:
+            raise SocialAPIError(f"ไม่พบโปรไฟล์ Instagram สาธารณะ @{handle}")
+        html = getattr(resp, "text", "") or ""
+        m_title = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+        m_desc = re.search(r'<meta property="og:description" content="([^"]+)"', html)
+        og_title = m_title.group(1) if m_title else ""
+        og_desc = m_desc.group(1) if m_desc else ""
+        if not og_title and not og_desc and handle.lower() not in html.lower():
+            raise SocialAPIError(f"ไม่สามารถอ่านข้อมูล Instagram @{handle}")
+        display_name = og_title.split("(")[0].strip() if "(" in og_title else og_title.split("•")[0].strip()
+        followers = 0
+        posts = 0
+        m_f = re.search(r"([0-9.,KMB]+)\s+Followers", og_desc, re.IGNORECASE)
+        if m_f:
+            followers = self._parse_compact_number(m_f.group(1), 0)
+        m_p = re.search(r"([0-9.,KMB]+)\s+Posts", og_desc, re.IGNORECASE)
+        if m_p:
+            posts = self._parse_compact_number(m_p.group(1), 0)
+        return {
+            "handle": f"@{handle}",
+            "channel_name": display_name or f"@{handle}",
+            "profile_url": f"https://www.instagram.com/{handle}/",
+            "followers": followers,
+            "views": 0,
+            "posts": posts,
+        }
+
+    def _tiktok_public_stats(self) -> dict:
+        handle = (self._env("TIKTOK_HANDLE") or DEFAULT_TIKTOK_HANDLE).lstrip("@")
+        resp = self.session.get(
+            f"https://www.tiktok.com/@{handle}",
+            headers={"User-Agent": "facebookexternalhit/1.1"},
+            timeout=STATS_TIMEOUT,
+        )
+        if getattr(resp, "status_code", 0) != 200:
+            raise SocialAPIError(f"ไม่พบโปรไฟล์ TikTok สาธารณะ @{handle}")
+        html = getattr(resp, "text", "") or ""
+        m_title = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+        m_desc = re.search(r'<meta property="og:description" content="([^"]+)"', html)
+        og_title = m_title.group(1) if m_title else ""
+        og_desc = m_desc.group(1) if m_desc else ""
+        if not og_title and not og_desc and handle.lower() not in html.lower():
+            raise SocialAPIError(f"ไม่สามารถอ่านข้อมูล TikTok @{handle}")
+        display_name = re.sub(r"\s+on\s+TikTok.*$", "", og_title, flags=re.IGNORECASE).strip()
+        followers = 0
+        likes = 0
+        m_f = re.search(r"([0-9.,KMB]+)\s+Followers", og_desc, re.IGNORECASE)
+        if m_f:
+            followers = self._parse_compact_number(m_f.group(1), 0)
+        m_l = re.search(r"([0-9.,KMB]+)\s+Likes", og_desc, re.IGNORECASE)
+        if m_l:
+            likes = self._parse_compact_number(m_l.group(1), 0)
+        return {
+            "handle": f"@{handle}",
+            "channel_name": display_name or f"@{handle}",
+            "profile_url": f"https://www.tiktok.com/@{handle}",
+            "followers": followers,
+            "views": likes,
+            "posts": 0,
+            "likes": likes,
+        }
 
     def _instagram_stats(self) -> dict:
         resp = self.session.get(

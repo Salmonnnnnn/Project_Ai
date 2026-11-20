@@ -519,17 +519,22 @@
     * Regenerated `reports/latest_dashboard.html` (1.2MB).
     * Node check: `node --check /tmp/dash_script_*.js` verified all extracted `<script>` blocks with 0 syntax errors.
 
-- **Social Hub — หาทำไปเรื่อย | thedailyfindz.ai Official API Integration (November 2026)**:
+- **Social Hub — หาทำไปเรื่อย | thedailyfindz.ai Official API & Live Public Profile Sync Integration (November 2026)**:
   - **Panel Component (`#socialHubPanel`)**:
     * Positioned at the top of YouTube/Meme Studio page (`page-meme-studio`) immediately following the hero banner.
     * Adapts dynamically to light and dark themes using CSS variables (`--bg-card`, `--bg-sub`, `--border-col`, `--text-main`, `--text-sub`).
     * Includes direct reference link to `docs/SOCIAL_API_SETUP.md` for API credential setup.
     * Real-time refresh button (`#btnRefreshSocialStats`) calling `loadSocialHubStats(true)` with loading state and relative timestamp display (`#socialHubUpdatedAt`).
-  - **4 Official Platform Stat Cards**:
-    * YouTube Data API v3 (`🔴 YouTube`): followers/subs (`#socialFollowers_youtube`), total views (`#socialViews_youtube`), video count (`#socialPosts_youtube`), handle `@thedailyfindz.ai` (`#socialHandle_youtube`), connection status badge (`#socialBadge_youtube`), and error/missing env note (`#socialStatusNote_youtube`).
-    * Instagram Graph API (`📸 Instagram`): followers (`#socialFollowers_instagram`), views/reach (`#socialViews_instagram`), media posts (`#socialPosts_instagram`), handle (`#socialHandle_instagram`), and badge (`#socialBadge_instagram`).
-    * Facebook Page (`📘 Facebook Page`): followers (`#socialFollowers_facebook`), views (`#socialViews_facebook`), posts (`#socialPosts_facebook`), page name (`#socialHandle_facebook`), and badge (`#socialBadge_facebook`).
-    * TikTok API v2 (`🎵 TikTok`): followers (`#socialFollowers_tiktok`), likes count (`#socialViews_tiktok`), videos (`#socialPosts_tiktok`), handle (`#socialHandle_tiktok`), and badge (`#socialBadge_tiktok`).
+  - **4 Official & Live-Synced Platform Stat Cards**:
+    * YouTube Data API v3 (`🔴 YouTube`): followers/subs (`#socialFollowers_youtube`), total views (`#socialViews_youtube`), video count (`#socialPosts_youtube`), default handle `@thedailyfindz` (`#socialHandle_youtube`), connection status badge (`#socialBadge_youtube`), and status/error note (`#socialStatusNote_youtube`).
+    * Instagram Graph API (`📸 Instagram`): followers (`#socialFollowers_instagram`), views/reach (`#socialViews_instagram`), media posts (`#socialPosts_instagram`), default handle `@thedailyfindz.ai` (`#socialHandle_instagram`), and badge (`#socialBadge_instagram`).
+    * Facebook Page (`📘 Facebook Page`): followers (`#socialFollowers_facebook`), views (`#socialViews_facebook`), posts (`#socialPosts_facebook`), default handle `Thedailyfindz (@thedailyfindz.studio)` (`#socialHandle_facebook`), and badge (`#socialBadge_facebook`).
+    * TikTok API v2 (`🎵 TikTok`): followers (`#socialFollowers_tiktok`), likes count (`#socialViews_tiktok`), videos (`#socialPosts_tiktok`), default handle `@thedailyfindz.ai` (`#socialHandle_tiktok`), and badge (`#socialBadge_tiktok`).
+  - **Connected Profile Links, Badges & Status Note Logic (`loadSocialHubStats(force = false)`)**:
+    * Badge (`#socialBadge_<plat>`): when `p.connected && p.can_post` displays `'🟢 เชื่อมต่อ API + พร้อมโพสต์'`; when `p.connected` (Live Public Profile Sync) displays `'🟢 เชื่อมต่อโปรไฟล์จริงแล้ว'` (`#dcfce7` / `#166534`).
+    * Handle & Clickable Profile Link (`#socialHandle_<plat>`): formats `${p.channel_name} (${p.handle})` when both exist and differ, otherwise `p.handle || p.channel_name`; wraps in `<a href="${p.profile_url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${label} ↗</a>` when `p.profile_url` is present.
+    * Metrics (`#socialFollowers_<plat>`, `#socialViews_<plat>`, `#socialPosts_<plat>`): `viewsEl` checks `p.views ?? p.likes ?? null`; when `p.connected` is true and a metric is `null`/`undefined`, renders `'0'` cleanly instead of `'-'`.
+    * Status Note (`#socialStatusNote_<plat>`): prioritizes `p.connected && p.can_post` (`✅ เชื่อมต่อ Graph/Official API แล้ว • พร้อมดึงยอดและโพสต์อัตโนมัติ`), then `p.connected` (`✅ เชื่อมต่อหน้าโปรไฟล์จริงแล้ว (Live Sync) • ดึงยอดผู้ติดตามสด`), then `p.missing_env`, then `p.error`.
   - **Autonomous Cross-Platform Video Publisher & 2-Step Gate**:
     * Outbox Video Selector (`#socialHubVideoSelect`) dynamically populated from `GET /api/social/outbox` with reload button.
     * Title input (`#socialHubTitleInput`) with live character counter (`#socialHubTitleCharCount` / 100 max chars).
@@ -540,11 +545,11 @@
       1. Step 1: `previewSocialPost()` calls `POST /api/social/post` with `confirm: false` (dry-run pre-flight check), displaying formatted preview box (`#socialHubPreviewBox`).
       2. Step 2: `confirmSocialPost()` unlocks `btnSocialConfirm`, prompts native browser confirmation, then posts with `confirm: true` and renders live results (`#socialHubResultsBox`) with post IDs and clickable URLs.
   - **JavaScript Engine Functions**:
-    * `loadSocialHubStats(force)`
+    * `loadSocialHubStats(force = false)`
     * `loadSocialHubOutbox()`
     * `previewSocialPost()`
     * `confirmSocialPost()`
-    * Hooked into `switchPage('page-meme-studio')` and `window.addEventListener('load')`.
+    * Pre-fetched on initial page load (`window.addEventListener('load', ...)` calling `loadSocialHubStats(false); loadSocialHubOutbox();`) and on `switchPage('page-meme-studio')`.
   - **Verification & Rigor**:
     * Verified Python compilation: `python3 -m py_compile engine/dashboard_generator.py` exited with 0 errors.
     * Extracted inline `<script>` tags from generated HTML and verified via `node --check` with 0 syntax errors.

@@ -7,6 +7,12 @@ import json
 import sqlite3
 from datetime import datetime
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"), override=False)
+except Exception:
+    load_dotenv = None
+
 
 DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "company_hq.db")
 
@@ -1090,6 +1096,12 @@ class CompanyDatabase:
         }
 
     def get_integration_status(self) -> dict:
+        if load_dotenv is not None:
+            try:
+                load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"), override=False)
+            except Exception:
+                pass
+
         def _mask(val: str) -> str:
             v = (val or "").strip()
             if not v or v.startswith("ใส่_") or v.lower() in ("your_key_here", "none"):
@@ -1104,6 +1116,7 @@ class CompanyDatabase:
             ("OPENAI_API_KEY", "OpenAI API (o1 / o3-mini / GPT-4.5)", "AI Brain", "ขับเคลื่อน Dr. Kenji Sato (Quant) และ Elena Rostova (CRO)", "https://platform.openai.com/api-keys"),
             ("ANTHROPIC_API_KEY", "Anthropic Claude 3.7 / Opus Key", "AI Brain", "ขับเคลื่อน Arthur Pendelton (CIO) และ Viktor Kane (Red-Team)", "https://console.anthropic.com/"),
             ("GROQ_API_KEY", "Groq LPU Ultra-Fast Key", "AI Brain", "ขับเคลื่อน Sarah Jenkins (Llama-3.3-70B ความเร็ว 300+ tok/s)", "https://console.groq.com/keys"),
+            ("META_PAGE_ACCESS_TOKEN", "Meta Graph & Social Media Hub (4 Channels)", "Social Media", "เชื่อมต่อ Facebook Page (Thedailyfindz), IG, YouTube, TikTok สด", "https://developers.facebook.com/tools/explorer"),
             ("TELEGRAM_BOT_TOKEN", "Telegram Alert Bot Token", "Notification", "ส่งสัญญาณเตือนเมื่อ CIO สั่ง BUY/SELL หรือชน TP/SL เข้ามือถือ", "https://t.me/BotFather"),
             ("ENABLE_MT5_LIVE", "MetaTrader 5 Live Bridge", "Execution", "เชื่อมต่อพอร์ตจริง MT5 (ตั้งเป็น true เมื่อเปิดโปรแกรม MT5 บนเครื่อง)", "https://www.metatrader5.com/"),
         ]

@@ -1,8 +1,8 @@
 # 🧪 QA & Test Engineer Memory
 
 ## 🎯 Test Suite Status
-- **Last Verified**: 2026-11-19 19:12 UTC+7 (Verification Quality Gate Run by Verification Runner)
-- **Quality Gate Outcome**: **100% GREEN (ALL 62 TESTS PASSED)**
+- **Last Verified**: 2026-11-20 18:00 UTC+7 (Verification Quality Gate Run by Verification Runner)
+- **Quality Gate Outcome**: **100% GREEN (ALL 65 TESTS PASSED)**
 - **Verified Scope**:
   - **Committee & Core Multi-Venture Suite** (`tests/test_committee.py` - 11/11 PASSED):
     - Market data engine multi-TF, historical replay distinct dates & shifts, frontier models & custom model adder.
@@ -10,7 +10,7 @@
     - Isometric visualizer dark/light theme & Obsidian graph, Aurum Isle challenge state calculation.
     - Multi-venture AI town 8 studios & deliverables modal, Obsidian knowledge graph router.
     - `ask-codex` advisor script contract, real venture ledger portfolio commands & integrations.
-  - **Social Media Hub & 4-Platform Broadcast Suite** (`tests/test_social_hub.py` - 25/25 PASSED):
+  - **Social Media Hub & 4-Platform Broadcast Suite** (`tests/test_social_hub.py` - 28/28 PASSED):
     - Channel stats & configuration status for YouTube, Facebook, Instagram, TikTok.
     - Zero network call guarantee when credentials unconfigured.
     - Cache management (300s TTL) and force refresh flag.
@@ -21,6 +21,10 @@
     - API credential masking & error message sanitization.
     - YouTube OAuth consent URL generation and token exchange lifecycle.
     - Server endpoints: `/api/v1/social/status`, `/api/v1/social/outbox`, `/api/v1/social/post`.
+    - **4-Channel Live Profile Sync Extension**:
+      - `test_youtube_public_stats_sync`: Scrapes/syncs channel subscriber and view metrics from public handles when API key absent.
+      - `test_instagram_public_stats_sync`: Fallback public metrics and live URL verification for Instagram profiles.
+      - `test_tiktok_public_stats_sync`: Live profile extraction and follower/likes metrics fallback for TikTok handles.
   - **Free LLM Quota & Failover Suite** (`tests/test_free_llm_quota.py` - 5/5 PASSED):
     - Free LLM providers ceiling, 11-bot quotas & metrics, auto failover/failback simulation.
     - API endpoints `/api/v1/free-llm-quota` & failover checks, backward-compatible economy reporting.
@@ -32,24 +36,26 @@
   - **UI / Frontend & Visual Verification**:
     - `engine/dashboard_generator.py`: Compiled with Python `py_compile` (0 syntax errors, Exit Code: 0).
     - `engine/social_hub.py`: Compiled with Python `py_compile` (0 syntax errors, Exit Code: 0).
+    - `data/database.py`: Compiled with Python `py_compile` (0 syntax errors, Exit Code: 0).
     - `server.py`: Compiled with Python `py_compile` (0 syntax errors, Exit Code: 0).
     - `scripts/youtube_oauth_setup.py`: Compiled with Python `py_compile` (0 syntax errors, Exit Code: 0).
+    - `scripts/check_social_connections.py`: Compiled with Python `py_compile` (0 syntax errors, Exit Code: 0).
     - `tests/test_social_hub.py`: Compiled with Python `py_compile` (0 syntax errors, Exit Code: 0).
-    - `reports/latest_dashboard.html`: Validated HTML structure and inline JavaScript execution syntax (`node --check`, 2 script blocks, 0 syntax errors, Exit Code: 0).
-    - Critical elements audit: `#mt5LivePositionsModal`, `openMt5LivePositionsModal`, `generateEnterpriseViralScript`, `toggleThemeMode`, 0 occurrences of 'ดูตารางบัญชีดิบ'.
+    - `reports/latest_dashboard.html`: Validated HTML structure and inline JavaScript execution syntax (`node --check`, 2 script blocks, 648,373 chars, 0 syntax errors, Exit Code: 0).
+    - Critical elements audit: Live Profile links, `socialBadge_*` status updates, `#mt5LivePositionsModal`, `openMt5LivePositionsModal`, `generateEnterpriseViralScript`, `toggleThemeMode`, 0 occurrences of 'ดูตารางบัญชีดิบ'.
 
 - **Execution Commands & Results**:
-  - `./run_tests.sh`: **11/11 PASSED** (0.64s, Exit Code: 0) — *Target: `tests/test_committee.py`*
-  - `venv/bin/python3 -m pytest tests/test_social_hub.py -v`: **25/25 PASSED** (0.46s, Exit Code: 0)
-  - `venv/bin/python3 -m pytest tests/ -v`: **62/62 PASSED** (2.98s, Exit Code: 0, 100% Green)
-  - `python3 -m py_compile engine/dashboard_generator.py engine/social_hub.py server.py scripts/youtube_oauth_setup.py tests/test_social_hub.py`: **PASSED** (Exit Code: 0)
+  - `./run_tests.sh`: **11/11 PASSED** (0.66s, Exit Code: 0) — *Target: `tests/test_committee.py`*
+  - `venv/bin/python3 -m pytest tests/test_social_hub.py -v`: **28/28 PASSED** (0.47s, Exit Code: 0)
+  - `venv/bin/python3 -m pytest tests/ -v`: **65/65 PASSED** (3.09s, Exit Code: 0, 100% Green)
+  - `python3 -m py_compile engine/dashboard_generator.py engine/social_hub.py data/database.py server.py scripts/youtube_oauth_setup.py scripts/check_social_connections.py tests/test_social_hub.py`: **PASSED** (Exit Code: 0)
   - `node --check` on inline scripts in `reports/latest_dashboard.html`: **PASSED** (0 syntax errors, Exit Code: 0)
 
 ---
 
 ## 📋 Detailed Verification Results
 
-### 1. Social Media Hub Suite (`tests/test_social_hub.py`) - 25/25 PASSED (0.46s)
+### 1. Social Media Hub Suite (`tests/test_social_hub.py`) - 28/28 PASSED (0.47s)
 1. `test_social_hub_unconfigured_status`: PASSED
 2. `test_social_hub_configured_status`: PASSED
 3. `test_get_stats_empty_env_makes_no_network_calls`: PASSED
@@ -75,10 +81,13 @@
 23. `test_server_social_status_endpoint`: PASSED
 24. `test_server_social_outbox_endpoint`: PASSED
 25. `test_server_social_post_dry_run_endpoint`: PASSED
+26. `test_youtube_public_stats_sync`: PASSED
+27. `test_instagram_public_stats_sync`: PASSED
+28. `test_tiktok_public_stats_sync`: PASSED
 
 ---
 
-### 2. Committee & Core Suite (`./run_tests.sh` / `tests/test_committee.py`) - 11/11 PASSED (0.64s)
+### 2. Committee & Core Suite (`./run_tests.sh` / `tests/test_committee.py`) - 11/11 PASSED (0.66s)
 1. `test_market_data_engine_multi_tf`: PASSED
 2. `test_historical_replay_distinct_dates_and_shifts`: PASSED
 3. `test_frontier_models_and_custom_model_adder`: PASSED
@@ -128,7 +137,7 @@
 ---
 
 ### 5. Code & Template Compilation Audit
-- `python3 -m py_compile engine/dashboard_generator.py engine/social_hub.py server.py scripts/youtube_oauth_setup.py tests/test_social_hub.py`: **COMPILED CLEANLY** (Exit code 0, 0 syntax errors)
+- `python3 -m py_compile engine/dashboard_generator.py engine/social_hub.py data/database.py server.py scripts/youtube_oauth_setup.py scripts/check_social_connections.py tests/test_social_hub.py`: **COMPILED CLEANLY** (Exit code 0, 0 syntax errors)
 - `reports/latest_dashboard.html`:
-  - HTML structure: Validated by parser without error
-  - Inline JS: Evaluated via `node --check`, 0 syntax errors, Exit Code: 0
+  - HTML structure: Validated by parser without error (1,280,087 bytes)
+  - Inline JS: Evaluated via `node --check`, 2 script blocks, 648,373 chars, 0 syntax errors, Exit Code: 0

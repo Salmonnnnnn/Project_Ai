@@ -3465,7 +3465,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                         <strong style="color:#ef4444;font-size:0.9rem;display:flex;align-items:center;gap:6px">🔴 YouTube</strong>
                         <span class="pill" id="socialBadge_youtube" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
                     </div>
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_youtube">@thedailyfindz.ai</div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_youtube">@thedailyfindz</div>
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
                         <div>
                             <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">ผู้ติดตาม</div>
@@ -3491,7 +3491,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                         <strong style="color:#ec4899;font-size:0.9rem;display:flex;align-items:center;gap:6px">📸 Instagram</strong>
                         <span class="pill" id="socialBadge_instagram" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
                     </div>
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_instagram">thedailyfindz.ai</div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_instagram">@thedailyfindz.ai</div>
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
                         <div>
                             <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
@@ -3517,7 +3517,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                         <strong style="color:#3b82f6;font-size:0.9rem;display:flex;align-items:center;gap:6px">📘 Facebook Page</strong>
                         <span class="pill" id="socialBadge_facebook" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
                     </div>
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_facebook">หาทำไปเรื่อย</div>
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_facebook">Thedailyfindz (@thedailyfindz.studio)</div>
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
                         <div>
                             <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
@@ -12903,7 +12903,7 @@ async function loadSocialHubStats(force = false) {{
 
             if (badge) {{
                 if (p.connected) {{
-                    badge.textContent = '🟢 เชื่อมต่อแล้ว';
+                    badge.textContent = p.can_post ? '🟢 เชื่อมต่อ API + พร้อมโพสต์' : '🟢 เชื่อมต่อโปรไฟล์จริงแล้ว';
                     badge.style.background = '#dcfce7';
                     badge.style.color = '#166534';
                 }} else {{
@@ -12913,33 +12913,43 @@ async function loadSocialHubStats(force = false) {{
                 }}
             }}
 
-            if (handleEl && p.handle) {{
-                handleEl.textContent = p.handle;
+            if (handleEl && (p.handle || p.channel_name)) {{
+                const label = (p.channel_name && p.handle && p.channel_name !== p.handle)
+                    ? `${{p.channel_name}} (${{p.handle}})`
+                    : (p.handle || p.channel_name);
+                if (p.profile_url) {{
+                    handleEl.innerHTML = `<a href="${{p.profile_url}}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${{label}} ↗</a>`;
+                }} else {{
+                    handleEl.textContent = label;
+                }}
             }}
 
             if (followEl) {{
                 followEl.textContent = (p.followers !== null && p.followers !== undefined)
                     ? Number(p.followers).toLocaleString()
-                    : '-';
+                    : (p.connected ? '0' : '-');
             }}
             if (viewsEl) {{
-                viewsEl.textContent = (p.views !== null && p.views !== undefined)
-                    ? Number(p.views).toLocaleString()
-                    : '-';
+                const vVal = (p.views !== null && p.views !== undefined) ? p.views : ((p.likes !== null && p.likes !== undefined) ? p.likes : null);
+                viewsEl.textContent = (vVal !== null)
+                    ? Number(vVal).toLocaleString()
+                    : (p.connected ? '0' : '-');
             }}
             if (postsEl) {{
                 postsEl.textContent = (p.posts !== null && p.posts !== undefined)
                     ? Number(p.posts).toLocaleString()
-                    : '-';
+                    : (p.connected ? '0' : '-');
             }}
 
             if (noteEl) {{
-                if (p.missing_env && p.missing_env.length > 0) {{
+                if (p.connected && p.can_post) {{
+                    noteEl.innerHTML = `<span style="color:#10b981;font-weight:700">✅ เชื่อมต่อ Graph/Official API แล้ว • พร้อมดึงยอดและโพสต์อัตโนมัติ</span>`;
+                }} else if (p.connected) {{
+                    noteEl.innerHTML = `<span style="color:#10b981;font-weight:700">✅ เชื่อมต่อหน้าโปรไฟล์จริงแล้ว (Live Sync) • ดึงยอดผู้ติดตามสด</span>`;
+                }} else if (p.missing_env && p.missing_env.length > 0) {{
                     noteEl.innerHTML = `<span style="color:#ef4444">⚠️ ขาดคีย์: ${{p.missing_env.join(', ')}}</span>`;
                 }} else if (p.error) {{
                     noteEl.innerHTML = `<span style="color:#f59e0b">⚠️ ${{p.error}}</span>`;
-                }} else if (p.connected) {{
-                    noteEl.innerHTML = `<span style="color:#10b981">✅ เชื่อมต่อยอดจริงแล้ว ${{p.can_post ? '• พร้อมโพสต์' : '• อ่านยอดได้'}}</span>`;
                 }} else {{
                     noteEl.innerHTML = `<span style="color:var(--text-sub)">ยังไม่ได้ตั้งค่า API</span>`;
                 }}
@@ -15368,7 +15378,7 @@ function switchPage(pageId) {{
 
     if (pageId === 'page-meme-studio') {{
         generateEnterpriseViralScript();
-        loadSocialHubStats();
+        loadSocialHubStats(false);
         loadSocialHubOutbox();
     }}
     if (pageId === 'page-store-studio') calculateStoreUnitEconomics();
@@ -15390,7 +15400,7 @@ window.addEventListener('load', () => {{
     initRealtimeLogs();
     renderIsometricCompany();
     generateEnterpriseViralScript();
-    loadSocialHubStats();
+    loadSocialHubStats(false);
     loadSocialHubOutbox();
     calculateStoreUnitEconomics();
     selectTechStudioModule('LIQUIDITY_SCANNER');

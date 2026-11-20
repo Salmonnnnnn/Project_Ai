@@ -341,5 +341,21 @@
   - `.env.example`: Added Section 4 with YouTube, Meta Graph, and TikTok credentials.
   - `server.py`: Integrated singleton `get_social_hub()` and REST endpoints `GET /api/social/status`, `GET /api/social/stats` (`?force=1` cache bypass), `GET /api/social/outbox`, and `POST /api/social/post`.
   - `tests/test_social_hub.py`: Created test suite covering platform config/status, mocked stats queries, validation and path traversal guards, dry run vs confirmed posting flows, token sanitization, OAuth helper utilities, and server endpoints.
+- Upgraded Social Media Hub to 4-Channel Real Profile Live Sync (Facebook, Instagram, YouTube, TikTok):
+  - `.env` & `.env.example`: Updated `YOUTUBE_CHANNEL_HANDLE=@thedailyfindz` (`UCF55_MoPkZKTHUyRv4OvbaQ` "The Daily Findz"), added `INSTAGRAM_HANDLE=thedailyfindz.ai`, `TIKTOK_HANDLE=thedailyfindz.ai`, and `SOCIAL_PUBLIC_SYNC=true` while preserving `META_PAGE_ID` and `META_PAGE_ACCESS_TOKEN`.
+  - `engine/social_hub.py`:
+    * Set `DEFAULT_YOUTUBE_HANDLE = "@thedailyfindz"`, `DEFAULT_INSTAGRAM_HANDLE = "thedailyfindz.ai"`, `DEFAULT_TIKTOK_HANDLE = "thedailyfindz.ai"`.
+    * Added `_reload_dotenv_if_live()` in `status()` and `get_stats()` so live runtime hot-reloads `.env` changes when `_env_override is None`.
+    * Added `_is_public_sync_enabled()`: active when `SOCIAL_PUBLIC_SYNC` is truthy or in live mode (`_env_override is None`), while strictly returning `False` in unit tests (`_env_override is not None` without `SOCIAL_PUBLIC_SYNC`) so zero unconfigured network calls occur in tests.
+    * Added `_youtube_public_stats()`, `_instagram_public_stats()` (with Meta Graph `instagram_business_account` auto-discovery fallback to public OG metadata), and `_tiktok_public_stats()` (`mode="public_live"`).
+    * Enhanced `_facebook_stats()` to fetch `name,username,link,followers_count,fan_count,published_posts.limit(25){id}` with fallback for user/page token exchange and backward-compatible `posts=None` when `published_posts` is absent.
+  - `data/database.py`:
+    * Added `dotenv.load_dotenv` on module load and inside `get_integration_status()`.
+    * Added `META_PAGE_ACCESS_TOKEN` ("Meta Graph & Social Media Hub (4 Channels)") to `get_integration_status()` specs.
+  - `scripts/check_social_connections.py`:
+    * Updated to query `SocialHub().get_stats(force=True)` and perform a 4-channel profile completeness audit across Facebook (`Thedailyfindz`), Instagram (`@thedailyfindz.ai`), YouTube (`@thedailyfindz`), and TikTok (`@thedailyfindz.ai`).
+  - `tests/test_social_hub.py`:
+    * Added unit tests `test_youtube_public_stats_sync`, `test_instagram_public_stats_sync`, and `test_tiktok_public_stats_sync` verifying `connected is True` and `mode == "public_live"` while keeping all 25 existing tests intact.
+
 
 

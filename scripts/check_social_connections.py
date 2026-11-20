@@ -1,125 +1,174 @@
 #!/usr/bin/env python3
 """
-Social Media Connection & Auto-Sync Tool for "หาทำไปเรื่อย | thedailyfindz.ai"
-Automatically checks connections, fetches live metrics, and auto-links Instagram ID into .env!
+Social Media Connection & Profile Audit Tool for "หาทำไปเรื่อย | thedailyfindz.ai"
+Checks all 4 real user social profiles via SocialHub().get_stats(force=True)
+and audits profile completeness across Facebook, Instagram, YouTube, and TikTok.
 """
 
 import os
-import sys
-import json
 import re
-import urllib.request
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from engine.social_hub import SocialHub, GRAPH_BASE, STATS_TIMEOUT
+
 ENV_PATH = BASE_DIR / ".env"
 
-def load_env() -> dict:
-    env = {}
-    if ENV_PATH.exists():
-        with open(ENV_PATH, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line and not line.startswith("#") and "=" in line:
-                    k, v = line.split("=", 1)
-                    env[k.strip()] = v.strip()
-    return env
 
 def update_env_key(key: str, val: str):
     if not ENV_PATH.exists():
         return
     with open(ENV_PATH, "r", encoding="utf-8") as f:
         content = f.read()
-    if f"{key}=" in content:
-        content = re.sub(rf"{key}=.*", f"{key}={val}", content)
+    if re.search(rf"^{key}=", content, flags=re.MULTILINE):
+        content = re.sub(rf"^{key}=.*$", f"{key}={val}", content, flags=re.MULTILINE)
     else:
-        content += f"\n{key}={val}"
+        content = content.rstrip() + f"\n{key}={val}\n"
     with open(ENV_PATH, "w", encoding="utf-8") as f:
         f.write(content)
 
-def check_meta(env: dict):
-    page_id = env.get("META_PAGE_ID")
-    page_token = env.get("META_PAGE_ACCESS_TOKEN")
-    print("\n" + "="*60)
-    print("🔵 1. FACEBOOK & INSTAGRAM (Meta Graph API)")
-    print("="*60)
-    if not page_id or not page_token:
-        print("❌ Meta Page ID or Token missing in .env")
-        return
 
-    url = f"https://graph.facebook.com/v21.0/{page_id}?access_token={page_token}&fields=id,name,link,followers_count,fan_count,instagram_business_account"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode())
-            print(f"✅ Facebook Page: {data.get('name')} (ID: {data.get('id')})")
-            print(f"   👥 Followers: {data.get('followers_count', 0):,} คน | Fans/Likes: {data.get('fan_count', 0):,} คน")
-            print(f"   🔗 URL: {data.get('link')}")
-            print(f"   🚀 Auto-Post Status: READY (พร้อมโพสต์วิดีโอทันที)")
-
-            ig = data.get("instagram_business_account")
-            if ig and ig.get("id"):
-                ig_id = ig.get("id")
-                print(f"\n✅ Instagram Business Linked! (ID: {ig_id})")
-                update_env_key("META_IG_USER_ID", ig_id)
-                ig_url = f"https://graph.facebook.com/v21.0/{ig_id}?access_token={page_token}&fields=id,username,name,followers_count,follows_count,media_count"
-                req_ig = urllib.request.Request(ig_url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req_ig, timeout=10) as ig_resp:
-                    ig_data = json.loads(ig_resp.read().decode())
-                    print(f"   📸 Handle: @{ig_data.get('username')}")
-                    print(f"   👥 Followers: {ig_data.get('followers_count', 0):,} คน | Posts: {ig_data.get('media_count', 0):,} โพสต์")
-            else:
-                print("\n⚠️ Instagram: ยังไม่ได้กดผูกกับ Facebook Page นี้ในแอป IG")
-                print("   วิธีผูก: ในแอป IG > แก้ไขโปรไฟล์ > หัวข้อ 'เพจ' > ติ๊กเลือกเพจ 'Thedailyfindz'")
-    except Exception as e:
-        print(f"❌ Meta API Connection Error: {e}")
-
-def check_youtube(env: dict):
-    print("\n" + "="*60)
-    print("🔴 2. YOUTUBE CHANNEL")
-    print("="*60)
-    api_key = env.get("YOUTUBE_API_KEY")
-    handle = env.get("YOUTUBE_CHANNEL_HANDLE", "@thedailyfindz.ai")
-    if not api_key:
-        print(f"ℹ️ YouTube API Key: ยังไม่ได้ใส่ใน .env (ระบบ Standby)")
-        print(f"   ช่องทางตั้งค่าด่วน: รัน 'venv/bin/python3 scripts/youtube_oauth_setup.py'")
-    else:
-        url = f"https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle={handle}&key={api_key}"
+def audit_facebook_profile(hub: SocialHub, fb_stats: dict) -> list[str]:
+    notes = []
+    page_id = os.environ.get("META_PAGE_ID", "").strip()
+    token = os.environ.get("META_PAGE_ACCESS_TOKEN", "").strip()
+    if page_id and token:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                data = json.loads(resp.read().decode())
-                items = data.get("items", [])
-                if items:
-                    ch = items[0]
-                    stats = ch.get("statistics", {})
-                    snippet = ch.get("snippet", {})
-                    print(f"✅ YouTube Channel: {snippet.get('title')} ({handle})")
-                    print(f"   👥 Subscribers: {int(stats.get('subscriberCount', 0)):,} | Views: {int(stats.get('viewCount', 0)):,}")
+            resp = hub.session.get(
+                f"{GRAPH_BASE}/{page_id}",
+                params={
+                    "fields": "name,username,about,description,website,cover,picture{url},instagram_business_account{id,username}",
+                    "access_token": token,
+                },
+                timeout=STATS_TIMEOUT,
+            )
+            if getattr(resp, "status_code", 0) == 200:
+                data = resp.json()
+                if not data.get("cover"):
+                    notes.append("⚠️ ยังไม่มีรูปหน้าปกเพจ (Cover Banner) — แนะนำอัปโหลดภาพ Banner 16:9 โทนครีมเบจ/มินิมอล")
                 else:
-                    print(f"⚠️ YouTube: ไม่พบแชนแนลที่มี handle {handle}")
-        except Exception as e:
-            print(f"❌ YouTube API Error: {e}")
+                    notes.append("✅ รูปหน้าปกเพจ (Cover Banner): ตั้งค่าแล้ว")
+                if not data.get("about") and not data.get("description"):
+                    notes.append("⚠️ ยังไม่ได้เขียนคำอธิบายเพจ (About/Bio) — แนะนำใส่สโลแกน 'หาทำไปเรื่อย | คัดของน่าใช้ ไอเดีย AI & รีวิวของแต่งบ้าน'")
+                else:
+                    notes.append("✅ คำอธิบายเพจ (About/Bio): ตั้งค่าแล้ว")
+                if not data.get("website"):
+                    notes.append("⚠️ ยังไม่ได้ใส่ลิงก์เว็บไซต์/Affiliate Link ในหน้าเพจ (Link in Bio)")
+                else:
+                    notes.append(f"✅ ลิงก์หน้าเพจ (Website): {data.get('website')}")
+                ig = data.get("instagram_business_account")
+                if isinstance(ig, dict) and ig.get("id"):
+                    update_env_key("META_IG_USER_ID", str(ig["id"]))
+                    notes.append(f"✅ ผูกบัญชี Instagram Business กับเพจเรียบร้อยแล้ว (IG ID: {ig['id']})")
+                else:
+                    notes.append("ℹ️ Instagram ยังไม่ได้กดเชื่อมเข้ากับ Facebook Page ในแอป IG (ตอนนี้ซิงค์ผ่าน Public Live Profile แล้ว)")
+        except Exception:
+            pass
+    if not notes:
+        if not fb_stats.get("username"):
+            notes.append("ℹ️ แนะนำตั้งค่า Custom Username (@thedailyfindz) และตรวจสอบ Cover Banner + Link in Bio")
+    return notes
 
-def check_tiktok(env: dict):
-    print("\n" + "="*60)
-    print("🎵 3. TIKTOK (@thedailyfindz.ai)")
-    print("="*60)
-    token = env.get("TIKTOK_ACCESS_TOKEN")
-    if not token:
-        print("ℹ️ TikTok Access Token: Standby (พร้อมเชื่อมต่อเมื่อมี Token)")
+
+def audit_instagram_profile(ig_stats: dict) -> list[str]:
+    notes = []
+    followers = ig_stats.get("followers") or 0
+    posts = ig_stats.get("posts") or 0
+    if posts == 0:
+        notes.append("📌 ยังไม่มีโพสต์ (0 Posts) — แนะนำลง Reels คลิปแรก + ตั้งค่า Highlights (ป้ายยาของใช้ / AI Tools)")
+    if followers == 0:
+        notes.append("📌 บัญชีเริ่มต้นใหม่ (0 Followers) — แนะนำใส่ลิงก์รวมสินค้า (Linktree / Shopee Coll) ในช่อง Bio")
+    notes.append("🔗 หากต้องการยิง Reels อัตโนมัติผ่าน Meta API: ในแอป IG > แก้ไขโปรไฟล์ > เพจ > เลือกเพจ 'Thedailyfindz'")
+    return notes
+
+
+def audit_youtube_profile(yt_stats: dict) -> list[str]:
+    notes = []
+    desc = (yt_stats.get("description") or "").strip()
+    posts = yt_stats.get("posts") or 0
+    if not desc:
+        notes.append("⚠️ ยังไม่ได้ใส่คำอธิบายช่อง (Channel Description) และลิงก์โซเชียลในหน้า About")
     else:
-        print("✅ TikTok Access Token: Configured")
+        notes.append(f"✅ คำอธิบายช่อง (Description): {desc[:80]}")
+    if posts == 0:
+        notes.append("📌 ยังไม่มีคลิปวิดีโอ (0 Videos) — แนะนำอัปโหลด Shorts หรือคลิปยาว 8-12 นาทีคลิปแรก และเพิ่ม Channel Banner")
+    return notes
+
+
+def audit_tiktok_profile(tt_stats: dict) -> list[str]:
+    notes = []
+    followers = tt_stats.get("followers") or 0
+    likes = tt_stats.get("likes") or 0
+    if followers == 0 and likes == 0:
+        notes.append("📌 บัญชีพร้อมใช้งาน (0 Followers / 0 Likes) — แนะนำใส่ Bio 'หาทำไปเรื่อย | ป้ายยาของเด็ด & AI' และลงคลิปสั้น 45-60 วินาที")
+    return notes
+
 
 def main():
-    print("⚡ ตรวจสอบการเชื่อมต่อโซเชียลมีเดีย: หาทำไปเรื่อย | thedailyfindz.ai")
-    env = load_env()
-    check_meta(env)
-    check_youtube(env)
-    check_tiktok(env)
-    print("\n" + "="*60)
-    print("🌐 แดชบอร์ดสด: http://localhost:8080 (หน้า MEME STUDIO)")
-    print("="*60 + "\n")
+    print("\n" + "=" * 72)
+    print("⚡ ระบบตรวจสอบการเชื่อมต่อโซเชียลมีเดียทั้ง 4 ช่องทาง: หาทำไปเรื่อย | thedailyfindz.ai")
+    print("=" * 72)
+
+    hub = SocialHub()
+    stats = hub.get_stats(force=True)
+    platforms = stats.get("platforms", {})
+
+    # 1. Facebook Page
+    fb = platforms.get("facebook", {})
+    fb_status = "🟢 CONNECTED" if fb.get("connected") else "🔴 DISCONNECTED"
+    print(f"\n1. 🔵 FACEBOOK PAGE ({fb_status})")
+    print(f"   • ชื่อเพจ (Handle): {fb.get('handle') or 'Thedailyfindz'}")
+    print(f"   • โหมดการเชื่อมต่อ: {fb.get('mode', 'official_api')}")
+    print(f"   • ผู้ติดตาม (Followers): {(fb.get('followers') or 0):,} คน | โพสต์: {fb.get('posts') if fb.get('posts') is not None else 0} โพสต์")
+    print(f"   • ลิงก์โปรไฟล์: {fb.get('profile_url') or 'https://www.facebook.com/1354737094398990'}")
+    print(f"   • ความพร้อม Auto-Post: {'🚀 พร้อมโพสต์วิดีโอทันที (META_PAGE_ACCESS_TOKEN)' if fb.get('can_post') else '⏳ รอตั้งค่า Token'}")
+    for note in audit_facebook_profile(hub, fb):
+        print(f"   {note}")
+
+    # 2. Instagram
+    ig = platforms.get("instagram", {})
+    ig_status = "🟢 CONNECTED" if ig.get("connected") else "🔴 DISCONNECTED"
+    print(f"\n2. 📸 INSTAGRAM ({ig_status})")
+    print(f"   • บัญชี (Handle): {ig.get('handle') or '@thedailyfindz.ai'} ({ig.get('channel_name') or 'Hatumpai'})")
+    print(f"   • โหมดการเชื่อมต่อ: {ig.get('mode', 'public_live')}")
+    print(f"   • ผู้ติดตาม (Followers): {(ig.get('followers') or 0):,} คน | โพสต์ (Posts): {(ig.get('posts') or 0):,} โพสต์")
+    print(f"   • ลิงก์โปรไฟล์: {ig.get('profile_url') or 'https://www.instagram.com/thedailyfindz.ai/'}")
+    for note in audit_instagram_profile(ig):
+        print(f"   {note}")
+
+    # 3. YouTube
+    yt = platforms.get("youtube", {})
+    yt_status = "🟢 CONNECTED" if yt.get("connected") else "🔴 DISCONNECTED"
+    print(f"\n3. 🔴 YOUTUBE CHANNEL ({yt_status})")
+    print(f"   • ชื่อช่อง (Channel): {yt.get('channel_name') or 'The Daily Findz'} ({yt.get('handle') or '@thedailyfindz'})")
+    if yt.get("channel_id"):
+        print(f"   • Channel ID: {yt.get('channel_id')}")
+    print(f"   • โหมดการเชื่อมต่อ: {yt.get('mode', 'public_live')}")
+    print(f"   • ผู้ติดตาม (Subscribers): {(yt.get('followers') or 0):,} คน | ยอดวิวรวม: {(yt.get('views') or 0):,} วิว | คลิป: {(yt.get('posts') or 0):,} คลิป")
+    print(f"   • ลิงก์โปรไฟล์: {yt.get('profile_url') or 'https://www.youtube.com/@thedailyfindz'}")
+    for note in audit_youtube_profile(yt):
+        print(f"   {note}")
+
+    # 4. TikTok
+    tt = platforms.get("tiktok", {})
+    tt_status = "🟢 CONNECTED" if tt.get("connected") else "🔴 DISCONNECTED"
+    print(f"\n4. 🎵 TIKTOK ({tt_status})")
+    print(f"   • บัญชี (Handle): {tt.get('handle') or '@thedailyfindz.ai'} ({tt.get('channel_name') or 'Hatum Pai'})")
+    print(f"   • โหมดการเชื่อมต่อ: {tt.get('mode', 'public_live')}")
+    print(f"   • ผู้ติดตาม (Followers): {(tt.get('followers') or 0):,} คน | ยอดหัวใจ (Likes): {(tt.get('likes') or 0):,} ครั้ง")
+    print(f"   • ลิงก์โปรไฟล์: {tt.get('profile_url') or 'https://www.tiktok.com/@thedailyfindz.ai'}")
+    for note in audit_tiktok_profile(tt):
+        print(f"   {note}")
+
+    connected_total = sum(1 for p in ("facebook", "instagram", "youtube", "tiktok") if platforms.get(p, {}).get("connected"))
+    print("\n" + "=" * 72)
+    print(f"✅ สรุปสถานะ: เชื่อมต่อสำเร็จครบ {connected_total}/4 ช่องทาง | แดชบอร์ดสด: http://localhost:8080")
+    print("=" * 72 + "\n")
+
 
 if __name__ == "__main__":
     main()

@@ -654,3 +654,94 @@ def test_server_social_post_dry_run_endpoint():
     assert handler._response_status == 400
     res = handler.get_json_response()
     assert "error" in res
+
+
+# ---------------------------------------------------------------------------
+# Public Live Profile Sync Tests (YouTube, Instagram, TikTok)
+# ---------------------------------------------------------------------------
+
+def test_youtube_public_stats_sync(temp_project):
+    """Public profile sync parses YouTube channel (@thedailyfindz) when SOCIAL_PUBLIC_SYNC=true."""
+    yt_html = (
+        '<html><head><meta property="og:title" content="The Daily Findz"></head>'
+        '<body><script>var ytInitialData = {"metadata":{"channelMetadataRenderer":{'
+        '"title":"The Daily Findz","description":"หาทำไปเรื่อย","rssUrl":"https://www.youtube.com/feeds/videos.xml?channel_id=UCF55_MoPkZKTHUyRv4OvbaQ",'
+        '"externalId":"UCF55_MoPkZKTHUyRv4OvbaQ"}},'
+        '"subscriberCountText":{"simpleText":"1.2K subscribers"},'
+        '"videosCountText":{"runs":[{"text":"15 videos"}]},'
+        '"viewCountText":{"simpleText":"48,500 views"}};</script></body></html>'
+    )
+    mock_session = MockSession([MockResponse(200, text=yt_html)])
+    env = {
+        "SOCIAL_PUBLIC_SYNC": "true",
+        "YOUTUBE_CHANNEL_HANDLE": "@thedailyfindz",
+        "INSTAGRAM_HANDLE": "thedailyfindz.ai",
+        "TIKTOK_HANDLE": "thedailyfindz.ai",
+    }
+    hub = SocialHub(session=mock_session, env=env, base_dir=temp_project)
+    yt = hub._platform_stats("youtube", hub._youtube_stats)
+
+    assert yt["connected"] is True
+    assert yt["mode"] == "public_live"
+    assert yt["missing_env"] == []
+    assert yt["handle"] == "@thedailyfindz"
+    assert yt["channel_name"] == "The Daily Findz"
+    assert yt["channel_id"] == "UCF55_MoPkZKTHUyRv4OvbaQ"
+    assert yt["profile_url"] == "https://www.youtube.com/@thedailyfindz"
+    assert yt["followers"] == 1200
+    assert yt["posts"] == 15
+    assert yt["views"] == 48500
+
+
+def test_instagram_public_stats_sync(temp_project):
+    """Public profile sync parses Instagram profile (@thedailyfindz.ai) when SOCIAL_PUBLIC_SYNC=true."""
+    ig_html = (
+        '<html><head>'
+        '<meta property="og:title" content="Hatumpai (@thedailyfindz.ai) • Instagram photos and videos">'
+        '<meta property="og:description" content="0 Followers, 0 Following, 0 Posts - See Instagram photos and videos from Hatumpai (@thedailyfindz.ai)">'
+        '</head><body></body></html>'
+    )
+    mock_session = MockSession([MockResponse(200, text=ig_html)])
+    env = {
+        "SOCIAL_PUBLIC_SYNC": "true",
+        "INSTAGRAM_HANDLE": "thedailyfindz.ai",
+    }
+    hub = SocialHub(session=mock_session, env=env, base_dir=temp_project)
+    ig = hub._platform_stats("instagram", hub._instagram_stats)
+
+    assert ig["connected"] is True
+    assert ig["mode"] == "public_live"
+    assert ig["missing_env"] == []
+    assert ig["handle"] == "@thedailyfindz.ai"
+    assert ig["channel_name"] == "Hatumpai"
+    assert ig["profile_url"] == "https://www.instagram.com/thedailyfindz.ai/"
+    assert ig["followers"] == 0
+    assert ig["posts"] == 0
+
+
+def test_tiktok_public_stats_sync(temp_project):
+    """Public profile sync parses TikTok profile (@thedailyfindz.ai) when SOCIAL_PUBLIC_SYNC=true."""
+    tt_html = (
+        '<html><head>'
+        '<meta property="og:title" content="Hatum Pai on TikTok">'
+        '<meta property="og:description" content="@thedailyfindz.ai 0 Followers, 0 Following, 0 Likes - Watch awesome short videos created by Hatum Pai">'
+        '</head><body></body></html>'
+    )
+    mock_session = MockSession([MockResponse(200, text=tt_html)])
+    env = {
+        "SOCIAL_PUBLIC_SYNC": "true",
+        "TIKTOK_HANDLE": "thedailyfindz.ai",
+    }
+    hub = SocialHub(session=mock_session, env=env, base_dir=temp_project)
+    tt = hub._platform_stats("tiktok", hub._tiktok_stats)
+
+    assert tt["connected"] is True
+    assert tt["mode"] == "public_live"
+    assert tt["missing_env"] == []
+    assert tt["handle"] == "@thedailyfindz.ai"
+    assert tt["channel_name"] == "Hatum Pai"
+    assert tt["profile_url"] == "https://www.tiktok.com/@thedailyfindz.ai"
+    assert tt["followers"] == 0
+    assert tt["likes"] == 0
+    assert tt["views"] == 0
+
