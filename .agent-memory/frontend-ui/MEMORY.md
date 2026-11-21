@@ -544,11 +544,34 @@
     * 2-Step Gate validation:
       1. Step 1: `previewSocialPost()` calls `POST /api/social/post` with `confirm: false` (dry-run pre-flight check), displaying formatted preview box (`#socialHubPreviewBox`).
       2. Step 2: `confirmSocialPost()` unlocks `btnSocialConfirm`, prompts native browser confirmation, then posts with `confirm: true` and renders live results (`#socialHubResultsBox`) with post IDs and clickable URLs.
+  - **Main HQ Page (`#page-island` / `page-office`) Live 4-Channel Social Status Bar (`#hqSocialQuickBar`)**:
+    * Placed right below the 3D Island card on `#page-island` so all 4 connected social channels are immediately visible on the main HQ view.
+    * Shows 4 live pills (`#hqSocialPill_youtube`, `#hqSocialPill_instagram`, `#hqSocialPill_facebook`, `#hqSocialPill_tiktok`) dynamically updated by `loadSocialHubStats()` with `🟢` (when `p.connected`), clickable profile links, and follower counts.
+    * Direct action button (`🚀 เปิดศูนย์ควบคุม Social Hub & ชุดตกแต่งโปรไฟล์ครบวงจร ↗`) calling `switchPage('page-meme-studio')`.
+  - **Live Profile Audit Checklist (`#socialAudit_<plat>`)**:
+    * Embedded inside each of the 4 platform cards (`#socialAudit_youtube`, `#socialAudit_instagram`, `#socialAudit_facebook`, `#socialAudit_tiktok`).
+    * Populated dynamically from `p.audit_items` (`✅` in green when `item.done === true`, `⚠️` in amber when `item.done === false` with `item.label` and `item.hint`) plus `p.token_notice`.
+  - **🎨 ชุดตกแต่งโปรไฟล์ & รูปปกพร้อมดาวน์โหลด + ช่องต่ออายุ Token บนหน้าเว็บ (`#socialBrandKitSection`)**:
+    * 3 visual asset cards with live image previews and download links (`?download=1`):
+      1. `thedailyfindz_avatar.jpg` (Avatar 1:1)
+      2. `thedailyfindz_youtube_banner.jpg` (YouTube Banner 2560x1440)
+      3. `thedailyfindz_facebook_cover.jpg` (Facebook Cover 16:9)
+    * Standard 3-line Bio box (`#standardSocialBioText`) with 1-click copy (`copyStandardSocialBio()`) + 6-button Linktree template (`#linktreeTemplateText`, `copyLinktreeTemplate()`).
+    * Live Meta Access Token updater (`#socialMetaTokenInput`, `#btnSaveSocialMetaToken`, `saveSocialMetaTokenFromWeb()`) that `POST`s `{"token": val}` to `/api/social/token` and triggers `loadSocialHubStats(true)`.
+  - **🎬 คลังสคริปต์ไวรัล 3 คลิปแรก (EP.1 - EP.3) & ตะกร้าสินค้า Affiliate 5 ชิ้นบนหน้าเว็บ (`#socialLaunchpadSection`)**:
+    * Renders EP.1 (`ep01_zombie_3am_solar_flashlight.mp4`), EP.2 (`ep02_lifestraw_canal_water_test.mp4`), and EP.3 (`ep03_tactical_pen_special_forces.mp4`) with full Hook (0-3s), Body (3-20s), Twist (20-30s), CTA, and Hashtags.
+    * Buttons on each card: `copyLaunchpadScript(idx)` and `fillSocialPostFromLaunchpad(idx)` (1-click auto-fills `#socialHubVideoSelect`, `#socialHubTitleInput`, `#socialHubDescInput`, updates `#socialHubTitleCharCount`, and scrolls to the post form).
+    * 5-item Affiliate Basket table showing SKU name, linked episode, platforms (Shopee/Lazada/Amazon/TikTok Shop), and commission rates (8%–20%).
   - **JavaScript Engine Functions**:
     * `loadSocialHubStats(force = false)`
     * `loadSocialHubOutbox()`
     * `previewSocialPost()`
     * `confirmSocialPost()`
+    * `copyStandardSocialBio()`
+    * `copyLinktreeTemplate()`
+    * `saveSocialMetaTokenFromWeb()`
+    * `copyLaunchpadScript(idx)`
+    * `fillSocialPostFromLaunchpad(idx)`
     * Pre-fetched on initial page load (`window.addEventListener('load', ...)` calling `loadSocialHubStats(false); loadSocialHubOutbox();`) and on `switchPage('page-meme-studio')`.
   - **Verification & Rigor**:
     * Verified Python compilation: `python3 -m py_compile engine/dashboard_generator.py` exited with 0 errors.

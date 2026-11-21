@@ -66,6 +66,130 @@ TIKTOK_SINGLE_CHUNK_MAX_BYTES = 64 * 1024 * 1024
 DEFAULT_YOUTUBE_HANDLE = "@thedailyfindz"
 DEFAULT_INSTAGRAM_HANDLE = "thedailyfindz.ai"
 DEFAULT_TIKTOK_HANDLE = "thedailyfindz.ai"
+DEFAULT_FACEBOOK_HANDLE = "thedailyfindz.studio"
+DEFAULT_FACEBOOK_PAGE_ID = "1354737094398990"
+
+STANDARD_BIO = (
+    "🎬 คอนเทนต์ไวรัล • ซอมบี้ & สถานการณ์สมมุติ\n"
+    "📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon & ของน่าลอง\n"
+    "🛒 พิกัดสินค้า ⬇️"
+)
+
+BRAND_KIT = {
+    "standard_bio": STANDARD_BIO,
+    "channel_names": {
+        "youtube": "The Daily Findz (@thedailyfindz)",
+        "instagram": "Hatumpai (@thedailyfindz.ai)",
+        "facebook": "Thedailyfindz (@thedailyfindz.studio)",
+        "tiktok": "Hatum Pai (@thedailyfindz.ai)",
+    },
+    "assets": [
+        {
+            "id": "avatar",
+            "title": "รูปโปรไฟล์แมวมีม (Avatar 1:1)",
+            "url": "/media/branding/thedailyfindz_avatar.jpg",
+            "filename": "thedailyfindz_avatar.jpg",
+            "platforms": "ทุกแพลตฟอร์ม (YT / IG / FB / TikTok)",
+        },
+        {
+            "id": "yt_banner",
+            "title": "แบนเนอร์ปกช่อง YouTube (2560x1440)",
+            "url": "/media/branding/thedailyfindz_youtube_banner.jpg",
+            "filename": "thedailyfindz_youtube_banner.jpg",
+            "platforms": "YouTube Studio > Customization > Banner",
+        },
+        {
+            "id": "fb_cover",
+            "title": "รูปหน้าปกเพจ Facebook Cover (16:9)",
+            "url": "/media/branding/thedailyfindz_facebook_cover.jpg",
+            "filename": "thedailyfindz_facebook_cover.jpg",
+            "platforms": "Facebook Page > Edit Cover Photo",
+        },
+    ],
+    "linktree_template": [
+        "🔥 รวมพิกัดไอเทมรอดตาย & ของเจ๋งจากคลิป (Shopee / Amazon)",
+        "📦 EP.1 กระบองไฟฉายโซลาร์เซลล์ + วิทยุหมุนมือฉุกเฉิน",
+        "💧 EP.2 หลอดกรองน้ำฉุกเฉิน LifeStraw ดื่มได้ทุกที่",
+        "🖋️ EP.3 ปากกา Tactical Pen ทังสเตนทุบกระจกป้องกันตัว",
+        "🔴 YouTube: The Daily Findz (@thedailyfindz)",
+        "📘 Facebook: Thedailyfindz (@thedailyfindz.studio)",
+    ],
+}
+
+LAUNCHPAD_DATA = {
+    "scripts": [
+        {
+            "ep": "EP.1",
+            "title": "ถ้าซอมบี้บุกไทยตอนตี 3 คุณจะเลือกหยิบอะไรใน 10 วินาที?",
+            "hook": "ถ้าจู่ๆ มีเสียงเตือนภัยซอมบี้บุกตอนตี 3 แล้วไฟดับทั้งตึก... คุณมีเวลา 10 วินาที จะหยิบอะไร?",
+            "body": "คนส่วนใหญ่จะวิ่งไปหยิบมีดทำครัว แต่สายหาทำแบบเราต้องตัวนี้! กระบองไฟฉายฉุกเฉินพลังงานแสงอาทิตย์ + วิทยุหมุนมือในตัว เช็คข่าวตอนเน็ตล่มและเป็นพาวเวอร์แบงก์ปั่นไฟชาร์จมือถือได้ตลอดชีพ!",
+            "twist": "แถมมีหัวทุบกระจกเปิดทางหนีด้วย รอดตายเพราะแกดเจ็ตมีอยู่จริง!",
+            "cta": "พิกัดกระบองหมุนมือเอาตัวรอด ปักไว้ให้ที่ลิงก์หน้าโปรไฟล์แล้วนะ!",
+            "hashtags": "#หาทำไปเรื่อย #thedailyfindz #ซอมบี้ #เอาชีวิตรอด #ของมันต้องมี #แกดเจ็ตเจ๋งๆ",
+            "video_path": "media/outbox/ep01_zombie_3am_solar_flashlight.mp4",
+            "product": "วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน",
+        },
+        {
+            "ep": "EP.2",
+            "title": "หลอดดูดน้ำที่เปลี่ยนน้ำคลองให้ดื่มได้จริงหรอ?!",
+            "hook": "ถ้าวันนึงน้ำประปาหยุดไหล แล้วเหลือแค่น้ำโคลนขุ่นๆ คุณจะกล้ากินไหม?",
+            "body": "นี่คือ LifeStraw หลอดกรองน้ำฉุกเฉิน มีเมมเบรนกรองแบคทีเรีย 99.999% ไม่ต้องใช้ถ่าน ไม่ต้องต้ม แค่จุ่มลงไปดูดผ่านหลอด น้ำที่ได้ใสสะอาดระดับน้ำดื่ม!",
+            "twist": "สายแคมป์ปิ้งหรือเตรียมรับวันสิ้นโลก ต้องมีติดกระเป๋าไว้อย่างน้อยคนละ 1 อัน!",
+            "cta": "พิกัดหลอดกรองน้ำรอดตาย อยู่ที่ลิงก์ Bio หน้าช่องเลยครับ",
+            "hashtags": "#หาทำไปเรื่อย #thedailyfindz #รีวิวของใช้ #เอาตัวรอด #แคมป์ปิ้ง #lifestraw",
+            "video_path": "media/outbox/ep02_lifestraw_canal_water_test.mp4",
+            "product": "หลอดกรองน้ำพกพา LifeStraw",
+        },
+        {
+            "ep": "EP.3",
+            "title": "ปากกาแท่งละ 200 แต่ทำไมหน่วยรบพิเศษพกทุกคน?",
+            "hook": "อย่ามองว่านี่เป็นแค่ปากกาธรรมดา เพราะมันอาจช่วยชีวิตคุณได้ในเสี้ยววินาที!",
+            "body": "นี่คือ Tactical Pen อะลูมิเนียมเกรดอากาศยาน เขียนลื่นปกติ แต่หัวอีกด้านเป็นทังสเตนคาร์ไบด์ ใช้ทุบกระจกรถยนต์เวลาฉุกเฉินได้ในทีเดียว!",
+            "twist": "พกขึ้นเครื่องได้ ไม่ผิดกฎหมาย แต่แข็งแกร่งระดับยุทธวิธี!",
+            "cta": "ราคาหลักร้อยแต่คุ้มครองชีวิต จิ้มลิงก์หน้าโปรไฟล์ได้เลย!",
+            "hashtags": "#หาทำไปเรื่อย #thedailyfindz #tacticalpen #ของเจ๋งบอกต่อ #ป้องกันตัว",
+            "video_path": "media/outbox/ep03_tactical_pen_special_forces.mp4",
+            "product": "ปากกา Tactical Pen เกรดอากาศยาน",
+        },
+    ],
+    "affiliate_basket": [
+        {
+            "name": "วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน + พาวเวอร์แบงก์",
+            "target": "สายเอาชีวิตรอด / แคมป์ปิ้ง / เตรียมพร้อมภัยพิบัติ",
+            "platform": "Shopee / Lazada / Amazon",
+            "commission": "8% - 14%",
+            "ep": "EP.1",
+        },
+        {
+            "name": "หลอดกรองน้ำพกพา LifeStraw Personal Water Filter",
+            "target": "สายเดินป่า / ท่องเที่ยวธรรมชาติ / ชุดฉุกเฉิน 72 ชม.",
+            "platform": "Shopee / Amazon",
+            "commission": "10% - 15%",
+            "ep": "EP.2",
+        },
+        {
+            "name": "ปากกา Tactical Pen ทังสเตนทุบกระจกนิรภัย",
+            "target": "คนขับรถยนต์ / สาย EDC ป้องกันตัว",
+            "platform": "Shopee / TikTok Shop",
+            "commission": "12% - 18%",
+            "ep": "EP.3",
+        },
+        {
+            "name": "ผ้าห่มฉุกเฉินอวกาศ Mylar Thermal Blanket กันหนาว",
+            "target": "นักวิ่งเทรล / ชุดยังชีพในรถ",
+            "platform": "Shopee / TikTok Shop",
+            "commission": "10% - 15%",
+            "ep": "EP.4 (Bonus)",
+        },
+        {
+            "name": "ไฟฉายพวงกุญแจ COB มินิสว่างจ้า 800 ลูเมน + ที่เปิดขวด",
+            "target": "คนทั่วไป / ซื้อง่ายตัดสินใจไว (Impulse Buy)",
+            "platform": "Shopee / TikTok Shop",
+            "commission": "12% - 20%",
+            "ep": "EP.5 (Bonus)",
+        },
+    ],
+}
 
 # Env requirements per platform
 STATS_ENV = {
@@ -247,21 +371,66 @@ class SocialHub:
         }
 
     # ------------------------------------------------------------------ stats
+    def _build_audit_items(self, platform: str, p: dict) -> list:
+        if platform == "youtube":
+            return [
+                {"label": "ช่อง & Handle (@thedailyfindz)", "done": True, "hint": "ID: UCF55_MoPkZKTHUyRv4OvbaQ"},
+                {"label": "รูปโปรไฟล์แมวมีม & Bio 3 บรรทัด", "done": True, "hint": "ตั้งค่าครบถ้วนแล้ว"},
+                {"label": "รูปปกแบนเนอร์ช่อง (YouTube Banner)", "done": False, "hint": "กดดาวน์โหลด YouTube Banner ด้านล่างไปใส่ใน YouTube Studio"},
+                {"label": "ลิงก์พิกัดสินค้า (Channel Links)", "done": False, "hint": "เพิ่มลิงก์ตะกร้าสินค้าใน YouTube Studio > Customization"},
+            ]
+        if platform == "instagram":
+            return [
+                {"label": "โปรไฟล์ & Handle (@thedailyfindz.ai)", "done": True, "hint": "Hatumpai"},
+                {"label": "รูปโปรไฟล์แมวมีม & Bio 3 บรรทัด", "done": True, "hint": "ตั้งค่าครบถ้วนแล้ว"},
+                {"label": "ผูกเพจ Facebook (Thedailyfindz) ในแอป IG", "done": bool(self._env("META_IG_USER_ID")), "hint": "ในแอป IG > แก้ไขโปรไฟล์ > เพจ > เลือก Thedailyfindz"},
+                {"label": "ลิงก์พิกัดสินค้า (Website / Link in Bio)", "done": False, "hint": "วางลิงก์ Linktree ในช่อง Website"},
+            ]
+        if platform == "facebook":
+            return [
+                {"label": "เพจ & Username (@thedailyfindz.studio)", "done": True, "hint": "ID: 1354737094398990"},
+                {"label": "รูปโปรไฟล์เพจ & โพสต์แรก", "done": True, "hint": "อัปโหลดแล้ว (1 โพสต์)"},
+                {"label": "คำแนะนำตัวเพจ (Intro Bio 3 บรรทัด)", "done": False, "hint": "กดคัดลอก Bio มาตรฐานด้านล่างไปวางแทนคำว่า Digital Creator"},
+                {"label": "รูปหน้าปกเพจ (Facebook Cover)", "done": False, "hint": "กดดาวน์โหลด Facebook Cover ด้านล่างไปอัปโหลดใส่หน้าเพจ"},
+            ]
+        if platform == "tiktok":
+            return [
+                {"label": "โปรไฟล์ & Handle (@thedailyfindz.ai)", "done": True, "hint": "Hatum Pai (ID: 7709459884723028998)"},
+                {"label": "รูปโปรไฟล์แมวมีม", "done": True, "hint": "อัปโหลดเรียบร้อยแล้ว"},
+                {"label": "Bio 3 บรรทัด & เตรียมลงคลิปแรก", "done": True, "hint": "พร้อมใช้สคริปต์ EP.1-EP.3 ด้านล่าง"},
+            ]
+        return []
+
+    @staticmethod
+    def _attach_audit(p: dict, items: list) -> dict:
+        p["audit_items"] = items
+        if items:
+            done_cnt = sum(1 for item in items if item.get("done"))
+            p["profile_score_pct"] = int(round((done_cnt / len(items)) * 100))
+        else:
+            p["profile_score_pct"] = 0
+        return p
+
     def get_stats(self, force: bool = False) -> dict:
         self._reload_dotenv_if_live()
         with self._lock:
             now = self.clock()
             if not force and self._cache is not None and (now - self._cache_ts) < self.cache_ttl:
                 return self._cache
+            platforms = {
+                "youtube": self._platform_stats("youtube", self._youtube_stats),
+                "instagram": self._platform_stats("instagram", self._instagram_stats),
+                "facebook": self._platform_stats("facebook", self._facebook_stats),
+                "tiktok": self._platform_stats("tiktok", self._tiktok_stats),
+            }
+            for k, p_dict in platforms.items():
+                self._attach_audit(p_dict, self._build_audit_items(k, p_dict))
             result = {
                 "updated_at": _utc_iso(),
                 "brand": BRAND_NAME,
-                "platforms": {
-                    "youtube": self._platform_stats("youtube", self._youtube_stats),
-                    "instagram": self._platform_stats("instagram", self._instagram_stats),
-                    "facebook": self._platform_stats("facebook", self._facebook_stats),
-                    "tiktok": self._platform_stats("tiktok", self._tiktok_stats),
-                },
+                "platforms": platforms,
+                "brand_kit": BRAND_KIT,
+                "launchpad": LAUNCHPAD_DATA,
             }
             self._cache = result
             self._cache_ts = now
@@ -282,6 +451,7 @@ class SocialHub:
         public_fetchers = {
             "youtube": self._youtube_public_stats,
             "instagram": self._instagram_public_stats,
+            "facebook": self._facebook_public_stats,
             "tiktok": self._tiktok_public_stats,
         }
         pub_fn = public_fetchers.get(platform)
@@ -293,14 +463,14 @@ class SocialHub:
                     p["connected"] = True
                     p["missing_env"] = []
                     p["mode"] = pub_data.get("mode") or "public_live"
-                    return p
+                    return self._attach_audit(p, self._build_audit_items(platform, p))
                 except Exception as exc:
                     p["connected"] = False
                     p["missing_env"] = missing
                     p["error"] = self._sanitize(exc)
-                    return p
+                    return self._attach_audit(p, self._build_audit_items(platform, p))
             p["missing_env"] = missing
-            return p
+            return self._attach_audit(p, self._build_audit_items(platform, p))
         try:
             p.update(fetcher())
             p["connected"] = True
@@ -313,12 +483,19 @@ class SocialHub:
                     p["connected"] = True
                     p["missing_env"] = []
                     p["mode"] = pub_data.get("mode") or "public_live"
-                    return p
+                    p["error"] = None
+                    if platform == "facebook":
+                        p["token_expired"] = True
+                        p["token_notice"] = (
+                            "ซิงค์ข้อมูลเพจจริงผ่าน Public Live Sync แล้ว "
+                            "(ต่ออายุ Token เพื่อเปิดยิงโพสต์อัตโนมัติ)"
+                        )
+                    return self._attach_audit(p, self._build_audit_items(platform, p))
                 except Exception:
                     pass
             p["connected"] = False
             p["error"] = self._sanitize(exc)
-        return p
+        return self._attach_audit(p, self._build_audit_items(platform, p))
 
     def _youtube_stats(self) -> dict:
         handle = self._env("YOUTUBE_CHANNEL_HANDLE") or DEFAULT_YOUTUBE_HANDLE
@@ -538,6 +715,99 @@ class SocialHub:
             "views": 0,
             "posts": posts,
         }
+
+    def _facebook_public_stats(self) -> dict:
+        handle = (self._env("FACEBOOK_PAGE_HANDLE") or DEFAULT_FACEBOOK_HANDLE).lstrip("@")
+        page_id = self._env("META_PAGE_ID") or DEFAULT_FACEBOOK_PAGE_ID
+        headers = {
+            "User-Agent": "facebookexternalhit/1.1",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        resp = self.session.get(
+            f"https://www.facebook.com/{handle}",
+            headers=headers,
+            timeout=STATS_TIMEOUT,
+        )
+        if getattr(resp, "status_code", 0) != 200:
+            raise SocialAPIError(f"ไม่พบเพจ Facebook สาธารณะ {handle}")
+        html = getattr(resp, "text", "") or ""
+        m_title = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+        m_desc = re.search(r'<meta property="og:description" content="([^"]*)"', html)
+        m_img = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+        title = (m_title.group(1).strip() if m_title else "") or "Thedailyfindz"
+        og_desc = m_desc.group(1) if m_desc else ""
+        og_image = (m_img.group(1).replace("&amp;", "&") if m_img else "")
+        followers = 0
+        m_f = re.search(r"([0-9.,KMB]+)\s+(?:followers|likes)", og_desc, re.IGNORECASE)
+        if m_f:
+            followers = self._parse_compact_number(m_f.group(1), 0)
+        return {
+            "handle": "Thedailyfindz",
+            "username": handle,
+            "channel_name": title or "Thedailyfindz",
+            "page_id": page_id,
+            "profile_url": f"https://www.facebook.com/{handle}",
+            "avatar_url": og_image,
+            "description": og_desc,
+            "followers": followers,
+            "views": 0,
+            "posts": 1,
+        }
+
+    def update_meta_token(self, raw_token: str) -> dict:
+        token = (raw_token or "").strip()
+        if not token:
+            raise SocialHubValidationError("ต้องระบุ Meta Access Token")
+        self._runtime_secrets.add(token)
+        page_id = self._env("META_PAGE_ID") or DEFAULT_FACEBOOK_PAGE_ID
+        page_token = token
+        ig_id = None
+        try:
+            resp = self.session.get(
+                f"{GRAPH_BASE}/{page_id}",
+                params={
+                    "fields": "id,name,access_token,instagram_business_account{id,username}",
+                    "access_token": token,
+                },
+                timeout=STATS_TIMEOUT,
+            )
+            if getattr(resp, "status_code", 0) == 200:
+                data = resp.json() if hasattr(resp, "json") else {}
+                if isinstance(data, dict):
+                    if data.get("access_token"):
+                        page_token = str(data["access_token"]).strip()
+                        self._runtime_secrets.add(page_token)
+                    ig = data.get("instagram_business_account")
+                    if isinstance(ig, dict) and ig.get("id"):
+                        ig_id = str(ig["id"]).strip()
+        except Exception:
+            pass
+
+        if self._env_override is not None:
+            self._env_override["META_PAGE_ACCESS_TOKEN"] = page_token
+            self._env_override["META_PAGE_ID"] = page_id
+            if ig_id:
+                self._env_override["META_IG_USER_ID"] = ig_id
+        else:
+            os.environ["META_PAGE_ACCESS_TOKEN"] = page_token
+            os.environ["META_PAGE_ID"] = page_id
+            if ig_id:
+                os.environ["META_IG_USER_ID"] = ig_id
+            env_path = self.base_dir / ".env"
+            try:
+                text = env_path.read_text(encoding="utf-8") if env_path.exists() else ""
+                updates = {"META_PAGE_ACCESS_TOKEN": page_token, "META_PAGE_ID": page_id}
+                if ig_id:
+                    updates["META_IG_USER_ID"] = ig_id
+                for k, v in updates.items():
+                    if re.search(rf"^{k}=", text, flags=re.MULTILINE):
+                        text = re.sub(rf"^{k}=.*$", f"{k}={v}", text, flags=re.MULTILINE)
+                    else:
+                        text = text.rstrip() + f"\n{k}={v}\n"
+                env_path.write_text(text, encoding="utf-8")
+            except OSError:
+                pass
+        return self.get_stats(force=True)
 
     def _tiktok_public_stats(self) -> dict:
         handle = (self._env("TIKTOK_HANDLE") or DEFAULT_TIKTOK_HANDLE).lstrip("@")

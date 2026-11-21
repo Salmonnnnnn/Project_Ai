@@ -10,6 +10,7 @@ import threading
 import time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from datetime import datetime, timezone
+from pathlib import Path
 
 if sys.platform.startswith("win"):
     try:
@@ -331,6 +332,35 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             return
 
         path = self.path.split("?")[0]
+        if path.startswith("/media/branding/") or path.startswith("/media/outbox/"):
+            media_root = (Path(os.getcwd()) / "media").resolve()
+            rel_part = path[len("/media/"):]
+            candidate = (media_root / rel_part).resolve()
+            if media_root not in candidate.parents or not candidate.is_file():
+                self._send_json({"error": "Media file not found"}, status=404)
+                return
+            ext = candidate.suffix.lower()
+            ctype_map = {
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".png": "image/png",
+                ".webp": "image/webp",
+                ".mp4": "video/mp4",
+                ".mov": "video/quicktime",
+            }
+            ctype = ctype_map.get(ext, "application/octet-stream")
+            data = candidate.read_bytes()
+            query = self.path.split("?", 1)[1] if "?" in self.path else ""
+            is_download = any(p in ("download=1", "download=true") for p in query.split("&"))
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            if is_download:
+                self.send_header("Content-Disposition", f'attachment; filename="{candidate.name}"')
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
         if path in ("/api/social/stats", "/api/social/status", "/api/social/outbox"):
             try:
                 hub = get_social_hub()
@@ -386,6 +416,20 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             body = {}
 
         path = self.path.split("?")[0]
+        if path == "/api/social/token":
+            if not isinstance(body, dict):
+                self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
+                return
+            try:
+                raw_token = body.get("token") or body.get("access_token") or ""
+                stats = get_social_hub().update_meta_token(raw_token)
+                self._send_json({"status": "ok", "stats": stats})
+            except SocialHubValidationError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"social hub error: {type(exc).__name__}"}, status=500)
+            return
+
         if path == "/api/social/post":
             if not isinstance(body, dict):
                 self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)

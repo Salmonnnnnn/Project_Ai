@@ -745,3 +745,58 @@ def test_tiktok_public_stats_sync(temp_project):
     assert tt["likes"] == 0
     assert tt["views"] == 0
 
+
+def test_facebook_public_stats_fallback_when_token_expired(temp_project):
+    """When Facebook Graph API token is expired (HTTP 400), falls back to public live sync."""
+    fb_err = MockResponse(400, {"error": {"message": "Session has expired", "code": 190}})
+    fb_html = (
+        '<html><head>'
+        '<meta property="og:title" content="Thedailyfindz">'
+        '<meta property="og:description" content="Thedailyfindz. 0 likes · 0 talking about this. Digital creator">'
+        '<meta property="og:image" content="https://scontent.xx.fbcdn.net/v/avatar.jpg">'
+        '</head><body></body></html>'
+    )
+    # _facebook_stats tries primary request (400), then token exchange fallback (400), then _facebook_public_stats (200)
+    mock_session = MockSession([fb_err, fb_err, MockResponse(200, text=fb_html)])
+    env = {
+        "SOCIAL_PUBLIC_SYNC": "true",
+        "META_PAGE_ID": "1354737094398990",
+        "META_PAGE_ACCESS_TOKEN": "expired_token_12345",
+    }
+    hub = SocialHub(session=mock_session, env=env, base_dir=temp_project)
+    fb = hub._platform_stats("facebook", hub._facebook_stats)
+
+    assert fb["connected"] is True
+    assert fb["mode"] == "public_live"
+    assert fb["handle"] == "Thedailyfindz"
+    assert fb["username"] == "thedailyfindz.studio"
+    assert fb["profile_url"] == "https://www.facebook.com/thedailyfindz.studio"
+    assert fb["posts"] == 1
+    assert fb["token_expired"] is True
+    assert fb["error"] is None
+
+
+def test_stats_includes_brand_kit_and_launchpad_and_audit(temp_project):
+    """get_stats() includes brand_kit, launchpad (3 scripts + 5 affiliate items), and per-platform audit_items."""
+    hub = SocialHub(session=MockSession(), env={}, base_dir=temp_project)
+    stats = hub.get_stats()
+
+    assert "brand_kit" in stats
+    bk = stats["brand_kit"]
+    assert "🎬 คอนเทนต์ไวรัล" in bk["standard_bio"]
+    assert len(bk["assets"]) == 3
+    assert len(bk["linktree_template"]) >= 4
+
+    assert "launchpad" in stats
+    lp = stats["launchpad"]
+    assert len(lp["scripts"]) == 3
+    assert lp["scripts"][0]["ep"] == "EP.1"
+    assert len(lp["affiliate_basket"]) == 5
+
+    for p in PLATFORMS:
+        p_info = stats["platforms"][p]
+        assert "audit_items" in p_info
+        assert len(p_info["audit_items"]) >= 3
+        assert isinstance(p_info["profile_score_pct"], int)
+
+

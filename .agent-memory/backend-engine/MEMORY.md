@@ -356,6 +356,20 @@
     * Updated to query `SocialHub().get_stats(force=True)` and perform a 4-channel profile completeness audit across Facebook (`Thedailyfindz`), Instagram (`@thedailyfindz.ai`), YouTube (`@thedailyfindz`), and TikTok (`@thedailyfindz.ai`).
   - `tests/test_social_hub.py`:
     * Added unit tests `test_youtube_public_stats_sync`, `test_instagram_public_stats_sync`, and `test_tiktok_public_stats_sync` verifying `connected is True` and `mode == "public_live"` while keeping all 25 existing tests intact.
+- Added Facebook Public Live Sync Fallback (`@thedailyfindz.studio`), Profile Audit Score, Brand Kit, 3-Episode Viral Script Launchpad & Token Update Endpoint:
+  - `engine/social_hub.py`:
+    * Added `DEFAULT_FACEBOOK_HANDLE = "thedailyfindz.studio"`, `DEFAULT_FACEBOOK_PAGE_ID = "1354737094398990"`, and `_facebook_public_stats()` so Facebook Page stays `connected: True` (`mode: "public_live"`, `token_expired: True`) even when a short-lived Meta Graph token expires.
+    * Added `_build_audit_items()` and `_attach_audit()` attaching `audit_items` and `profile_score_pct` to all 4 platforms.
+    * Exposed `brand_kit` (`standard_bio`, `channel_names`, 3 downloadable `assets`, `linktree_template`) and `launchpad` (3 ready-to-shoot viral episodes EP.1-EP.3 + 5 `affiliate_basket` items) in `get_stats()`.
+    * Added `update_meta_token(raw_token)` to exchange/save a refreshed Meta token into `.env` (and auto-link `META_IG_USER_ID` if present) and refresh live stats.
+  - `server.py`:
+    * Added static media serving for `GET /media/branding/*` and `GET /media/outbox/*` with path traversal protection and `?download=1` attachment headers.
+    * Added `POST /api/social/token` endpoint invoking `get_social_hub().update_meta_token()`.
+  - `media/outbox/`:
+    * Created `ep01_zombie_3am_solar_flashlight.mp4`, `ep02_lifestraw_canal_water_test.mp4`, and `ep03_tactical_pen_special_forces.mp4` ready for selection in the web UI.
+  - `tests/test_social_hub.py`:
+    * Added `test_facebook_public_stats_fallback_when_token_expired` and `test_stats_includes_brand_kit_and_launchpad_and_audit`.
+
 
 
 

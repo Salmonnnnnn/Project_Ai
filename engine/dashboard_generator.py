@@ -3137,6 +3137,22 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
     </div>
 
     <!-- ================================================================== -->
+    <!-- 📡 LIVE 4-CHANNEL SOCIAL STATUS BAR (#hqSocialQuickBar)            -->
+    <!-- ================================================================== -->
+    <div id="hqSocialQuickBar" style="background:var(--bg-card);border:1.5px solid var(--border-col);border-left:5px solid #10b981;border-radius:14px;padding:10px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 4px 14px rgba(15,23,42,0.06)">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:260px">
+            <strong style="font-size:0.84rem;color:var(--text-main);white-space:nowrap">📡 สถานะโซเชียลมีเดีย 4 ช่องทางสด — หาทำไปเรื่อย | thedailyfindz.ai</strong>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.78rem;font-weight:800">
+                <span class="pill" style="background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);padding:4px 10px">🔴 YouTube: <span id="hqSocialPill_youtube">🟢 The Daily Findz (@thedailyfindz)</span></span>
+                <span class="pill" style="background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);padding:4px 10px">📸 Instagram: <span id="hqSocialPill_instagram">🟢 Hatumpai (@thedailyfindz.ai)</span></span>
+                <span class="pill" style="background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);padding:4px 10px">📘 Facebook: <span id="hqSocialPill_facebook">🟢 Thedailyfindz (@thedailyfindz.studio)</span></span>
+                <span class="pill" style="background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);padding:4px 10px">🎵 TikTok: <span id="hqSocialPill_tiktok">🟢 Hatum Pai (@thedailyfindz.ai)</span></span>
+            </div>
+        </div>
+        <button class="cozy-btn" onclick="switchPage('page-meme-studio')" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.8rem;white-space:nowrap">🚀 เปิดศูนย์ควบคุม Social Hub & ชุดตกแต่งโปรไฟล์ครบวงจร ↗</button>
+    </div>
+
+    <!-- ================================================================== -->
     <!-- SLEEK MINIMAL LIVE WORKFLOW & DIALOGUE STRIP UNDER 3D ISLAND        -->
     <!-- ================================================================== -->
     <div class="minimal-island-workflow-strip" id="minimalIslandWorkflowStrip">
@@ -3482,6 +3498,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                     </div>
                 </div>
                 <div id="socialStatusNote_youtube" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+                <div id="socialAudit_youtube" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
             </div>
 
             <!-- Instagram Stat Card -->
@@ -3508,6 +3525,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                     </div>
                 </div>
                 <div id="socialStatusNote_instagram" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+                <div id="socialAudit_instagram" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
             </div>
 
             <!-- Facebook Stat Card -->
@@ -3534,6 +3552,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                     </div>
                 </div>
                 <div id="socialStatusNote_facebook" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+                <div id="socialAudit_facebook" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
             </div>
 
             <!-- TikTok Stat Card -->
@@ -3560,6 +3579,259 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                     </div>
                 </div>
                 <div id="socialStatusNote_tiktok" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
+                <div id="socialAudit_tiktok" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
+            </div>
+        </div>
+
+        <!-- 1.5 🎨 ชุดตกแต่งโปรไฟล์ & รูปปกพร้อมดาวน์โหลด + ช่องต่ออายุ Token บนหน้าเว็บ (#socialBrandKitSection) -->
+        <div id="socialBrandKitSection" style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px;margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
+                <div>
+                    <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
+                        🎨 ชุดตกแต่งโปรไฟล์ & รูปปกพร้อมดาวน์โหลด + ช่องต่ออายุ Token บนหน้าเว็บ (Brand Kit & Token Updater)
+                    </strong>
+                    <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px">
+                        ดาวน์โหลดรูปโปรไฟล์และรูปปกที่สร้างเสร็จแล้วเพื่อนำไปอัปโหลดแก้จุดที่ยังขาดบน YouTube / Facebook พร้อมคัดลอก Bio มาตรฐานและต่ออายุ Meta Token ได้ทันที
+                    </div>
+                </div>
+                <span class="pill" style="background:rgba(139,92,246,0.15);color:#8b5cf6;border:1px solid rgba(139,92,246,0.35);font-weight:800;font-size:0.75rem">
+                    ✨ Brand Kit Ready
+                </span>
+            </div>
+
+            <!-- 3 Visual Asset Cards with Image Preview & Download Button -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:14px">
+                <!-- Asset 1: Avatar -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+                    <div>
+                        <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:6px">🐱 1. รูปโปรไฟล์แมวมีม (Avatar 1:1)</div>
+                        <div style="width:100%;height:130px;background:#0f172a;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-soft)">
+                            <img src="/media/branding/thedailyfindz_avatar.jpg" alt="thedailyfindz Avatar" style="max-width:100%;max-height:100%;object-fit:contain">
+                        </div>
+                    </div>
+                    <a href="/media/branding/thedailyfindz_avatar.jpg?download=1" download="thedailyfindz_avatar.jpg" class="cozy-btn" style="text-decoration:none;text-align:center;font-size:0.78rem;font-weight:800;padding:7px 12px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);border-radius:8px;display:block">⬇️ ดาวน์โหลด Avatar</a>
+                </div>
+
+                <!-- Asset 2: YouTube Banner -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+                    <div>
+                        <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:6px">🔴 2. รูปปกช่อง YouTube Banner (2560x1440)</div>
+                        <div style="width:100%;height:130px;background:#0f172a;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-soft)">
+                            <img src="/media/branding/thedailyfindz_youtube_banner.jpg" alt="YouTube Banner" style="width:100%;height:100%;object-fit:cover">
+                        </div>
+                    </div>
+                    <a href="/media/branding/thedailyfindz_youtube_banner.jpg?download=1" download="thedailyfindz_youtube_banner.jpg" class="cozy-btn" style="text-decoration:none;text-align:center;font-size:0.78rem;font-weight:800;padding:7px 12px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:8px;display:block">⬇️ ดาวน์โหลดปก YouTube (แก้จุดที่ยังขาดบน YT)</a>
+                </div>
+
+                <!-- Asset 3: Facebook Cover -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+                    <div>
+                        <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:6px">📘 3. รูปหน้าปกเพจ Facebook Cover (16:9)</div>
+                        <div style="width:100%;height:130px;background:#0f172a;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-soft)">
+                            <img src="/media/branding/thedailyfindz_facebook_cover.jpg" alt="Facebook Cover" style="width:100%;height:100%;object-fit:cover">
+                        </div>
+                    </div>
+                    <a href="/media/branding/thedailyfindz_facebook_cover.jpg?download=1" download="thedailyfindz_facebook_cover.jpg" class="cozy-btn" style="text-decoration:none;text-align:center;font-size:0.78rem;font-weight:800;padding:7px 12px;background:#dbeafe;border:1px solid #93c5fd;color:#1e40af;border-radius:8px;display:block">⬇️ ดาวน์โหลดปก Facebook (แก้จุดที่ยังขาดบน FB)</a>
+                </div>
+            </div>
+
+            <!-- Bio 3 Lines + Linktree Template Grid -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px">
+                <!-- Standard 3-Line Bio Box -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                        <strong style="font-size:0.82rem;color:var(--text-main)">📝 Bio มาตรฐาน 3 บรรทัด (สำหรับ FB / TikTok / IG / YT)</strong>
+                        <button type="button" class="cozy-btn gold" onclick="copyStandardSocialBio()" style="font-size:0.74rem;font-weight:800;padding:4px 10px">📋 คัดลอก Bio 3 บรรทัดไปวางใน Facebook / TikTok / IG</button>
+                    </div>
+                    <pre id="standardSocialBioText" style="margin:0;padding:10px;background:var(--bg-sub);border:1px solid var(--border-soft);border-radius:8px;font-size:0.78rem;font-weight:700;color:var(--text-main);line-height:1.55;white-space:pre-wrap;font-family:inherit">🎬 คอนเทนต์ไวรัล • ซอมบี้ & สถานการณ์สมมุติ
+📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon & ของน่าลอง
+🛒 พิกัดสินค้า ⬇️</pre>
+                </div>
+
+                <!-- 6 Linktree Buttons Template Box -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                        <strong style="font-size:0.82rem;color:var(--text-main)">🔗 โครงสร้างปุ่ม Linktree / Link in Bio (6 ปุ่มทำเงิน)</strong>
+                        <button type="button" class="cozy-btn" onclick="copyLinktreeTemplate()" style="font-size:0.74rem;font-weight:800;padding:4px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกโครงสร้าง Link in Bio</button>
+                    </div>
+                    <div id="linktreeTemplateText" style="padding:10px;background:var(--bg-sub);border:1px solid var(--border-soft);border-radius:8px;font-size:0.75rem;color:var(--text-main);line-height:1.55">
+                        <div>1️⃣ 🔦 <strong>[EP.1] วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน</strong> (พิกัด Shopee / Lazada)</div>
+                        <div>2️⃣ 💧 <strong>[EP.2] หลอดกรองน้ำพกพา LifeStraw เปลี่ยนน้ำคลองเป็นน้ำดื่ม</strong></div>
+                        <div>3️⃣ 🖊️ <strong>[EP.3] ปากกา Tactical Pen เกรดอากาศยาน ทุบกระจกแตก</strong></div>
+                        <div>4️⃣ 🎒 <strong>กระเป๋ายังชีพฉุกเฉิน 72 ชั่วโมง (ชุดรวมไอเทมเอาชีวิตรอด)</strong></div>
+                        <div>5️⃣ 🥫 <strong>อาหารแห้งฉุกเฉินอายุเก็บรักษา 25 ปี (Emergency Ration)</strong></div>
+                        <div>6️⃣ ▶️ <strong>ดูคลิปเต็ม 8-12 นาทีบน YouTube: The Daily Findz (@thedailyfindz)</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Meta Token Updater Input Row -->
+            <div style="background:var(--bg-card);border:1px solid var(--border-col);border-left:4px solid #3b82f6;border-radius:10px;padding:12px">
+                <div style="font-size:0.8rem;font-weight:800;color:var(--text-main);margin-bottom:6px">
+                    🔑 ช่องวางต่ออายุ Meta Access Token สดบนหน้าเว็บ (เชื่อม Instagram & Facebook Page Auto-Post ทันที):
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                    <input type="password" id="socialMetaTokenInput" class="input-clean" placeholder="วาง Meta Access Token จาก Graph API Explorer ที่นี่เพื่อเปิดโหมดยิงโพสต์อัตโนมัติ..." style="flex:1;min-width:260px;background:var(--bg-sub);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem">
+                    <button type="button" id="btnSaveSocialMetaToken" class="cozy-btn" onclick="saveSocialMetaTokenFromWeb()" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#ffffff;border:none;font-weight:800;font-size:0.8rem;padding:8px 16px;border-radius:8px;cursor:pointer">
+                        💾 บันทึก Meta Token & ซิงค์สถานะสดทันที
+                    </button>
+                    <span id="socialMetaTokenStatusMsg" style="font-size:0.76rem;font-weight:700;color:#10b981"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1.6 🎬 คลังสคริปต์ไวรัล 3 คลิปแรก (EP.1 - EP.3) & ตะกร้าสินค้า Affiliate 5 ชิ้นบนหน้าเว็บ (#socialLaunchpadSection) -->
+        <div id="socialLaunchpadSection" style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px;margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
+                <div>
+                    <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
+                        🎬 คลังสคริปต์ไวรัล 3 คลิปแรก (EP.1 - EP.3) & ตะกร้าสินค้า Affiliate 5 ชิ้นบนหน้าเว็บ
+                    </strong>
+                    <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px">
+                        กดปุ่ม &quot;⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที&quot; เพื่อกรอกไฟล์วิดีโอ หัวข้อ และแคปชันพร้อมแฮชแท็กลงในระบบโพสต์ด้านล่างในคลิกเดียว
+                    </div>
+                </div>
+                <span class="pill" style="background:rgba(245,158,11,0.15);color:#d97706;border:1px solid rgba(245,158,11,0.35);font-weight:800;font-size:0.75rem">
+                    🔥 3 Viral Scripts + 5 Affiliate SKUs
+                </span>
+            </div>
+
+            <!-- 3 Episode Script Cards -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px">
+                <!-- EP.1 Card -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #ef4444;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
+                            <span class="pill" style="background:#fee2e2;color:#991b1b;font-weight:800;font-size:0.72rem">🎬 EP.1 • Zombie Survival</span>
+                            <code style="font-size:0.68rem;color:var(--text-sub)">ep01_zombie_3am_solar_flashlight.mp4</code>
+                        </div>
+                        <div style="font-size:0.88rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
+                            ถ้าซอมบี้บุกไทยตอนตี 3 คุณจะเลือกหยิบอะไรใน 10 วินาที?
+                        </div>
+                        <div style="font-size:0.74rem;color:#0284c7;font-weight:800;margin-bottom:8px">
+                            🛒 สินค้าผูกตะกร้า: วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--text-main);line-height:1.5;background:var(--bg-sub);padding:10px;border-radius:8px;border:1px solid var(--border-soft)">
+                            <div><strong>🪝 Hook (0-3s):</strong> &quot;เสียงไซเรนดังตอนตี 3 ไฟดับทั้งกรุงเทพฯ ซอมบี้วิ่งอยู่หน้าปากซอย คุณมีเวลา 10 วินาที หยิบอะไร?!&quot;</div>
+                            <div style="margin-top:4px"><strong>📽️ Body (3-20s):</strong> &quot;90% หยิบมือถือ แต่แบตเหลือ 8% สัญญาณเน็ตล่ม! คนที่รอดจริงคือคนที่มีเจ้านี่... วิทยุฉุกเฉินโซลาร์เซลล์พ่วงไฟฉายมือหมุน ปั่นมือ 1 นาที ไฟสว่างจ้า ชาร์จมือถือได้ รับคลื่นวิทยุกู้ภัยได้แม้เสาสัญญาณล่ม!&quot;</div>
+                            <div style="margin-top:4px"><strong>⚡ Twist (20-30s):</strong> &quot;ไม่ต้องรอซอมบี้บุก แค่ไฟดับพายุเข้าคืนนี้ก็ได้ใช้แล้ว!&quot;</div>
+                            <div style="margin-top:4px"><strong>📣 CTA & Hashtags:</strong> &quot;พิกัดตัวท็อปอยู่ในลิงก์หน้าโปรไฟล์ กดดูก่อนของหมด! #หาทำไปเรื่อย #thedailyfindz #เอาชีวิตรอด #ซอมบี้ #ไอเทมลับ&quot;</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="cozy-btn" onclick="copyLaunchpadScript(0)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกบทพูด + แฮชแท็ก</button>
+                        <button type="button" class="cozy-btn green" onclick="fillSocialPostFromLaunchpad(0)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px">⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที</button>
+                    </div>
+                </div>
+
+                <!-- EP.2 Card -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #0284c7;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
+                            <span class="pill" style="background:#e0f2fe;color:#0369a1;font-weight:800;font-size:0.72rem">🎬 EP.2 • Extreme Gadget Test</span>
+                            <code style="font-size:0.68rem;color:var(--text-sub)">ep02_lifestraw_canal_water_test.mp4</code>
+                        </div>
+                        <div style="font-size:0.88rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
+                            หลอดดูดน้ำที่เปลี่ยนน้ำคลองให้ดื่มได้จริงหรอ?!
+                        </div>
+                        <div style="font-size:0.74rem;color:#0284c7;font-weight:800;margin-bottom:8px">
+                            🛒 สินค้าผูกตะกร้า: หลอดกรองน้ำพกพา LifeStraw
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--text-main);line-height:1.5;background:var(--bg-sub);padding:10px;border-radius:8px;border:1px solid var(--border-soft)">
+                            <div><strong>🪝 Hook (0-3s):</strong> &quot;ถ้าหลงป่าหรือติดน้ำท่วมแล้วเหลือแค่น้ำคลองขุ่น ๆ แบบนี้... กล้าใช้หลอดนี้ดูดดื่มสด ๆ ไหม?!&quot;</div>
+                            <div style="margin-top:4px"><strong>📽️ Body (3-20s):</strong> &quot;นี่คือหลอดกรองน้ำ LifeStraw เทคโนโลยีไมโครเมมเบรน กรองแบคทีเรียและปรสิตได้ 99.9999%! น้ำขุ่นแค่ไหน ดูดผ่านไส้กรองปุ๊บ สะอาดใสไร้กลิ่นคาว กรองน้ำได้ถึง 4,000 ลิตรโดยไม่ต้องใช้ไฟฟ้าเลย!&quot;</div>
+                            <div style="margin-top:4px"><strong>⚡ Twist (20-30s):</strong> &quot;แท่งเล็กแค่นี้ แต่ช่วยชีวิตนักเดินป่ามาแล้วทั่วโลก!&quot;</div>
+                            <div style="margin-top:4px"><strong>📣 CTA & Hashtags:</strong> &quot;แปะพิกัดของแท้ไว้ที่ลิงก์หน้าไบโอแล้ว กดเซฟคลิปไว้เลย! #หาทำไปเรื่อย #thedailyfindz #LifeStraw #เดินป่า #ของมันต้องมี&quot;</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="cozy-btn" onclick="copyLaunchpadScript(1)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกบทพูด + แฮชแท็ก</button>
+                        <button type="button" class="cozy-btn green" onclick="fillSocialPostFromLaunchpad(1)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px">⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที</button>
+                    </div>
+                </div>
+
+                <!-- EP.3 Card -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #f59e0b;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
+                            <span class="pill" style="background:#fef3c7;color:#92400e;font-weight:800;font-size:0.72rem">🎬 EP.3 • Everyday Carry (EDC)</span>
+                            <code style="font-size:0.68rem;color:var(--text-sub)">ep03_tactical_pen_special_forces.mp4</code>
+                        </div>
+                        <div style="font-size:0.88rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
+                            ปากกาแท่งละ 200 แต่ทำไมหน่วยรบพิเศษพกทุกคน?
+                        </div>
+                        <div style="font-size:0.74rem;color:#0284c7;font-weight:800;margin-bottom:8px">
+                            🛒 สินค้าผูกตะกร้า: ปากกา Tactical Pen เกรดอากาศยาน
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--text-main);line-height:1.5;background:var(--bg-sub);padding:10px;border-radius:8px;border:1px solid var(--border-soft)">
+                            <div><strong>🪝 Hook (0-3s):</strong> &quot;มองเผิน ๆ นี่คือปากกาเซ็นเอกสารธรรมดา... แต่ทำไมหน่วยรบพิเศษและนักบินถึงพกติดตัวตลอดเวลา?!&quot;</div>
+                            <div style="margin-top:4px"><strong>📽️ Body (3-20s):</strong> &quot;เพราะบอดี้ทำจากอะลูมิเนียมเกรดอากาศยาน แข็งแกร่งจนรถทับไม่แบน! หัวปากกาฝังทังสเตนคาร์ไบด์ ถ้ารถตกน้ำประตูเปิดไม่ได้ กระแทกกระจกนิรภัยทีเดียวแตกละเอียดในเสี้ยววินาที แถมมีไฟฉายและมีดพับซ่อนข้างใน!&quot;</div>
+                            <div style="margin-top:4px"><strong>⚡ Twist (20-30s):</strong> &quot;พกขึ้นเครื่องได้ ไม่ผิดกฎหมาย แต่ช่วยชีวิตในนาทีฉุกเฉินได้จริง!&quot;</div>
+                            <div style="margin-top:4px"><strong>📣 CTA & Hashtags:</strong> &quot;ราคาหลักร้อยแต่คุ้มหลักล้าน พิกัดอยู่ในตะกร้าหน้าโปรไฟล์เลย! #หาทำไปเรื่อย #thedailyfindz #TacticalPen #EDC #ไอเทมป้องกันตัว&quot;</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="cozy-btn" onclick="copyLaunchpadScript(2)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกบทพูด + แฮชแท็ก</button>
+                        <button type="button" class="cozy-btn green" onclick="fillSocialPostFromLaunchpad(2)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px">⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🛒 ตารางตะกร้าสินค้า Affiliate ทำเงิน 5 รายการ -->
+            <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
+                <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:8px">
+                    🛒 ตารางตะกร้าสินค้า Affiliate ทำเงิน 5 รายการ (5 High-Converting Viral Affiliate SKUs)
+                </div>
+                <div class="table-wrap">
+                    <table style="width:100%;font-size:0.78rem">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>ชื่อสินค้า (Affiliate Product SKU)</th>
+                                <th>คลิปที่ผูก (Linked Episode)</th>
+                                <th>แพลตฟอร์มตะกร้า</th>
+                                <th style="text-align:right">ค่าคอมมิชชั่น</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td>🔦 <strong>วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน 5-in-1 (Powerbank 4000mAh)</strong></td>
+                                <td><code>EP.1 ซอมบี้บุกตอนตี 3</code></td>
+                                <td><span class="pill" style="background:#ffedd5;color:#c2410c;font-weight:800;font-size:0.7rem">Shopee / Lazada / TikTok Shop</span></td>
+                                <td style="text-align:right;font-weight:900;color:#10b981">12% – 18%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td>💧 <strong>หลอดกรองน้ำพกพา LifeStraw Personal Water Filter ของแท้</strong></td>
+                                <td><code>EP.2 เปลี่ยนน้ำคลองเป็นน้ำดื่ม</code></td>
+                                <td><span class="pill" style="background:#e0f2fe;color:#0369a1;font-weight:800;font-size:0.7rem">Shopee / Lazada / Amazon</span></td>
+                                <td style="text-align:right;font-weight:900;color:#10b981">10% – 15%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3</strong></td>
+                                <td>🖊️ <strong>ปากกา Tactical Pen เกรดอากาศยาน + หัวทังสเตนทุบกระจกนิรภัย</strong></td>
+                                <td><code>EP.3 ปากกาหน่วยรบพิเศษ</code></td>
+                                <td><span class="pill" style="background:#fef3c7;color:#92400e;font-weight:800;font-size:0.7rem">TikTok Shop / Shopee</span></td>
+                                <td style="text-align:right;font-weight:900;color:#10b981">15% – 20%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4</strong></td>
+                                <td>🎒 <strong>ชุดกระเป๋ายังชีพฉุกเฉิน 72 ชั่วโมง (Emergency Survival Kit 35 ชิ้น)</strong></td>
+                                <td><code>EP.1 - EP.3 (Bundle ตะกร้าหลัก)</code></td>
+                                <td><span class="pill" style="background:#dcfce7;color:#166534;font-weight:800;font-size:0.7rem">Shopee / Lazada / Amazon</span></td>
+                                <td style="text-align:right;font-weight:900;color:#10b981">10% – 16%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5</strong></td>
+                                <td>🥫 <strong>อาหารแห้งฉุกเฉิน Seven Oceans / Emergency Ration อายุเก็บ 25 ปี</strong></td>
+                                <td><code>EP.1 & คลิปยาว YouTube 8-12 นาที</code></td>
+                                <td><span class="pill" style="background:#f3e8ff;color:#6b21a8;font-weight:800;font-size:0.7rem">Shopee / TikTok Shop</span></td>
+                                <td style="text-align:right;font-weight:900;color:#10b981">8% – 14%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -12897,6 +13169,8 @@ async function loadSocialHubStats(force = false) {{
             const viewsEl = document.getElementById('socialViews_' + plat);
             const postsEl = document.getElementById('socialPosts_' + plat);
             const noteEl = document.getElementById('socialStatusNote_' + plat);
+            const auditEl = document.getElementById('socialAudit_' + plat);
+            const hqPillEl = document.getElementById('hqSocialPill_' + plat);
             const cb = document.getElementById('socialPlat_' + plat);
             const hint = document.getElementById('socialPlatHint_' + plat);
             const lbl = document.getElementById('socialPlatLabel_' + plat);
@@ -12913,14 +13187,25 @@ async function loadSocialHubStats(force = false) {{
                 }}
             }}
 
-            if (handleEl && (p.handle || p.channel_name)) {{
-                const label = (p.channel_name && p.handle && p.channel_name !== p.handle)
-                    ? `${{p.channel_name}} (${{p.handle}})`
-                    : (p.handle || p.channel_name);
+            const label = (p.channel_name && p.handle && p.channel_name !== p.handle)
+                ? `${{p.channel_name}} (${{p.handle}})`
+                : (p.handle || p.channel_name || '');
+
+            if (handleEl && label) {{
                 if (p.profile_url) {{
                     handleEl.innerHTML = `<a href="${{p.profile_url}}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${{label}} ↗</a>`;
                 }} else {{
                     handleEl.textContent = label;
+                }}
+            }}
+
+            if (hqPillEl && label) {{
+                const dot = p.connected ? '🟢' : '⚪';
+                const fCnt = (p.followers !== null && p.followers !== undefined) ? ` • ${{Number(p.followers).toLocaleString()}} ผู้ติดตาม` : '';
+                if (p.profile_url) {{
+                    hqPillEl.innerHTML = `${{dot}} <a href="${{p.profile_url}}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${{label}}${{fCnt}} ↗</a>`;
+                }} else {{
+                    hqPillEl.textContent = `${{dot}} ${{label}}${{fCnt}}`;
                 }}
             }}
 
@@ -12953,6 +13238,22 @@ async function loadSocialHubStats(force = false) {{
                 }} else {{
                     noteEl.innerHTML = `<span style="color:var(--text-sub)">ยังไม่ได้ตั้งค่า API</span>`;
                 }}
+            }}
+
+            if (auditEl) {{
+                let auditHtml = '';
+                if (Array.isArray(p.audit_items) && p.audit_items.length > 0) {{
+                    auditHtml += p.audit_items.map(item => {{
+                        const icon = item.done ? '✅' : '⚠️';
+                        const col = item.done ? '#10b981' : '#f59e0b';
+                        const hintTxt = item.hint ? ` <span style="color:var(--text-sub)">(${{item.hint}})</span>` : '';
+                        return `<div style="color:${{col}};font-weight:700">${{icon}} ${{item.label || ''}}${{hintTxt}}</div>`;
+                    }}).join('');
+                }}
+                if (p.token_notice) {{
+                    auditHtml += `<div style="margin-top:4px;color:#0284c7;font-weight:700">🔑 ${{p.token_notice}}</div>`;
+                }}
+                auditEl.innerHTML = auditHtml;
             }}
 
             if (cb) {{
@@ -13208,6 +13509,182 @@ async function confirmSocialPost() {{
             confirmBtn.textContent = '🚀 ยืนยันโพสต์จริง';
         }}
         if (previewBtn) previewBtn.disabled = false;
+    }}
+}}
+
+const SOCIAL_LAUNCHPAD_EPISODES = [
+    {{
+        ep: 'EP.1',
+        file: 'ep01_zombie_3am_solar_flashlight.mp4',
+        title: 'ถ้าซอมบี้บุกไทยตอนตี 3 คุณจะเลือกหยิบอะไรใน 10 วินาที? | หาทำไปเรื่อย',
+        product: 'วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน',
+        hook: 'เสียงไซเรนดังตอนตี 3 ไฟดับทั้งกรุงเทพฯ ซอมบี้วิ่งอยู่หน้าปากซอย คุณมีเวลา 10 วินาที หยิบอะไร?!',
+        body: '90% หยิบมือถือ แต่แบตเหลือ 8% สัญญาณเน็ตล่ม! คนที่รอดจริงคือคนที่มีเจ้านี่... วิทยุฉุกเฉินโซลาร์เซลล์พ่วงไฟฉายมือหมุน ปั่นมือ 1 นาที ไฟสว่างจ้า ชาร์จมือถือได้ รับคลื่นวิทยุกู้ภัยได้แม้เสาสัญญาณล่ม!',
+        twist: 'ไม่ต้องรอซอมบี้บุก แค่ไฟดับพายุเข้าคืนนี้ก็ได้ใช้แล้ว!',
+        cta: 'พิกัดตัวท็อปอยู่ในลิงก์หน้าโปรไฟล์ กดดูก่อนของหมด!',
+        hashtags: '#หาทำไปเรื่อย #thedailyfindz #เอาชีวิตรอด #ซอมบี้ #ไอเทมลับ'
+    }},
+    {{
+        ep: 'EP.2',
+        file: 'ep02_lifestraw_canal_water_test.mp4',
+        title: 'หลอดดูดน้ำที่เปลี่ยนน้ำคลองให้ดื่มได้จริงหรอ?! | หาทำไปเรื่อย',
+        product: 'หลอดกรองน้ำพกพา LifeStraw',
+        hook: 'ถ้าหลงป่าหรือติดน้ำท่วมแล้วเหลือแค่น้ำคลองขุ่น ๆ แบบนี้... กล้าใช้หลอดนี้ดูดดื่มสด ๆ ไหม?!',
+        body: 'นี่คือหลอดกรองน้ำ LifeStraw เทคโนโลยีไมโครเมมเบรน กรองแบคทีเรียและปรสิตได้ 99.9999%! น้ำขุ่นแค่ไหน ดูดผ่านไส้กรองปุ๊บ สะอาดใสไร้กลิ่นคาว กรองน้ำได้ถึง 4,000 ลิตรโดยไม่ต้องใช้ไฟฟ้าเลย!',
+        twist: 'แท่งเล็กแค่นี้ แต่ช่วยชีวิตนักเดินป่ามาแล้วทั่วโลก!',
+        cta: 'แปะพิกัดของแท้ไว้ที่ลิงก์หน้าไบโอแล้ว กดเซฟคลิปไว้เลย!',
+        hashtags: '#หาทำไปเรื่อย #thedailyfindz #LifeStraw #เดินป่า #ของมันต้องมี'
+    }},
+    {{
+        ep: 'EP.3',
+        file: 'ep03_tactical_pen_special_forces.mp4',
+        title: 'ปากกาแท่งละ 200 แต่ทำไมหน่วยรบพิเศษพกทุกคน? | หาทำไปเรื่อย',
+        product: 'ปากกา Tactical Pen เกรดอากาศยาน',
+        hook: 'มองเผิน ๆ นี่คือปากกาเซ็นเอกสารธรรมดา... แต่ทำไมหน่วยรบพิเศษและนักบินถึงพกติดตัวตลอดเวลา?!',
+        body: 'เพราะบอดี้ทำจากอะลูมิเนียมเกรดอากาศยาน แข็งแกร่งจนรถทับไม่แบน! หัวปากกาฝังทังสเตนคาร์ไบด์ ถ้ารถตกน้ำประตูเปิดไม่ได้ กระแทกกระจกนิรภัยทีเดียวแตกละเอียดในเสี้ยววินาที แถมมีไฟฉายและมีดพับซ่อนข้างใน!',
+        twist: 'พกขึ้นเครื่องได้ ไม่ผิดกฎหมาย แต่ช่วยชีวิตในนาทีฉุกเฉินได้จริง!',
+        cta: 'ราคาหลักร้อยแต่คุ้มหลักล้าน พิกัดอยู่ในตะกร้าหน้าโปรไฟล์เลย!',
+        hashtags: '#หาทำไปเรื่อย #thedailyfindz #TacticalPen #EDC #ไอเทมป้องกันตัว'
+    }}
+];
+
+function copyStandardSocialBio() {{
+    const bio = "🎬 คอนเทนต์ไวรัล • ซอมบี้ & สถานการณ์สมมุติ\\n📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon & ของน่าลอง\\n🛒 พิกัดสินค้า ⬇️";
+    if (navigator.clipboard) {{
+        navigator.clipboard.writeText(bio).then(() => {{
+            if (typeof showGlobalToast === 'function') showGlobalToast('📋 คัดลอก Bio มาตรฐาน 3 บรรทัดเรียบร้อยแล้ว!');
+            else alert('📋 คัดลอก Bio มาตรฐาน 3 บรรทัดเรียบร้อยแล้ว!');
+        }}).catch(() => alert(bio));
+    }} else {{
+        alert('📋 คัดลอก Bio:\\n\\n' + bio);
+    }}
+}}
+
+function copyLinktreeTemplate() {{
+    const txt = [
+        "1. 🔦 [EP.1] วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน (Shopee / Lazada)",
+        "2. 💧 [EP.2] หลอดกรองน้ำพกพา LifeStraw เปลี่ยนน้ำคลองเป็นน้ำดื่ม",
+        "3. 🖊️ [EP.3] ปากกา Tactical Pen เกรดอากาศยาน ทุบกระจกแตก",
+        "4. 🎒 กระเป๋ายังชีพฉุกเฉิน 72 ชั่วโมง (ชุดรวมไอเทมเอาชีวิตรอด)",
+        "5. 🥫 อาหารแห้งฉุกเฉินอายุเก็บรักษา 25 ปี (Emergency Ration)",
+        "6. ▶️ ดูคลิปเต็ม 8-12 นาทีบน YouTube: The Daily Findz (@thedailyfindz)"
+    ].join('\\n');
+    if (navigator.clipboard) {{
+        navigator.clipboard.writeText(txt).then(() => {{
+            if (typeof showGlobalToast === 'function') showGlobalToast('📋 คัดลอกโครงสร้างปุ่ม Link in Bio ทั้ง 6 ปุ่มเรียบร้อยแล้ว!');
+            else alert('📋 คัดลอกโครงสร้างปุ่ม Link in Bio ทั้ง 6 ปุ่มเรียบร้อยแล้ว!');
+        }}).catch(() => alert(txt));
+    }} else {{
+        alert(txt);
+    }}
+}}
+
+async function saveSocialMetaTokenFromWeb() {{
+    const inp = document.getElementById('socialMetaTokenInput');
+    const btn = document.getElementById('btnSaveSocialMetaToken');
+    const msgEl = document.getElementById('socialMetaTokenStatusMsg');
+    const val = inp ? inp.value.trim() : '';
+    if (!val) {{
+        alert('กรุณาวาง Meta Access Token ในช่องก่อนกดบันทึก');
+        if (inp) inp.focus();
+        return;
+    }}
+    if (btn) {{
+        btn.disabled = true;
+        btn.textContent = '⏳ กำลังบันทึก Token...';
+    }}
+    if (msgEl) msgEl.textContent = '';
+    try {{
+        const res = await fetch('/api/social/token', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{ token: val }})
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) {{
+            throw new Error(data.error || ('HTTP ' + res.status));
+        }}
+        if (inp) inp.value = '';
+        if (msgEl) msgEl.innerHTML = '<span style="color:#10b981">✅ บันทึก Meta Token สำเร็จ! กำลังซิงค์สถานะสด...</span>';
+        if (typeof showGlobalToast === 'function') showGlobalToast('✅ บันทึก Meta Access Token & ซิงค์สถานะสดเรียบร้อย!');
+        await loadSocialHubStats(true);
+    }} catch (err) {{
+        console.error('saveSocialMetaTokenFromWeb error:', err);
+        if (msgEl) msgEl.innerHTML = `<span style="color:#ef4444">❌ ${{err.message}}</span>`;
+        alert('บันทึก Meta Token ไม่สำเร็จ: ' + err.message);
+    }} finally {{
+        if (btn) {{
+            btn.disabled = false;
+            btn.textContent = '💾 บันทึก Meta Token & ซิงค์สถานะสดทันที';
+        }}
+    }}
+}}
+
+function copyLaunchpadScript(idx) {{
+    const item = SOCIAL_LAUNCHPAD_EPISODES[idx];
+    if (!item) return;
+    const fullText = [
+        `[${{item.ep}}] ${{item.title}}`,
+        `สินค้าตะกร้า: ${{item.product}} (ไฟล์: ${{item.file}})`,
+        `Hook (0-3s): ${{item.hook}}`,
+        `Body (3-20s): ${{item.body}}`,
+        `Twist (20-30s): ${{item.twist}}`,
+        `CTA: ${{item.cta}}`,
+        `${{item.hashtags}}`
+    ].join('\\n');
+    if (navigator.clipboard) {{
+        navigator.clipboard.writeText(fullText).then(() => {{
+            if (typeof showGlobalToast === 'function') showGlobalToast(`📋 คัดลอกสคริปต์ ${{item.ep}} + แฮชแท็กเรียบร้อยแล้ว!`);
+            else alert(`📋 คัดลอกสคริปต์ ${{item.ep}} + แฮชแท็กเรียบร้อยแล้ว!`);
+        }}).catch(() => alert(fullText));
+    }} else {{
+        alert(fullText);
+    }}
+}}
+
+function fillSocialPostFromLaunchpad(idx) {{
+    const item = SOCIAL_LAUNCHPAD_EPISODES[idx];
+    if (!item) return;
+    const videoSelect = document.getElementById('socialHubVideoSelect');
+    const titleInput = document.getElementById('socialHubTitleInput');
+    const descInput = document.getElementById('socialHubDescInput');
+    const charCount = document.getElementById('socialHubTitleCharCount');
+
+    if (videoSelect) {{
+        let matched = false;
+        for (let i = 0; i < videoSelect.options.length; i++) {{
+            const opt = videoSelect.options[i];
+            if (opt.value.endsWith(item.file) || opt.textContent.includes(item.file)) {{
+                videoSelect.selectedIndex = i;
+                matched = true;
+                break;
+            }}
+        }}
+        if (!matched) {{
+            const newOpt = document.createElement('option');
+            newOpt.value = 'media/outbox/' + item.file;
+            newOpt.textContent = `${{item.file}} (Launchpad Preset)`;
+            videoSelect.appendChild(newOpt);
+            videoSelect.value = newOpt.value;
+        }}
+    }}
+
+    if (titleInput) {{
+        titleInput.value = item.title.substring(0, 100);
+        if (charCount) charCount.textContent = String(titleInput.value.length);
+    }}
+
+    if (descInput) {{
+        descInput.value = `${{item.hook}}\\n\\n${{item.body}}\\n${{item.twist}}\\n\\n🛒 ${{item.cta}}\\n${{item.hashtags}}`;
+    }}
+
+    if (titleInput) {{
+        titleInput.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+        titleInput.focus();
+    }}
+
+    if (typeof showGlobalToast === 'function') {{
+        showGlobalToast(`⚡ ดึงข้อมูล ${{item.ep}} เข้าฟอร์มโพสต์อัตโนมัติเรียบร้อยแล้ว!`);
     }}
 }}
 
