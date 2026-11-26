@@ -3701,6 +3701,13 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                 <!-- EP.1 Card -->
                 <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #ef4444;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
                     <div>
+                        <div style="background:#0f172a;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #334155;display:flex;flex-direction:column;align-items:center">
+                            <video id="launchpadVideo_0" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
+                            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1e293b;font-size:0.72rem;color:#e2e8f0">
+                                <span>🎬 9:16 Reels/TikTok • เสียงพากย์ไทย + ซับเด้ง</span>
+                                <a href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download="ep01_zombie_3am_solar_flashlight.mp4" style="color:#38bdf8;font-weight:700;text-decoration:none">⬇️ ดาวน์โหลด .MP4</a>
+                            </div>
+                        </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
                             <span class="pill" style="background:#fee2e2;color:#991b1b;font-weight:800;font-size:0.72rem">🎬 EP.1 • Zombie Survival</span>
                             <code style="font-size:0.68rem;color:var(--text-sub)">ep01_zombie_3am_solar_flashlight.mp4</code>
@@ -3727,6 +3734,13 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                 <!-- EP.2 Card -->
                 <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #0284c7;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
                     <div>
+                        <div style="background:#0f172a;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #334155;display:flex;flex-direction:column;align-items:center">
+                            <video id="launchpadVideo_1" controls playsinline preload="metadata" poster="/media/branding/ep02_preview_frame.jpg" src="/media/outbox/ep02_lifestraw_canal_water_test.mp4" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
+                            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1e293b;font-size:0.72rem;color:#e2e8f0">
+                                <span>🎬 9:16 Reels/TikTok • เสียงพากย์ไทย + ซับเด้ง</span>
+                                <a href="/media/outbox/ep02_lifestraw_canal_water_test.mp4?download=1" download="ep02_lifestraw_canal_water_test.mp4" style="color:#38bdf8;font-weight:700;text-decoration:none">⬇️ ดาวน์โหลด .MP4</a>
+                            </div>
+                        </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
                             <span class="pill" style="background:#e0f2fe;color:#0369a1;font-weight:800;font-size:0.72rem">🎬 EP.2 • Extreme Gadget Test</span>
                             <code style="font-size:0.68rem;color:var(--text-sub)">ep02_lifestraw_canal_water_test.mp4</code>
@@ -3753,6 +3767,13 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                 <!-- EP.3 Card -->
                 <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #f59e0b;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
                     <div>
+                        <div style="background:#0f172a;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #334155;display:flex;flex-direction:column;align-items:center">
+                            <video id="launchpadVideo_2" controls playsinline preload="metadata" poster="/media/branding/ep03_preview_frame.jpg" src="/media/outbox/ep03_tactical_pen_special_forces.mp4" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
+                            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1e293b;font-size:0.72rem;color:#e2e8f0">
+                                <span>🎬 9:16 Reels/TikTok • เสียงพากย์ไทย + ซับเด้ง</span>
+                                <a href="/media/outbox/ep03_tactical_pen_special_forces.mp4?download=1" download="ep03_tactical_pen_special_forces.mp4" style="color:#38bdf8;font-weight:700;text-decoration:none">⬇️ ดาวน์โหลด .MP4</a>
+                            </div>
+                        </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
                             <span class="pill" style="background:#fef3c7;color:#92400e;font-weight:800;font-size:0.72rem">🎬 EP.3 • Everyday Carry (EDC)</span>
                             <code style="font-size:0.68rem;color:var(--text-sub)">ep03_tactical_pen_special_forces.mp4</code>
@@ -3852,21 +3873,34 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
             </div>
 
             <div style="display:grid;grid-template-columns:1fr;gap:12px">
-                <!-- Video Select Row -->
-                <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                        <label for="socialHubVideoSelect" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
-                            🎬 เลือกไฟล์วิดีโอจากโฟลเดอร์ outbox (media/outbox/):
-                        </label>
-                        <button type="button" class="cozy-btn" onclick="loadSocialHubOutbox()" style="font-size:0.72rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col);color:var(--text-main)">
-                            🔄 รีเฟรชไฟล์ outbox
-                        </button>
+                <!-- Video Select Row + Live 9:16 Video Preview Box -->
+                <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                            <label for="socialHubVideoSelect" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
+                                🎬 เลือกไฟล์วิดีโอจากโฟลเดอร์ outbox (media/outbox/):
+                            </label>
+                            <button type="button" class="cozy-btn" onclick="loadSocialHubOutbox()" style="font-size:0.72rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col);color:var(--text-main)">
+                                🔄 รีเฟรชไฟล์ outbox
+                            </button>
+                        </div>
+                        <select id="socialHubVideoSelect" class="input-clean" onchange="updateSocialOutboxVideoPreview()" style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem">
+                            <option value="">-- กำลังสแกนไฟล์ใน media/outbox/ --</option>
+                        </select>
+                        <div style="font-size:0.71rem;color:var(--text-sub);margin-top:3px">
+                            💡 วางไฟล์วิดีโอ .mp4 หรือ .mov ในโฟลเดอร์ <code>media/outbox/</code> (ระบบล็อกให้เข้าถึงเฉพาะโฟลเดอร์นี้เพื่อความปลอดภัย)
+                        </div>
                     </div>
-                    <select id="socialHubVideoSelect" class="input-clean" style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem">
-                        <option value="">-- กำลังสแกนไฟล์ใน media/outbox/ --</option>
-                    </select>
-                    <div style="font-size:0.71rem;color:var(--text-sub);margin-top:3px">
-                        💡 วางไฟล์วิดีโอ .mp4 หรือ .mov ในโฟลเดอร์ <code>media/outbox/</code> (ระบบล็อกให้เข้าถึงเฉพาะโฟลเดอร์นี้เพื่อความปลอดภัย)
+
+                    <!-- Live 9:16 Video Preview Box (#socialOutboxPreviewContainer) -->
+                    <div id="socialOutboxPreviewContainer" style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:10px;text-align:center;min-width:230px">
+                        <div style="font-size:0.73rem;font-weight:800;color:var(--text-main);margin-bottom:6px">
+                            👀 พรีวิวคลิปวิดีโอจริงที่จะโพสต์<br><span style="font-size:0.68rem;font-weight:600;color:var(--text-sub)">(กด Play เพื่อตรวจเช็คภาพและเสียงพากย์ก่อนโพสต์)</span>
+                        </div>
+                        <video id="socialOutboxVideoPlayer" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4" style="width:100%;max-width:220px;aspect-ratio:9/16;border-radius:10px;background:#000;border:2px solid #10b981;display:block;margin:0 auto"></video>
+                        <div style="margin-top:6px">
+                            <a id="socialOutboxDownloadLink" href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download style="font-size:0.73rem;font-weight:800;color:#0284c7;text-decoration:none">⬇️ ดาวน์โหลดไฟล์วิดีโอนี้ (.MP4)</a>
+                        </div>
                     </div>
                 </div>
 
@@ -13288,6 +13322,29 @@ async function loadSocialHubStats(force = false) {{
     }}
 }}
 
+function updateSocialOutboxVideoPreview() {{
+    const sel = document.getElementById('socialHubVideoSelect');
+    const player = document.getElementById('socialOutboxVideoPlayer');
+    const dlLink = document.getElementById('socialOutboxDownloadLink');
+    const val = (sel && sel.value) ? sel.value : 'media/outbox/ep01_zombie_3am_solar_flashlight.mp4';
+    const url = '/' + val.replace(/^\\/+/, '');
+
+    let posterUrl = '/media/branding/ep01_preview_frame.jpg';
+    if (url.includes('ep02')) posterUrl = '/media/branding/ep02_preview_frame.jpg';
+    else if (url.includes('ep03')) posterUrl = '/media/branding/ep03_preview_frame.jpg';
+
+    if (player) {{
+        player.poster = posterUrl;
+        if (player.getAttribute('src') !== url) {{
+            player.src = url;
+            player.load();
+        }}
+    }}
+    if (dlLink) {{
+        dlLink.href = url + '?download=1';
+    }}
+}}
+
 async function loadSocialHubOutbox() {{
     const sel = document.getElementById('socialHubVideoSelect');
     if (!sel) return;
@@ -13307,16 +13364,25 @@ async function loadSocialHubOutbox() {{
             defaultOpt.value = '';
             defaultOpt.textContent = `-- เลือกวิดีโอจากโฟลเดอร์ outbox (${{videos.length}} ไฟล์) --`;
             sel.appendChild(defaultOpt);
+            let ep1Path = '';
             videos.forEach(v => {{
                 const opt = document.createElement('option');
                 opt.value = v.path;
                 opt.textContent = `${{v.name}} (${{Number(v.size_mb).toFixed(1)}} MB)`;
                 sel.appendChild(opt);
+                if (!ep1Path && v.name && v.name.includes('ep01_zombie_3am_solar_flashlight.mp4')) {{
+                    ep1Path = v.path;
+                }}
             }});
+            if (!sel.value) {{
+                sel.value = ep1Path || videos[0].path;
+            }}
         }}
+        updateSocialOutboxVideoPreview();
     }} catch (err) {{
         console.error('loadSocialHubOutbox error:', err);
         sel.innerHTML = '<option value="">-- ไม่สามารถโหลดรายชื่อไฟล์ได้ --</option>';
+        updateSocialOutboxVideoPreview();
     }}
 }}
 
@@ -13677,6 +13743,8 @@ function fillSocialPostFromLaunchpad(idx) {{
     if (descInput) {{
         descInput.value = `${{item.hook}}\\n\\n${{item.body}}\\n${{item.twist}}\\n\\n🛒 ${{item.cta}}\\n${{item.hashtags}}`;
     }}
+
+    updateSocialOutboxVideoPreview();
 
     if (titleInput) {{
         titleInput.scrollIntoView({{ behavior: 'smooth', block: 'center' }});

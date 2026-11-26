@@ -369,6 +369,18 @@
     * Created `ep01_zombie_3am_solar_flashlight.mp4`, `ep02_lifestraw_canal_water_test.mp4`, and `ep03_tactical_pen_special_forces.mp4` ready for selection in the web UI.
   - `tests/test_social_hub.py`:
     * Added `test_facebook_public_stats_fallback_when_token_expired` and `test_stats_includes_brand_kit_and_launchpad_and_audit`.
+- Built Native macOS 9:16 Viral Reels/TikTok Video Renderer (`scripts/render_viral_clips.py`) & HTTP Byte-Range Video Streaming:
+  - `scripts/render_viral_clips.py`:
+    * Synthesizes Thai voiceover narration (`Kanya` via `/usr/bin/say` + `/usr/bin/afconvert` with 44.1kHz stereo WAV fallback) and mixes an opening sub-bass impact + alert chime, 124 BPM tactical synth pulse beat, and scene transition whoosh effects, encoding to AAC `.m4a`.
+    * Compiles and runs an AVFoundation/CoreGraphics/CoreText Swift renderer (`720x1280`, 30 FPS, H.264 + AAC) with 4 dynamic camera cuts (Hook 0-22%, Gadget Reveal 22-52%, Tactical HUD Specs 52-78%, Affiliate CTA Finale 78-100%), creator header bar, kinetic Thai subtitles card, and neon progress bar.
+    * Renders playable `.mp4` videos into `media/outbox/ep01_zombie_3am_solar_flashlight.mp4`, `media/outbox/ep02_lifestraw_canal_water_test.mp4`, and `media/outbox/ep03_tactical_pen_special_forces.mp4`, plus mid-clip composite preview posters `media/branding/ep01_preview_frame.jpg`, `ep02_preview_frame.jpg`, and `ep03_preview_frame.jpg`.
+  - `server.py`:
+    * Added HTTP `Range: bytes=start-end` (`206 Partial Content`, `Content-Range`, `Accept-Ranges: bytes`) support on `GET /media/outbox/*` and `GET /media/branding/*` so HTML5 `<video>` tags play and scrub smoothly in Safari and Chrome.
+  - `engine/social_hub.py`:
+    * Enriched `LAUNCHPAD_DATA["scripts"]` with `video_url`, `poster_url`, and `scene_url` for EP.1, EP.2, and EP.3.
+  - `tests/test_social_hub.py`:
+    * Added `test_server_media_range_streaming` verifying `206 Partial Content` byte-range streaming and updated `test_stats_includes_brand_kit_and_launchpad_and_audit` to assert `video_url`, `poster_url`, and `scene_url`.
+
 
 
 

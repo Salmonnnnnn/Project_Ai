@@ -350,13 +350,40 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             }
             ctype = ctype_map.get(ext, "application/octet-stream")
             data = candidate.read_bytes()
+            total_len = len(data)
             query = self.path.split("?", 1)[1] if "?" in self.path else ""
             is_download = any(p in ("download=1", "download=true") for p in query.split("&"))
+            range_hdr = (self.headers.get("Range") or self.headers.get("range") or "").strip()
+            if range_hdr.startswith("bytes=") and total_len > 0 and not is_download:
+                try:
+                    range_spec = range_hdr[len("bytes="):].split(",")[0].strip()
+                    start_s, end_s = (range_spec.split("-", 1) + [""])[:2]
+                    if start_s == "":
+                        suffix_len = int(end_s)
+                        start = max(0, total_len - suffix_len)
+                        end = total_len - 1
+                    else:
+                        start = int(start_s)
+                        end = int(end_s) if end_s else (total_len - 1)
+                    start = max(0, min(start, total_len - 1))
+                    end = max(start, min(end, total_len - 1))
+                    chunk = data[start: end + 1]
+                    self.send_response(206)
+                    self.send_header("Content-Type", ctype)
+                    self.send_header("Accept-Ranges", "bytes")
+                    self.send_header("Content-Range", f"bytes {start}-{end}/{total_len}")
+                    self.send_header("Content-Length", str(len(chunk)))
+                    self.end_headers()
+                    self.wfile.write(chunk)
+                    return
+                except Exception:
+                    pass
             self.send_response(200)
             self.send_header("Content-Type", ctype)
+            self.send_header("Accept-Ranges", "bytes")
             if is_download:
                 self.send_header("Content-Disposition", f'attachment; filename="{candidate.name}"')
-            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Content-Length", str(total_len))
             self.end_headers()
             self.wfile.write(data)
             return

@@ -791,6 +791,9 @@ def test_stats_includes_brand_kit_and_launchpad_and_audit(temp_project):
     lp = stats["launchpad"]
     assert len(lp["scripts"]) == 3
     assert lp["scripts"][0]["ep"] == "EP.1"
+    assert lp["scripts"][0]["video_url"] == "/media/outbox/ep01_zombie_3am_solar_flashlight.mp4"
+    assert lp["scripts"][0]["poster_url"] == "/media/branding/ep01_preview_frame.jpg"
+    assert lp["scripts"][0]["scene_url"] == "/media/branding/ep01_scene.jpg"
     assert len(lp["affiliate_basket"]) == 5
 
     for p in PLATFORMS:
@@ -798,5 +801,22 @@ def test_stats_includes_brand_kit_and_launchpad_and_audit(temp_project):
         assert "audit_items" in p_info
         assert len(p_info["audit_items"]) >= 3
         assert isinstance(p_info["profile_score_pct"], int)
+
+
+def test_server_media_range_streaming():
+    """GET /media/outbox/ep01_zombie_3am_solar_flashlight.mp4 with Range header returns 206 Partial Content."""
+    handler = MockServerHandler("GET", "/media/outbox/ep01_zombie_3am_solar_flashlight.mp4")
+    handler.headers["Range"] = "bytes=0-15"
+    handler.do_GET()
+
+    assert handler._response_status == 206
+    assert handler._response_headers.get("Accept-Ranges") == "bytes"
+    assert handler._response_headers.get("Content-Type") == "video/mp4"
+    content_range = handler._response_headers.get("Content-Range", "")
+    assert content_range.startswith("bytes 0-15/")
+    handler.wfile.seek(0)
+    chunk = handler.wfile.read()
+    assert len(chunk) == 16
+
 
 

@@ -560,11 +560,14 @@
     * Live Meta Access Token updater (`#socialMetaTokenInput`, `#btnSaveSocialMetaToken`, `saveSocialMetaTokenFromWeb()`) that `POST`s `{"token": val}` to `/api/social/token` and triggers `loadSocialHubStats(true)`.
   - **🎬 คลังสคริปต์ไวรัล 3 คลิปแรก (EP.1 - EP.3) & ตะกร้าสินค้า Affiliate 5 ชิ้นบนหน้าเว็บ (`#socialLaunchpadSection`)**:
     * Renders EP.1 (`ep01_zombie_3am_solar_flashlight.mp4`), EP.2 (`ep02_lifestraw_canal_water_test.mp4`), and EP.3 (`ep03_tactical_pen_special_forces.mp4`) with full Hook (0-3s), Body (3-20s), Twist (20-30s), CTA, and Hashtags.
-    * Buttons on each card: `copyLaunchpadScript(idx)` and `fillSocialPostFromLaunchpad(idx)` (1-click auto-fills `#socialHubVideoSelect`, `#socialHubTitleInput`, `#socialHubDescInput`, updates `#socialHubTitleCharCount`, and scrolls to the post form).
+    * **Embedded 9:16 HTML5 Video Players (`#launchpadVideo_0`, `#launchpadVideo_1`, `#launchpadVideo_2`)**: Each episode card features a vertical 9:16 `<video controls playsinline preload="metadata">` player with poster frames (`/media/branding/ep01_preview_frame.jpg`, `ep02_preview_frame.jpg`, `ep03_preview_frame.jpg`), video sources (`/media/outbox/ep01_...mp4`, `ep02_...mp4`, `ep03_...mp4`), and direct `⬇️ ดาวน์โหลด .MP4` (`?download=1`) links.
+    * **Live Outbox 9:16 Video Preview Box (`#socialOutboxPreviewContainer`)**: Placed right next to `#socialHubVideoSelect` in the Auto-Post form with `<video id="socialOutboxVideoPlayer" controls playsinline preload="metadata">` and download link `#socialOutboxDownloadLink`. Automatically synchronizes via `updateSocialOutboxVideoPreview()` on dropdown change, `loadSocialHubOutbox()` (auto-selecting EP.1 by default), and `fillSocialPostFromLaunchpad(idx)`.
+    * Buttons on each card: `copyLaunchpadScript(idx)` and `fillSocialPostFromLaunchpad(idx)` (1-click auto-fills `#socialHubVideoSelect`, `#socialHubTitleInput`, `#socialHubDescInput`, updates `#socialHubTitleCharCount`, updates `#socialOutboxVideoPlayer`, and scrolls to the post form).
     * 5-item Affiliate Basket table showing SKU name, linked episode, platforms (Shopee/Lazada/Amazon/TikTok Shop), and commission rates (8%–20%).
   - **JavaScript Engine Functions**:
     * `loadSocialHubStats(force = false)`
     * `loadSocialHubOutbox()`
+    * `updateSocialOutboxVideoPreview()`
     * `previewSocialPost()`
     * `confirmSocialPost()`
     * `copyStandardSocialBio()`
