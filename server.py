@@ -6,6 +6,7 @@ True Historical Candle/Shift Replay, Token Treasury Allocator & Autonomous Skill
 import os
 import sys
 import json
+import base64
 import threading
 import time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -388,7 +389,13 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(data)
             return
 
-        if path in ("/api/social/stats", "/api/social/status", "/api/social/outbox"):
+        if path in (
+            "/api/social/stats",
+            "/api/social/status",
+            "/api/social/outbox",
+            "/api/social/workspace",
+            "/api/social/history",
+        ):
             try:
                 hub = get_social_hub()
                 if path == "/api/social/stats":
@@ -397,6 +404,10 @@ class V7RequestHandler(BaseHTTPRequestHandler):
                     self._send_json(hub.get_stats(force=force))
                 elif path == "/api/social/status":
                     self._send_json(hub.status())
+                elif path == "/api/social/workspace":
+                    self._send_json(hub.get_workspace())
+                elif path == "/api/social/history":
+                    self._send_json({"status": "ok", "history": hub.get_post_history(20)})
                 else:
                     self._send_json({"status": "ok", "videos": hub.list_outbox()})
             except Exception as exc:
@@ -443,6 +454,54 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             body = {}
 
         path = self.path.split("?")[0]
+        if path == "/api/social/workspace":
+            if not isinstance(body, dict):
+                self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
+                return
+            try:
+                res = get_social_hub().save_workspace(body)
+                self._send_json(res)
+            except SocialHubValidationError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"social hub error: {type(exc).__name__}"}, status=500)
+            return
+
+        if path == "/api/social/upload":
+            if not isinstance(body, dict):
+                self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
+                return
+            try:
+                filename = str(body.get("filename") or "").strip()
+                b64 = str(body.get("data_base64") or "").strip()
+                if "," in b64 and b64.startswith("data:"):
+                    b64 = b64.split(",", 1)[1]
+                try:
+                    raw_bytes = base64.b64decode(b64, validate=False) if b64 else b""
+                except Exception:
+                    raise SocialHubValidationError("ข้อมูลไฟล์ base64 ไม่ถูกต้อง")
+                res = get_social_hub().save_uploaded_video(filename, raw_bytes)
+                self._send_json(res)
+            except SocialHubValidationError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"social hub error: {type(exc).__name__}"}, status=500)
+            return
+
+        if path == "/api/social/outbox/delete":
+            if not isinstance(body, dict):
+                self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
+                return
+            try:
+                filename = str(body.get("filename") or body.get("video_path") or "").strip()
+                res = get_social_hub().delete_outbox_video(filename)
+                self._send_json(res)
+            except SocialHubValidationError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+            except Exception as exc:
+                self._send_json({"error": f"social hub error: {type(exc).__name__}"}, status=500)
+            return
+
         if path == "/api/social/token":
             if not isinstance(body, dict):
                 self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)

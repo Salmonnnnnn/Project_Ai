@@ -315,6 +315,7 @@ class SocialHub:
         self.base_dir = Path(base_dir).resolve() if base_dir else PROJECT_ROOT
         self.outbox_dir = self.base_dir / "media" / "outbox"
         self.log_path = self.base_dir / "data" / "social_post_log.jsonl"
+        self.workspace_path = self.base_dir / "data" / "social_workspace.json"
         self.sleep_fn = sleep_fn if sleep_fn is not None else time.sleep
         self.clock = clock if clock is not None else time.time
         self.cache_ttl = cache_ttl
@@ -945,12 +946,270 @@ class SocialHub:
         items = []
         for f in sorted(self.outbox_dir.iterdir()):
             if f.is_file() and f.suffix.lower() in VIDEO_EXTENSIONS:
+                st = f.stat()
                 items.append({
                     "name": f.name,
                     "path": f"media/outbox/{f.name}",
-                    "size_mb": round(f.stat().st_size / (1024 * 1024), 2),
+                    "url": f"/media/outbox/{f.name}",
+                    "size_mb": round(st.st_size / (1024 * 1024), 2),
+                    "modified_at": datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).isoformat(),
                 })
         return items
+
+    def save_uploaded_video(self, filename: str, data: bytes) -> dict:
+        raw_name = (filename or "").strip()
+        if not raw_name or Path(raw_name).suffix.lower() not in VIDEO_EXTENSIONS:
+            raise SocialHubValidationError("รองรับเฉพาะไฟล์วิดีโอ .mp4 หรือ .mov เท่านั้น")
+        if not isinstance(data, (bytes, bytearray)) or len(data) == 0 or len(data) > 250 * 1024 * 1024:
+            raise SocialHubValidationError("ไฟล์วิดีโอว่างเปล่าหรือมีขนาดเกิน 250 MB")
+        safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", Path(raw_name).name)
+        if not safe_name or safe_name.startswith(".") or Path(safe_name).suffix.lower() not in VIDEO_EXTENSIONS:
+            raise SocialHubValidationError("ชื่อไฟล์ไม่ถูกต้อง")
+        self._ensure_outbox()
+        outbox_root = self.outbox_dir.resolve()
+        target = (outbox_root / safe_name).resolve()
+        if target == outbox_root or outbox_root not in target.parents:
+            raise SocialHubValidationError("ชื่อไฟล์ไม่ถูกต้อง")
+        target.write_bytes(bytes(data))
+        return {
+            "status": "ok",
+            "uploaded": {
+                "name": safe_name,
+                "path": f"media/outbox/{safe_name}",
+                "url": f"/media/outbox/{safe_name}",
+                "size_mb": round(len(data) / (1024 * 1024), 2),
+            },
+            "videos": self.list_outbox(),
+        }
+
+    def delete_outbox_video(self, filename_or_path: str) -> dict:
+        target = self._resolve_video(filename_or_path)
+        target.unlink()
+        return {
+            "status": "ok",
+            "deleted": target.name,
+            "videos": self.list_outbox(),
+        }
+
+    def get_post_history(self, limit: int = 20) -> list:
+        if not self.log_path.is_file():
+            return []
+        entries = []
+        try:
+            with self._log_lock:
+                lines = self.log_path.read_text(encoding="utf-8").splitlines()
+            for line in lines:
+                s = line.strip()
+                if not s:
+                    continue
+                try:
+                    entries.append(json.loads(s))
+                except Exception:
+                    pass
+        except OSError:
+            return []
+        entries.reverse()
+        return entries[: max(1, int(limit or 20))]
+
+    def _default_workspace_data(self) -> dict:
+        now_iso = _utc_iso()
+        return {
+            "profile_config": {
+                "youtube_handle": self._env("YOUTUBE_CHANNEL_HANDLE") or DEFAULT_YOUTUBE_HANDLE,
+                "instagram_handle": self._env("INSTAGRAM_HANDLE") or DEFAULT_INSTAGRAM_HANDLE,
+                "facebook_handle": self._env("FACEBOOK_PAGE_HANDLE") or DEFAULT_FACEBOOK_HANDLE,
+                "tiktok_handle": self._env("TIKTOK_HANDLE") or DEFAULT_TIKTOK_HANDLE,
+                "link_in_bio_url": self._env("SOCIAL_LINK_IN_BIO_URL") or "",
+                "standard_bio": BRAND_KIT["standard_bio"],
+            },
+            "content_queue": [
+                {
+                    "id": "cq_1",
+                    "title": "ไฟดับทั้งตึกตอนตี 3... มีเวลา 10 วิ หยิบอะไร? 🔦",
+                    "status": "idea",
+                    "caption": LAUNCHPAD_DATA["scripts"][0].get("human_caption") or LAUNCHPAD_DATA["scripts"][0]["body"],
+                    "hashtags": LAUNCHPAD_DATA["scripts"][0]["hashtags"],
+                    "affiliate_sku": "af_1",
+                    "updated_at": now_iso,
+                },
+                {
+                    "id": "cq_2",
+                    "title": "หลอดดูดน้ำที่เปลี่ยนน้ำคลองให้ดื่มได้จริงหรอ?!",
+                    "status": "idea",
+                    "caption": LAUNCHPAD_DATA["scripts"][1]["body"],
+                    "hashtags": LAUNCHPAD_DATA["scripts"][1]["hashtags"],
+                    "affiliate_sku": "af_2",
+                    "updated_at": now_iso,
+                },
+                {
+                    "id": "cq_3",
+                    "title": "ปากกาแท่งละ 200 แต่ทำไมหน่วยรบพิเศษพกทุกคน?",
+                    "status": "idea",
+                    "caption": LAUNCHPAD_DATA["scripts"][2]["body"],
+                    "hashtags": LAUNCHPAD_DATA["scripts"][2]["hashtags"],
+                    "affiliate_sku": "af_3",
+                    "updated_at": now_iso,
+                },
+            ],
+            "affiliate_products": [
+                {
+                    "id": f"af_{idx + 1}",
+                    "name": item["name"],
+                    "platform": item["platform"],
+                    "affiliate_url": "",
+                    "commission": item["commission"],
+                    "ep": item["ep"],
+                }
+                for idx, item in enumerate(LAUNCHPAD_DATA["affiliate_basket"])
+            ],
+        }
+
+    def _load_workspace_file(self) -> dict:
+        defaults = self._default_workspace_data()
+        if not self.workspace_path.is_file():
+            return defaults
+        try:
+            data = json.loads(self.workspace_path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                return defaults
+            pc = dict(defaults["profile_config"])
+            if isinstance(data.get("profile_config"), dict):
+                pc.update(data["profile_config"])
+            cq = data.get("content_queue")
+            if not isinstance(cq, list):
+                cq = defaults["content_queue"]
+            ap = data.get("affiliate_products")
+            if not isinstance(ap, list):
+                ap = defaults["affiliate_products"]
+            return {
+                "profile_config": pc,
+                "content_queue": cq,
+                "affiliate_products": ap,
+            }
+        except Exception:
+            return defaults
+
+    def get_workspace(self) -> dict:
+        ws = self._load_workspace_file()
+        return {
+            "status": "ok",
+            "profile_config": ws["profile_config"],
+            "content_queue": ws["content_queue"],
+            "affiliate_products": ws["affiliate_products"],
+            "post_history": self.get_post_history(20),
+            "outbox": self.list_outbox(),
+        }
+
+    def save_workspace(self, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise SocialHubValidationError("ข้อมูล workspace ต้องเป็น JSON object")
+        action = (payload.get("action") or "").strip()
+        ws = self._load_workspace_file()
+
+        if action == "update_profile":
+            incoming = payload.get("profile_config") if isinstance(payload.get("profile_config"), dict) else payload
+            pc = ws["profile_config"]
+            for field in (
+                "youtube_handle",
+                "instagram_handle",
+                "facebook_handle",
+                "tiktok_handle",
+                "link_in_bio_url",
+                "standard_bio",
+            ):
+                if field in incoming and incoming[field] is not None:
+                    pc[field] = str(incoming[field]).strip()
+            env_map = {
+                "YOUTUBE_CHANNEL_HANDLE": pc.get("youtube_handle", ""),
+                "INSTAGRAM_HANDLE": pc.get("instagram_handle", ""),
+                "FACEBOOK_PAGE_HANDLE": pc.get("facebook_handle", ""),
+                "TIKTOK_HANDLE": pc.get("tiktok_handle", ""),
+                "SOCIAL_LINK_IN_BIO_URL": pc.get("link_in_bio_url", ""),
+            }
+            if self._env_override is not None:
+                for k, v in env_map.items():
+                    self._env_override[k] = v
+            else:
+                for k, v in env_map.items():
+                    os.environ[k] = v
+                env_path = self.base_dir / ".env"
+                try:
+                    text = env_path.read_text(encoding="utf-8") if env_path.exists() else ""
+                    for k, v in env_map.items():
+                        if re.search(rf"^{k}=", text, flags=re.MULTILINE):
+                            text = re.sub(rf"^{k}=.*$", f"{k}={v}", text, flags=re.MULTILINE)
+                        else:
+                            text = text.rstrip() + f"\n{k}={v}\n"
+                    env_path.write_text(text, encoding="utf-8")
+                except OSError:
+                    pass
+            with self._lock:
+                self._cache = None
+
+        elif action == "save_content_item":
+            item = payload.get("item") if isinstance(payload.get("item"), dict) else {}
+            title = str(item.get("title") or "").strip()
+            if not title:
+                raise SocialHubValidationError("ต้องระบุชื่อคอนเทนต์ (title)")
+            item_id = str(item.get("id") or "").strip() or f"cq_{int(self.clock() * 1000)}"
+            record = {
+                "id": item_id,
+                "title": title,
+                "status": str(item.get("status") or "idea").strip(),
+                "caption": str(item.get("caption") or "").strip(),
+                "hashtags": str(item.get("hashtags") or "").strip(),
+                "affiliate_sku": str(item.get("affiliate_sku") or "").strip(),
+                "updated_at": _utc_iso(),
+            }
+            replaced = False
+            for idx, existing in enumerate(ws["content_queue"]):
+                if existing.get("id") == item_id:
+                    ws["content_queue"][idx] = record
+                    replaced = True
+                    break
+            if not replaced:
+                ws["content_queue"].append(record)
+
+        elif action == "delete_content_item":
+            target_id = str(payload.get("id") or "").strip()
+            ws["content_queue"] = [x for x in ws["content_queue"] if x.get("id") != target_id]
+
+        elif action == "save_affiliate_product":
+            item = payload.get("item") if isinstance(payload.get("item"), dict) else {}
+            name = str(item.get("name") or "").strip()
+            if not name:
+                raise SocialHubValidationError("ต้องระบุชื่อสินค้า Affiliate (name)")
+            item_id = str(item.get("id") or "").strip() or f"af_{int(self.clock() * 1000)}"
+            record = {
+                "id": item_id,
+                "name": name,
+                "platform": str(item.get("platform") or "Shopee / Lazada / TikTok Shop").strip(),
+                "affiliate_url": str(item.get("affiliate_url") or "").strip(),
+                "commission": str(item.get("commission") or "10% - 15%").strip(),
+                "ep": str(item.get("ep") or "").strip(),
+            }
+            replaced = False
+            for idx, existing in enumerate(ws["affiliate_products"]):
+                if existing.get("id") == item_id:
+                    ws["affiliate_products"][idx] = record
+                    replaced = True
+                    break
+            if not replaced:
+                ws["affiliate_products"].append(record)
+
+        elif action == "delete_affiliate_product":
+            target_id = str(payload.get("id") or "").strip()
+            ws["affiliate_products"] = [x for x in ws["affiliate_products"] if x.get("id") != target_id]
+
+        else:
+            raise SocialHubValidationError(f"ไม่รองรับ action: {action}")
+
+        try:
+            self.workspace_path.parent.mkdir(parents=True, exist_ok=True)
+            self.workspace_path.write_text(json.dumps(ws, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError:
+            pass
+        return self.get_workspace()
 
     def _resolve_video(self, video_path) -> Path:
         if not video_path or not isinstance(video_path, str):

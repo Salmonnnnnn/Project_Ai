@@ -387,6 +387,20 @@
     * Updated Thai voiceover narration (`Kanya` @ `-r 192`) with natural comma breathing pauses and replaced loud siren SFX with a subtle ~10% warm lo-fi ambient chord pulse + soft camera shutter cut clicks.
   - `engine/social_hub.py`:
     * Updated `LAUNCHPAD_DATA["scripts"][0]` with the natural conversational script, `human_caption`, and 5-shot storyboard metadata (`shots`).
+- Cleaned Up Auto-Generated Video Clips & Upgraded Social Hub to Real User File Upload, Outbox Deletion, Post History & Persistent Workspace CRUD (`data/social_workspace.json`):
+  - Deleted all pre-generated episode video clips (`media/outbox/ep01_*.mp4`, `ep02_*.mp4`, `ep03_*.mp4`, `sample_demo_clip.mp4`), scene/preview images (`media/branding/ep0*`), and `scripts/render_viral_clips.py`, leaving only `media/outbox/.gitkeep` and the 3 core brand assets (`thedailyfindz_avatar.jpg`, `thedailyfindz_facebook_cover.jpg`, `thedailyfindz_youtube_banner.jpg`).
+  - `engine/social_hub.py`:
+    * Added `save_uploaded_video(filename, data)` validating `.mp4`/`.mov` extension, size (`<= 250 MB`), and filename sanitization inside `media/outbox/`.
+    * Added `delete_outbox_video(filename_or_path)` resolving via `_resolve_video()` and deleting safely from `media/outbox/`.
+    * Enhanced `list_outbox()` with `url` (`/media/outbox/<name>`) and ISO `modified_at`.
+    * Added `get_post_history(limit=20)` reading `data/social_post_log.jsonl` in reverse chronological order.
+    * Added `get_workspace()` and `save_workspace(payload)` backed by `data/social_workspace.json` supporting `update_profile` (with `.env` handle persistence and cache invalidation), `save_content_item`, `delete_content_item`, `save_affiliate_product`, and `delete_affiliate_product`.
+  - `server.py`:
+    * Added `GET /api/social/workspace` and `GET /api/social/history`.
+    * Added `POST /api/social/workspace`, `POST /api/social/upload` (base64 file upload), and `POST /api/social/outbox/delete`.
+  - `tests/test_social_hub.py`:
+    * Updated `test_server_media_range_streaming` to use a temporary test MP4 file and added `test_upload_and_delete_outbox_video` and `test_workspace_crud_and_profile_update`.
+
 
 
 

@@ -3149,10 +3149,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                 <span class="pill" style="background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);padding:4px 10px">🎵 TikTok: <span id="hqSocialPill_tiktok">🟢 Hatum Pai (@thedailyfindz.ai)</span></span>
             </div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <button class="cozy-btn" onclick="openEp1QcStudio()" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.8rem;white-space:nowrap">🔍 ตรวจเช็คงานคลิป EP.1 (5 มุมกล้องคนทำจริง • ยังไม่โพสต์) ↗</button>
-            <button class="cozy-btn" onclick="switchPage('page-meme-studio')" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.8rem;white-space:nowrap">🚀 เปิดศูนย์ควบคุม Social Hub & ชุดตกแต่งโปรไฟล์ครบวงจร ↗</button>
-        </div>
+        <button class="cozy-btn" onclick="switchPage('page-meme-studio')" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.8rem;white-space:nowrap">🚀 เปิดระบบจัดการ Social Hub & อัปโหลดโพสต์จริง ↗</button>
     </div>
 
     <!-- ================================================================== -->
@@ -3586,536 +3583,407 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
             </div>
         </div>
 
-        <!-- 1.4 🔍 ห้องตรวจงานคลิป EP.1 ก่อนลงจริง (Human-Crafted QC Studio — ตัดสลับ 5 มุมกล้องคนถ่ายจริง) (#ep1HumanQcStudio) -->
-        <div id="ep1HumanQcStudio" style="background:linear-gradient(145deg,rgba(245,158,11,0.08),var(--bg-sub));border:2px solid #f59e0b;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(245,158,11,0.12)">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;border-bottom:1px solid var(--border-soft);padding-bottom:12px">
-                <div>
-                    <strong style="color:var(--text-main);font-size:1.05rem;display:flex;align-items:center;gap:8px">
-                        🔍 ห้องตรวจงานคลิป EP.1 ก่อนลงจริง (Human-Crafted Edition • ตัดสลับ 5 มุมกล้องคนถ่ายจริง)
-                    </strong>
-                    <div style="font-size:0.77rem;color:var(--text-sub);margin-top:3px">
-                        ตรวจสอบคุณภาพวิดีโอ 5 ฉากถ่ายจริง ซับไตเติ้ลสไตล์คนตัดต่อ และแก้ไขแคปชั่นภาษาคนเล่าให้เพื่อนฟังได้ตามใจชอบก่อนส่งเข้าฟอร์มโพสต์
+        <!-- Clean 4-Tab Workspace Navigation Bar inside #socialHubPanel -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:6px;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px">
+            <button type="button" id="btnSocialWsTab_publisher" class="cozy-btn" onclick="switchSocialWorkspaceTab('publisher')" style="flex:1;min-width:210px;background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;border:none;font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
+                📤 1. อัปโหลดคลิป &amp; โพสต์ข้ามแพลตฟอร์ม (Video Publisher)
+            </button>
+            <button type="button" id="btnSocialWsTab_queue" class="cozy-btn" onclick="switchSocialWorkspaceTab('queue')" style="flex:1;min-width:210px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
+                📝 2. คิวคอนเทนต์ &amp; สคริปต์ (Content Planner)
+            </button>
+            <button type="button" id="btnSocialWsTab_affiliate" class="cozy-btn" onclick="switchSocialWorkspaceTab('affiliate')" style="flex:1;min-width:210px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
+                🛒 3. จัดการลิงก์สินค้า Affiliate (Affiliate Manager)
+            </button>
+            <button type="button" id="btnSocialWsTab_settings" class="cozy-btn" onclick="switchSocialWorkspaceTab('settings')" style="flex:1;min-width:210px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
+                ⚙️ 4. ตั้งค่าโปรไฟล์, รูปปก &amp; Token (Profile &amp; Brand Settings)
+            </button>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: VIDEO PUBLISHER (#socialWsTab_publisher)                 -->
+        <!-- =============================================================== -->
+        <div id="socialWsTab_publisher" style="display:block">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start;margin-bottom:16px">
+                <!-- Left Column: 📤 อัปโหลดไฟล์วิดีโอจากเครื่อง & จัดการคลัง Outbox -->
+                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--border-soft);padding-bottom:8px">
+                        <strong style="color:var(--text-main);font-size:0.92rem">📤 อัปโหลดไฟล์วิดีโอจากเครื่อง &amp; จัดการคลัง Outbox</strong>
+                        <button type="button" class="cozy-btn" onclick="loadSocialHubOutbox()" style="font-size:0.72rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col);color:var(--text-main)">
+                            🔄 รีเฟรชคลังไฟล์
+                        </button>
+                    </div>
+
+                    <!-- Upload Button / Dropzone -->
+                    <div style="background:var(--bg-card);border:2px dashed #0284c7;border-radius:10px;padding:14px;text-align:center;margin-bottom:12px">
+                        <input type="file" id="socialVideoUploadInput" accept="video/mp4,video/quicktime,.mp4,.mov" style="display:none" onchange="uploadRealVideoToOutbox(this)">
+                        <button type="button" class="cozy-btn" onclick="document.getElementById('socialVideoUploadInput').click()" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;border:none;font-weight:800;font-size:0.82rem;padding:9px 16px;border-radius:8px;cursor:pointer">
+                            📤 เลือกไฟล์วิดีโอจากเครื่อง (.MP4 / .MOV) อัปโหลดเข้าเว็บ
+                        </button>
+                        <div style="font-size:0.72rem;color:var(--text-sub);margin-top:6px">
+                            รองรับไฟล์วิดีโอที่ตัดต่อเสร็จแล้ว (.mp4 หรือ .mov) เก็บเข้าโฟลเดอร์ <code>media/outbox/</code> โดยตรง
+                        </div>
+                        <div id="socialUploadStatusMsg" style="font-size:0.76rem;font-weight:700;margin-top:6px"></div>
+                    </div>
+
+                    <!-- Outbox File List -->
+                    <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);margin-bottom:6px">📂 รายการไฟล์วิดีโอใน Outbox พร้อมโพสต์:</div>
+                    <div id="socialOutboxListContainer" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
+
+                    <!-- HTML5 Video Preview Player (Shown when a real video is selected) -->
+                    <div id="socialOutboxPreviewWrapper" style="display:none;background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px;text-align:center">
+                        <div style="font-size:0.76rem;font-weight:800;color:var(--text-main);margin-bottom:6px">
+                            👀 พรีวิวไฟล์วิดีโอที่เลือก (<span id="socialOutboxPreviewFilename" style="color:#0284c7">-</span>)
+                        </div>
+                        <video id="socialOutboxVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-width:230px;aspect-ratio:9/16;border-radius:10px;background:#000;border:2px solid #10b981;display:block;margin:0 auto"></video>
+                        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px">
+                            <a id="socialOutboxDownloadLink" href="#" download style="font-size:0.74rem;font-weight:800;color:#0284c7;text-decoration:none">⬇️ ดาวน์โหลดไฟล์นี้</a>
+                        </div>
                     </div>
                 </div>
-                <span class="pill" style="background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;font-weight:900;font-size:0.76rem;padding:5px 12px">
-                    🛑 สถานะ: รอคุณตรวจเช็คงาน (ระบบจะไม่โพสต์อัตโนมัติจนกว่าคุณจะกดอนุมัติ)
-                </span>
+
+                <!-- Right Column: 🚀 ฟอร์มตั้งค่าโพสต์จริง (Safe 2-Step Gate) -->
+                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
+                        <div>
+                            <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
+                                🚀 ฟอร์มตั้งค่าโพสต์จริง (Autonomous Cross-Platform Video Publisher)
+                            </strong>
+                            <div style="font-size:0.74rem;color:var(--text-sub);margin-top:2px">
+                                เลือกไฟล์วิดีโอจาก Outbox ตั้งชื่อและแคปชั่น แล้วตรวจสอบก่อนยิงโพสต์จริงด้วยระบบ Safe 2-Step Gate
+                            </div>
+                        </div>
+                        <span class="pill" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);font-weight:800;font-size:0.75rem">
+                            🔒 Safe 2-Step Gate
+                        </span>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr;gap:12px">
+                        <div>
+                            <label for="socialHubVideoSelect" style="font-size:0.78rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:4px">
+                                🎬 ไฟล์วิดีโอที่จะโพสต์ (media/outbox/):
+                            </label>
+                            <select id="socialHubVideoSelect" class="input-clean" onchange="updateSocialOutboxVideoPreview()" style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem">
+                                <option value="">-- กำลังสแกนไฟล์ใน media/outbox/ --</option>
+                            </select>
+                        </div>
+
+                        <!-- Title Input Row with Char Counter -->
+                        <div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                                <label for="socialHubTitleInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
+                                    📝 หัวข้อคลิป / Title:
+                                </label>
+                                <span style="font-size:0.72rem;color:var(--text-sub)">
+                                    <span id="socialHubTitleCharCount" style="font-weight:800;color:var(--text-main)">0</span>/100 ตัวอักษร
+                                </span>
+                            </div>
+                            <input type="text" id="socialHubTitleInput" maxlength="100" class="input-clean" placeholder="ระบุหัวข้อคลิปของคุณ..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem" oninput="document.getElementById('socialHubTitleCharCount').textContent = this.value.length">
+                        </div>
+
+                        <!-- Description Input Row + Quick Insert Helpers -->
+                        <div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px">
+                                <label for="socialHubDescInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
+                                    📄 คำอธิบายคลิป &amp; แฮชแท็ก (Description &amp; Hashtags):
+                                </label>
+                                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('bio')" style="font-size:0.68rem;padding:2px 7px;background:var(--bg-card);border:1px solid var(--border-col)">+ แทรก Bio 3 บรรทัด</button>
+                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('link')" style="font-size:0.68rem;padding:2px 7px;background:var(--bg-card);border:1px solid var(--border-col)">+ แทรกลิงก์หน้าโปรไฟล์</button>
+                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('hashtags')" style="font-size:0.68rem;padding:2px 7px;background:var(--bg-card);border:1px solid var(--border-col)">+ แทรก Hashtags หลัก</button>
+                                </div>
+                            </div>
+                            <textarea id="socialHubDescInput" rows="4" class="input-clean" placeholder="คำอธิบายวิดีโอ แฮชแท็ก และพิกัดสินค้า..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem"></textarea>
+                        </div>
+
+                        <!-- Platforms and Privacy Settings Row -->
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px">
+                            <!-- Platform Checkboxes -->
+                            <div>
+                                <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
+                                    🌐 เลือกแพลตฟอร์มปลายทาง (Platforms):
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:6px">
+                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_youtube">
+                                        <input type="checkbox" id="socialPlat_youtube" value="youtube" disabled>
+                                        <span>🔴 YouTube (Shorts/Video)</span>
+                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_youtube"></span>
+                                    </label>
+                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_instagram">
+                                        <input type="checkbox" id="socialPlat_instagram" value="instagram" disabled>
+                                        <span>📸 Instagram Reels</span>
+                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_instagram"></span>
+                                    </label>
+                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_facebook">
+                                        <input type="checkbox" id="socialPlat_facebook" value="facebook" disabled>
+                                        <span>📘 Facebook Page / Reels</span>
+                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_facebook"></span>
+                                    </label>
+                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_tiktok">
+                                        <input type="checkbox" id="socialPlat_tiktok" value="tiktok" disabled>
+                                        <span>🎵 TikTok</span>
+                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_tiktok"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Privacy Radios -->
+                            <div>
+                                <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
+                                    🔒 ระดับการมองเห็น (Privacy):
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:8px">
+                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
+                                        <input type="radio" name="socialPrivacy" value="private" id="socialPrivacyPrivate" checked>
+                                        <span>🔒 ส่วนตัว (Private / Self-only — ปลอดภัยสำหรับทดสอบ)</span>
+                                    </label>
+                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
+                                        <input type="radio" name="socialPrivacy" value="public" id="socialPrivacyPublic">
+                                        <span>🌍 สาธารณะ (Public — ผู้ชมทุกคนเห็นได้ทันที)</span>
+                                    </label>
+                                </div>
+                                <div style="font-size:0.7rem;color:var(--text-sub);margin-top:10px;line-height:1.4">
+                                    ⚠️ <strong>ข้อจำกัด:</strong> IG Reels รองรับเฉพาะโหมดสาธารณะ • TikTok ที่ยังไม่ผ่าน audit โพสต์ได้เฉพาะส่วนตัว (Self-only)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons Row -->
+                        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px">
+                            <button type="button" id="btnSocialPreview" class="cozy-btn gold" onclick="previewSocialPost()" style="font-size:0.86rem;font-weight:800;padding:8px 18px;display:inline-flex;align-items:center;gap:6px">
+                                👀 ตรวจสอบก่อนโพสต์
+                            </button>
+                            <button type="button" id="btnSocialConfirm" class="cozy-btn green" onclick="confirmSocialPost()" disabled style="font-size:0.86rem;font-weight:800;padding:8px 18px;opacity:0.4;cursor:not-allowed;display:inline-flex;align-items:center;gap:6px">
+                                🚀 ยืนยันโพสต์จริง
+                            </button>
+                            <span id="socialPostStatusMsg" style="font-size:0.8rem;color:var(--text-sub);font-weight:600"></span>
+                        </div>
+                    </div>
+
+                    <!-- Preview Box (Step 1 Result) -->
+                    <div id="socialHubPreviewBox" style="display:none;background:var(--bg-card);border:1px dashed #f59e0b;border-radius:10px;padding:14px;margin-top:14px">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                            <strong style="color:#f59e0b;font-size:0.88rem;display:flex;align-items:center;gap:6px">
+                                <span>👀</span> ผลการตรวจสอบความพร้อมก่อนโพสต์ (Pre-flight Validation &amp; Dry Run)
+                            </strong>
+                            <span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.72rem;font-weight:800">Dry-Run OK</span>
+                        </div>
+                        <div id="socialHubPreviewContent" style="font-size:0.8rem;color:var(--text-main);line-height:1.6"></div>
+                    </div>
+
+                    <!-- Results Box (Step 2 Result) -->
+                    <div id="socialHubResultsBox" style="display:none;background:var(--bg-card);border:1px solid #10b981;border-radius:10px;padding:14px;margin-top:14px">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                            <strong style="color:#10b981;font-size:0.88rem;display:flex;align-items:center;gap:6px">
+                                <span>📢</span> ผลการส่งโพสต์จริงไปยังเครือข่ายโซเชียล (Live Posting Results)
+                            </strong>
+                            <span class="pill" style="background:#dcfce7;color:#166534;font-size:0.72rem;font-weight:800">Executed</span>
+                        </div>
+                        <div id="socialHubResultsContent" style="font-size:0.82rem;color:var(--text-main);line-height:1.6"></div>
+                    </div>
+                </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:minmax(260px, 310px) 1fr;gap:18px;align-items:start">
-                <!-- Left Column: Large 9:16 Video Inspection Player -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px;text-align:center">
-                    <video id="ep1QcVideoPlayer" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg?v=human5" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?v=human5" style="width:100%;max-width:290px;aspect-ratio:9/16;border-radius:14px;background:#000;border:2px solid #f59e0b;display:block;margin:0 auto;box-shadow:0 10px 25px rgba(0,0,0,0.35)"></video>
-                    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px">
-                        <button type="button" class="cozy-btn gold" onclick="playEp1QcFromStart()" style="font-size:0.76rem;font-weight:800;padding:6px 12px">▶️ เล่นตั้งแต่ต้น</button>
-                        <a href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download="ep01_zombie_3am_solar_flashlight.mp4" class="cozy-btn" style="text-decoration:none;font-size:0.76rem;font-weight:800;padding:6px 12px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main)">⬇️ ดาวน์โหลดไฟล์ EP.1 (.MP4)</a>
+            <!-- Bottom of Tab 1: 📜 ประวัติการโพสต์จริง (Post Activity Log) -->
+            <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <strong style="font-size:0.88rem;color:var(--text-main)">📜 ประวัติการตรวจสอบและโพสต์คลิป (Post Activity Log)</strong>
+                    <button type="button" class="cozy-btn" onclick="loadSocialWorkspace()" style="font-size:0.72rem;padding:2px 8px">🔄 รีเฟรชประวัติ</button>
+                </div>
+                <div id="socialPostHistoryContainer" style="font-size:0.78rem;color:var(--text-sub)">กำลังโหลดประวัติการโพสต์...</div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: CONTENT PLANNER (#socialWsTab_queue)                     -->
+        <!-- =============================================================== -->
+        <div id="socialWsTab_queue" style="display:none">
+            <div style="display:grid;grid-template-columns:minmax(280px, 360px) 1fr;gap:16px;align-items:start">
+                <!-- Left Form: Add / Edit Content Queue Item -->
+                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
+                    <strong style="font-size:0.92rem;color:var(--text-main);display:block;margin-bottom:10px">📝 เพิ่ม / แก้ไขคิวคอนเทนต์และสคริปต์</strong>
+                    <input type="hidden" id="cqIdInput" value="">
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <div>
+                            <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">หัวข้อคอนเทนต์ / ชื่อคลิป:</label>
+                            <input type="text" id="cqTitleInput" class="input-clean" placeholder="เช่น รีวิวไอเทมเอาตัวรอดตอนไฟดับ..." style="width:100%;background:var(--bg-card)">
+                        </div>
+                        <div>
+                            <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">สถานะงาน:</label>
+                            <select id="cqStatusSelect" class="input-clean" style="width:100%;background:var(--bg-card)">
+                                <option value="idea">💡 ไอเดีย (Idea)</option>
+                                <option value="editing">🎬 กำลังตัดต่อ (Editing)</option>
+                                <option value="ready">✅ พร้อมโพสต์ (Ready to Post)</option>
+                                <option value="posted">🚀 โพสต์แล้ว (Posted)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">สินค้า Affiliate ที่ผูกในคลิป:</label>
+                            <input type="text" id="cqAffiliateInput" class="input-clean" placeholder="เช่น วิทยุฉุกเฉินโซลาร์เซลล์ / LifeStraw..." style="width:100%;background:var(--bg-card)">
+                        </div>
+                        <div>
+                            <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">สคริปต์บทพูด / แคปชั่นเตรียมโพสต์:</label>
+                            <textarea id="cqCaptionInput" rows="4" class="input-clean" placeholder="เขียนบทพูดหรือแคปชั่นสำหรับคลิปนี้..." style="width:100%;background:var(--bg-card)"></textarea>
+                        </div>
+                        <div>
+                            <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">แฮชแท็ก (Hashtags):</label>
+                            <input type="text" id="cqHashtagsInput" class="input-clean" placeholder="#หาทำไปเรื่อย #thedailyfindz #รีวิวของใช้" style="width:100%;background:var(--bg-card)">
+                        </div>
+                        <div style="display:flex;gap:8px">
+                            <button type="button" class="cozy-btn green" onclick="saveContentQueueItem()" style="flex:1;font-weight:800;padding:8px 12px">💾 บันทึกลงคิวคอนเทนต์</button>
+                            <button type="button" class="cozy-btn" onclick="resetContentQueueForm()" style="padding:8px 10px;background:var(--bg-card);border:1px solid var(--border-col)">ล้างฟอร์ม</button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Right Column: 5-Shot Storyboard Inspector & Human Copywriting -->
-                <div style="display:flex;flex-direction:column;gap:12px">
-                    <!-- Section 1: 5-Shot Storyboard Strip -->
-                    <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px">
-                        <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:8px">
-                            🎞️ ตรวจเช็คฟุตเทจทั้ง 5 มุมกล้อง (คลิกที่รูปเพื่อข้ามไปดูวินาทีนั้นในคลิป)
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px">
-                            <!-- Shot 1 -->
-                            <div onclick="seekEp1QcVideo(0.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 1 (0:00)">
-                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 1 (0:00 - 0:05)</div>
-                                <img src="/media/branding/ep01_shot1_blackout.jpg" alt="Shot 1" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
-                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">POV ไฟดับตอนตี 3 แบตมือถือเหลือ 2%</div>
-                            </div>
-                            <!-- Shot 2 -->
-                            <div onclick="seekEp1QcVideo(5.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 2 (0:05)">
-                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 2 (0:05 - 0:10)</div>
-                                <img src="/media/branding/ep01_shot2_balcony.jpg" alt="Shot 2" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
-                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">วิวคอนโดไฟดับทั้งตึก &amp; วิทยุฉุกเฉินบนโต๊ะ</div>
-                            </div>
-                            <!-- Shot 3 -->
-                            <div onclick="seekEp1QcVideo(11.0)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 3 (0:11)">
-                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 3 (0:10 - 0:16)</div>
-                                <img src="/media/branding/ep01_shot3_crank.jpg" alt="Shot 3" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
-                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">มือคนจริงหมุนก้านปั่นไฟ Dynamo ไฟเขียวติด</div>
-                            </div>
-                            <!-- Shot 4 -->
-                            <div onclick="seekEp1QcVideo(17.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 4 (0:17)">
-                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 4 (0:16 - 0:22)</div>
-                                <img src="/media/branding/ep01_shot4_charge.jpg" alt="Shot 4" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
-                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">เสียบสาย USB ชาร์จมือถือไฟเข้าจริง 42%</div>
-                            </div>
-                            <!-- Shot 5 -->
-                            <div onclick="seekEp1QcVideo(23.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 5 (0:23)">
-                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 5 (0:22 - 0:28)</div>
-                                <img src="/media/branding/ep01_shot5_beam.jpg" alt="Shot 5" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
-                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">ถือส่องไฟฉาย LED ทะลุทางเดินมืดสนิท</div>
-                            </div>
-                        </div>
+                <!-- Right List: Saved Content Queue Items -->
+                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                        <strong style="font-size:0.92rem;color:var(--text-main)">📋 รายการคิวคอนเทนต์ทั้งหมด (กดดึงเข้าฟอร์มโพสต์ได้ทันที)</strong>
                     </div>
-
-                    <!-- Section 2: Human-Crafted vs AI Checklist -->
-                    <div style="background:var(--bg-card);border:1px solid var(--border-col);border-left:4px solid #10b981;border-radius:12px;padding:12px">
-                        <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
-                            🛠️ สิ่งที่ปรับแก้ให้เหมือนคนตั้งใจทำจริง (Human-Crafted vs AI)
-                        </div>
-                        <div style="font-size:0.76rem;color:var(--text-main);line-height:1.6">
-                            <div>✅ ตัดสลับ 5 มุมกล้องถ่ายจริง (Handheld B-Roll) เปลี่ยนฉากทุก 4-5 วินาที ไม่ใช่ภาพเดียวนิ่งๆ</div>
-                            <div>✅ เอาป้ายกรอบเขียว HUD หุ่นยนต์ออกทั้งหมด ใช้ซับไตเติ้ลสไตล์คนตัดใน CapCut ขึ้นทีละประโยคสั้นๆ (9 ประโยค)</div>
-                            <div>✅ บทพูดและแคปชั่นภาษาคนเล่าให้เพื่อนฟัง ตัดเสียงไซเรนดังหนวกหูออก</div>
-                        </div>
-                    </div>
-
-                    <!-- Section 3: Editable Human Copywriting -->
-                    <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px">
-                        <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:8px">
-                            ✍️ แคปชั่นสไตล์คนเขียนจริง (แก้ไขปรับคำได้ตามใจชอบก่อนส่งเข้าฟอร์มโพสต์)
-                        </div>
-                        <div style="margin-bottom:8px">
-                            <label for="ep1QcTitleInput" style="font-size:0.75rem;font-weight:800;color:var(--text-sub);display:block;margin-bottom:3px">หัวข้อคลิป (Title):</label>
-                            <input type="text" id="ep1QcTitleInput" class="input-clean" value="ไฟดับทั้งตึกตอนตี 3 แบตมือถือเหลือ 2%... มีตัวนี้รอด 🔦" style="width:100%;background:var(--bg-sub);color:var(--text-main);border:1px solid var(--border-col);padding:7px 10px;border-radius:8px;font-size:0.82rem;font-weight:700">
-                        </div>
-                        <div style="margin-bottom:10px">
-                            <label for="ep1QcCaptionInput" style="font-size:0.75rem;font-weight:800;color:var(--text-sub);display:block;margin-bottom:3px">แคปชั่น &amp; แฮชแท็ก (Caption):</label>
-                            <textarea id="ep1QcCaptionInput" rows="4" class="input-clean" style="width:100%;background:var(--bg-sub);color:var(--text-main);border:1px solid var(--border-col);padding:8px 10px;border-radius:8px;font-size:0.79rem;line-height:1.5">เคยคิดเล่นๆ มั้ย ถ้าคืนนี้ไฟดับทั้งตึกตอนตี 3 แล้วแบตมือถือเหลือ 2% จะทำยังไง... 🔦
-ไปเจอตัวนี้มาจาก Amazon เป็นวิทยุฉุกเฉินที่มีก้านหมุนปั่นไฟในตัว + แผงโซลาร์เซลล์ คือไม่ต้องง้อปลั๊กไฟเลย หมุนปั่นไฟเสียบชาร์จมือถือได้จริง แถมไฟฉายสว่างมาก มีติดห้องหรือติดรถไว้อุ่นใจกว่าเยอะ
-ใครอยากได้พิกัดตัวเดียวกับในคลิป แปะไว้ให้ที่ลิงก์หน้าโปรไฟล์แล้วนะ 👇
-#หาทำไปเรื่อย #ของใช้ในบ้าน #ไฟดับ #ไอเทมเด็ด #รีวิวของใช้ #เอาชีวิตรอด</textarea>
-                        </div>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap">
-                            <button type="button" class="cozy-btn" onclick="copyEp1HumanCaption()" style="font-size:0.78rem;font-weight:800;padding:8px 14px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main)">📋 คัดลอกแคปชั่นสไตล์คนเขียนจริง</button>
-                            <button type="button" class="cozy-btn green" onclick="approveEp1ToPostForm()" style="flex:1;font-size:0.8rem;font-weight:900;padding:8px 16px">✅ ตรวจผ่านแล้ว ➔ ส่งคลิป EP.1 และแคปชั่นนี้เข้าฟอร์มเตรียมโพสต์</button>
-                        </div>
-                    </div>
+                    <div id="socialContentQueueList" style="display:flex;flex-direction:column;gap:10px"></div>
                 </div>
             </div>
         </div>
 
-        <!-- 1.5 🎨 ชุดตกแต่งโปรไฟล์ & รูปปกพร้อมดาวน์โหลด + ช่องต่ออายุ Token บนหน้าเว็บ (#socialBrandKitSection) -->
-        <div id="socialBrandKitSection" style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px;margin-bottom:16px">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
-                <div>
-                    <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
-                        🎨 ชุดตกแต่งโปรไฟล์ & รูปปกพร้อมดาวน์โหลด + ช่องต่ออายุ Token บนหน้าเว็บ (Brand Kit & Token Updater)
-                    </strong>
-                    <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px">
-                        ดาวน์โหลดรูปโปรไฟล์และรูปปกที่สร้างเสร็จแล้วเพื่อนำไปอัปโหลดแก้จุดที่ยังขาดบน YouTube / Facebook พร้อมคัดลอก Bio มาตรฐานและต่ออายุ Meta Token ได้ทันที
-                    </div>
-                </div>
-                <span class="pill" style="background:rgba(139,92,246,0.15);color:#8b5cf6;border:1px solid rgba(139,92,246,0.35);font-weight:800;font-size:0.75rem">
-                    ✨ Brand Kit Ready
-                </span>
-            </div>
-
-            <!-- 3 Visual Asset Cards with Image Preview & Download Button -->
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:14px">
-                <!-- Asset 1: Avatar -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+        <!-- =============================================================== -->
+        <!-- TAB 3: AFFILIATE MANAGER (#socialWsTab_affiliate)               -->
+        <!-- =============================================================== -->
+        <div id="socialWsTab_affiliate" style="display:none">
+            <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px;margin-bottom:14px">
+                <strong style="font-size:0.92rem;color:var(--text-main);display:block;margin-bottom:10px">🛒 เพิ่ม / แก้ไขลิงก์สินค้า Affiliate ทำเงิน</strong>
+                <input type="hidden" id="afIdInput" value="">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end">
                     <div>
-                        <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:6px">🐱 1. รูปโปรไฟล์แมวมีม (Avatar 1:1)</div>
-                        <div style="width:100%;height:130px;background:#0f172a;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-soft)">
-                            <img src="/media/branding/thedailyfindz_avatar.jpg" alt="thedailyfindz Avatar" style="max-width:100%;max-height:100%;object-fit:contain">
-                        </div>
+                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">ชื่อสินค้า Affiliate:</label>
+                        <input type="text" id="afNameInput" class="input-clean" placeholder="เช่น วิทยุฉุกเฉินโซลาร์เซลล์ 5-in-1" style="width:100%;background:var(--bg-card)">
                     </div>
-                    <a href="/media/branding/thedailyfindz_avatar.jpg?download=1" download="thedailyfindz_avatar.jpg" class="cozy-btn" style="text-decoration:none;text-align:center;font-size:0.78rem;font-weight:800;padding:7px 12px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);border-radius:8px;display:block">⬇️ ดาวน์โหลด Avatar</a>
-                </div>
-
-                <!-- Asset 2: YouTube Banner -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
                     <div>
-                        <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:6px">🔴 2. รูปปกช่อง YouTube Banner (2560x1440)</div>
-                        <div style="width:100%;height:130px;background:#0f172a;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-soft)">
-                            <img src="/media/branding/thedailyfindz_youtube_banner.jpg" alt="YouTube Banner" style="width:100%;height:100%;object-fit:cover">
-                        </div>
+                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">แพลตฟอร์ม:</label>
+                        <select id="afPlatformSelect" class="input-clean" style="width:100%;background:var(--bg-card)">
+                            <option value="Shopee">Shopee</option>
+                            <option value="Lazada">Lazada</option>
+                            <option value="TikTok Shop">TikTok Shop</option>
+                            <option value="Amazon">Amazon</option>
+                        </select>
                     </div>
-                    <a href="/media/branding/thedailyfindz_youtube_banner.jpg?download=1" download="thedailyfindz_youtube_banner.jpg" class="cozy-btn" style="text-decoration:none;text-align:center;font-size:0.78rem;font-weight:800;padding:7px 12px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:8px;display:block">⬇️ ดาวน์โหลดปก YouTube (แก้จุดที่ยังขาดบน YT)</a>
-                </div>
-
-                <!-- Asset 3: Facebook Cover -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
                     <div>
-                        <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:6px">📘 3. รูปหน้าปกเพจ Facebook Cover (16:9)</div>
-                        <div style="width:100%;height:130px;background:#0f172a;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-soft)">
-                            <img src="/media/branding/thedailyfindz_facebook_cover.jpg" alt="Facebook Cover" style="width:100%;height:100%;object-fit:cover">
-                        </div>
+                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">ลิงก์ Affiliate จริง (URL):</label>
+                        <input type="text" id="afUrlInput" class="input-clean" placeholder="วางลิงก์ Affiliate จริง เช่น https://s.shopee.co.th/..." style="width:100%;background:var(--bg-card)">
                     </div>
-                    <a href="/media/branding/thedailyfindz_facebook_cover.jpg?download=1" download="thedailyfindz_facebook_cover.jpg" class="cozy-btn" style="text-decoration:none;text-align:center;font-size:0.78rem;font-weight:800;padding:7px 12px;background:#dbeafe;border:1px solid #93c5fd;color:#1e40af;border-radius:8px;display:block">⬇️ ดาวน์โหลดปก Facebook (แก้จุดที่ยังขาดบน FB)</a>
-                </div>
-            </div>
-
-            <!-- Bio 3 Lines + Linktree Template Grid -->
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px">
-                <!-- Standard 3-Line Bio Box -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-                        <strong style="font-size:0.82rem;color:var(--text-main)">📝 Bio มาตรฐาน 3 บรรทัด (สำหรับ FB / TikTok / IG / YT)</strong>
-                        <button type="button" class="cozy-btn gold" onclick="copyStandardSocialBio()" style="font-size:0.74rem;font-weight:800;padding:4px 10px">📋 คัดลอก Bio 3 บรรทัดไปวางใน Facebook / TikTok / IG</button>
+                    <div>
+                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">ค่าคอมมิชชั่น:</label>
+                        <input type="text" id="afCommissionInput" class="input-clean" placeholder="เช่น 12% - 18%" style="width:100%;background:var(--bg-card)">
                     </div>
-                    <pre id="standardSocialBioText" style="margin:0;padding:10px;background:var(--bg-sub);border:1px solid var(--border-soft);border-radius:8px;font-size:0.78rem;font-weight:700;color:var(--text-main);line-height:1.55;white-space:pre-wrap;font-family:inherit">🎬 คอนเทนต์ไวรัล • ซอมบี้ & สถานการณ์สมมุติ
-📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon & ของน่าลอง
-🛒 พิกัดสินค้า ⬇️</pre>
-                </div>
-
-                <!-- 6 Linktree Buttons Template Box -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-                        <strong style="font-size:0.82rem;color:var(--text-main)">🔗 โครงสร้างปุ่ม Linktree / Link in Bio (6 ปุ่มทำเงิน)</strong>
-                        <button type="button" class="cozy-btn" onclick="copyLinktreeTemplate()" style="font-size:0.74rem;font-weight:800;padding:4px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกโครงสร้าง Link in Bio</button>
-                    </div>
-                    <div id="linktreeTemplateText" style="padding:10px;background:var(--bg-sub);border:1px solid var(--border-soft);border-radius:8px;font-size:0.75rem;color:var(--text-main);line-height:1.55">
-                        <div>1️⃣ 🔦 <strong>[EP.1] วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน</strong> (พิกัด Shopee / Lazada)</div>
-                        <div>2️⃣ 💧 <strong>[EP.2] หลอดกรองน้ำพกพา LifeStraw เปลี่ยนน้ำคลองเป็นน้ำดื่ม</strong></div>
-                        <div>3️⃣ 🖊️ <strong>[EP.3] ปากกา Tactical Pen เกรดอากาศยาน ทุบกระจกแตก</strong></div>
-                        <div>4️⃣ 🎒 <strong>กระเป๋ายังชีพฉุกเฉิน 72 ชั่วโมง (ชุดรวมไอเทมเอาชีวิตรอด)</strong></div>
-                        <div>5️⃣ 🥫 <strong>อาหารแห้งฉุกเฉินอายุเก็บรักษา 25 ปี (Emergency Ration)</strong></div>
-                        <div>6️⃣ ▶️ <strong>ดูคลิปเต็ม 8-12 นาทีบน YouTube: The Daily Findz (@thedailyfindz)</strong></div>
+                    <div style="display:flex;gap:6px">
+                        <button type="button" class="cozy-btn green" onclick="saveAffiliateProductItem()" style="flex:1;font-weight:800;padding:8px 12px">💾 บันทึกสินค้า Affiliate</button>
+                        <button type="button" class="cozy-btn" onclick="resetAffiliateProductForm()" style="padding:8px 10px;background:var(--bg-card);border:1px solid var(--border-col)">ล้าง</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Live Meta Token Updater Input Row -->
-            <div style="background:var(--bg-card);border:1px solid var(--border-col);border-left:4px solid #3b82f6;border-radius:10px;padding:12px">
-                <div style="font-size:0.8rem;font-weight:800;color:var(--text-main);margin-bottom:6px">
-                    🔑 ช่องวางต่ออายุ Meta Access Token สดบนหน้าเว็บ (เชื่อม Instagram & Facebook Page Auto-Post ทันที):
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-                    <input type="password" id="socialMetaTokenInput" class="input-clean" placeholder="วาง Meta Access Token จาก Graph API Explorer ที่นี่เพื่อเปิดโหมดยิงโพสต์อัตโนมัติ..." style="flex:1;min-width:260px;background:var(--bg-sub);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem">
-                    <button type="button" id="btnSaveSocialMetaToken" class="cozy-btn" onclick="saveSocialMetaTokenFromWeb()" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#ffffff;border:none;font-weight:800;font-size:0.8rem;padding:8px 16px;border-radius:8px;cursor:pointer">
-                        💾 บันทึก Meta Token & ซิงค์สถานะสดทันที
-                    </button>
-                    <span id="socialMetaTokenStatusMsg" style="font-size:0.76rem;font-weight:700;color:#10b981"></span>
-                </div>
-            </div>
-        </div>
-
-        <!-- 1.6 🎬 คลังสคริปต์ไวรัล 3 คลิปแรก (EP.1 - EP.3) & ตะกร้าสินค้า Affiliate 5 ชิ้นบนหน้าเว็บ (#socialLaunchpadSection) -->
-        <div id="socialLaunchpadSection" style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px;margin-bottom:16px">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
-                <div>
-                    <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
-                        🎬 คลังสคริปต์ไวรัล 3 คลิปแรก (EP.1 - EP.3) & ตะกร้าสินค้า Affiliate 5 ชิ้นบนหน้าเว็บ
-                    </strong>
-                    <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px">
-                        กดปุ่ม &quot;⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที&quot; เพื่อกรอกไฟล์วิดีโอ หัวข้อ และแคปชันพร้อมแฮชแท็กลงในระบบโพสต์ด้านล่างในคลิกเดียว
-                    </div>
-                </div>
-                <span class="pill" style="background:rgba(245,158,11,0.15);color:#d97706;border:1px solid rgba(245,158,11,0.35);font-weight:800;font-size:0.75rem">
-                    🔥 3 Viral Scripts + 5 Affiliate SKUs
-                </span>
-            </div>
-
-            <!-- 3 Episode Script Cards -->
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px">
-                <!-- EP.1 Card -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #ef4444;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-                    <div>
-                        <div style="background:#0f172a;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #334155;display:flex;flex-direction:column;align-items:center">
-                            <video id="launchpadVideo_0" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg?v=human5" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?v=human5" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
-                            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1e293b;font-size:0.72rem;color:#e2e8f0">
-                                <span>🎬 9:16 Reels/TikTok • เสียงพากย์ไทย + ซับเด้ง</span>
-                                <a href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download="ep01_zombie_3am_solar_flashlight.mp4" style="color:#38bdf8;font-weight:700;text-decoration:none">⬇️ ดาวน์โหลด .MP4</a>
-                            </div>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
-                            <span class="pill" style="background:#fee2e2;color:#991b1b;font-weight:800;font-size:0.72rem">🎬 EP.1 • Zombie Survival</span>
-                            <code style="font-size:0.68rem;color:var(--text-sub)">ep01_zombie_3am_solar_flashlight.mp4</code>
-                        </div>
-                        <div style="font-size:0.88rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
-                            ถ้าซอมบี้บุกไทยตอนตี 3 คุณจะเลือกหยิบอะไรใน 10 วินาที?
-                        </div>
-                        <div style="font-size:0.74rem;color:#0284c7;font-weight:800;margin-bottom:8px">
-                            🛒 สินค้าผูกตะกร้า: วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน
-                        </div>
-                        <div style="font-size:0.75rem;color:var(--text-main);line-height:1.5;background:var(--bg-sub);padding:10px;border-radius:8px;border:1px solid var(--border-soft)">
-                            <div><strong>🪝 Hook (0-3s):</strong> &quot;เสียงไซเรนดังตอนตี 3 ไฟดับทั้งกรุงเทพฯ ซอมบี้วิ่งอยู่หน้าปากซอย คุณมีเวลา 10 วินาที หยิบอะไร?!&quot;</div>
-                            <div style="margin-top:4px"><strong>📽️ Body (3-20s):</strong> &quot;90% หยิบมือถือ แต่แบตเหลือ 8% สัญญาณเน็ตล่ม! คนที่รอดจริงคือคนที่มีเจ้านี่... วิทยุฉุกเฉินโซลาร์เซลล์พ่วงไฟฉายมือหมุน ปั่นมือ 1 นาที ไฟสว่างจ้า ชาร์จมือถือได้ รับคลื่นวิทยุกู้ภัยได้แม้เสาสัญญาณล่ม!&quot;</div>
-                            <div style="margin-top:4px"><strong>⚡ Twist (20-30s):</strong> &quot;ไม่ต้องรอซอมบี้บุก แค่ไฟดับพายุเข้าคืนนี้ก็ได้ใช้แล้ว!&quot;</div>
-                            <div style="margin-top:4px"><strong>📣 CTA & Hashtags:</strong> &quot;พิกัดตัวท็อปอยู่ในลิงก์หน้าโปรไฟล์ กดดูก่อนของหมด! #หาทำไปเรื่อย #thedailyfindz #เอาชีวิตรอด #ซอมบี้ #ไอเทมลับ&quot;</div>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap">
-                        <button type="button" class="cozy-btn" onclick="copyLaunchpadScript(0)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกบทพูด + แฮชแท็ก</button>
-                        <button type="button" class="cozy-btn green" onclick="fillSocialPostFromLaunchpad(0)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px">⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที</button>
-                    </div>
-                </div>
-
-                <!-- EP.2 Card -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #0284c7;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-                    <div>
-                        <div style="background:#0f172a;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #334155;display:flex;flex-direction:column;align-items:center">
-                            <video id="launchpadVideo_1" controls playsinline preload="metadata" poster="/media/branding/ep02_preview_frame.jpg" src="/media/outbox/ep02_lifestraw_canal_water_test.mp4" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
-                            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1e293b;font-size:0.72rem;color:#e2e8f0">
-                                <span>🎬 9:16 Reels/TikTok • เสียงพากย์ไทย + ซับเด้ง</span>
-                                <a href="/media/outbox/ep02_lifestraw_canal_water_test.mp4?download=1" download="ep02_lifestraw_canal_water_test.mp4" style="color:#38bdf8;font-weight:700;text-decoration:none">⬇️ ดาวน์โหลด .MP4</a>
-                            </div>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
-                            <span class="pill" style="background:#e0f2fe;color:#0369a1;font-weight:800;font-size:0.72rem">🎬 EP.2 • Extreme Gadget Test</span>
-                            <code style="font-size:0.68rem;color:var(--text-sub)">ep02_lifestraw_canal_water_test.mp4</code>
-                        </div>
-                        <div style="font-size:0.88rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
-                            หลอดดูดน้ำที่เปลี่ยนน้ำคลองให้ดื่มได้จริงหรอ?!
-                        </div>
-                        <div style="font-size:0.74rem;color:#0284c7;font-weight:800;margin-bottom:8px">
-                            🛒 สินค้าผูกตะกร้า: หลอดกรองน้ำพกพา LifeStraw
-                        </div>
-                        <div style="font-size:0.75rem;color:var(--text-main);line-height:1.5;background:var(--bg-sub);padding:10px;border-radius:8px;border:1px solid var(--border-soft)">
-                            <div><strong>🪝 Hook (0-3s):</strong> &quot;ถ้าหลงป่าหรือติดน้ำท่วมแล้วเหลือแค่น้ำคลองขุ่น ๆ แบบนี้... กล้าใช้หลอดนี้ดูดดื่มสด ๆ ไหม?!&quot;</div>
-                            <div style="margin-top:4px"><strong>📽️ Body (3-20s):</strong> &quot;นี่คือหลอดกรองน้ำ LifeStraw เทคโนโลยีไมโครเมมเบรน กรองแบคทีเรียและปรสิตได้ 99.9999%! น้ำขุ่นแค่ไหน ดูดผ่านไส้กรองปุ๊บ สะอาดใสไร้กลิ่นคาว กรองน้ำได้ถึง 4,000 ลิตรโดยไม่ต้องใช้ไฟฟ้าเลย!&quot;</div>
-                            <div style="margin-top:4px"><strong>⚡ Twist (20-30s):</strong> &quot;แท่งเล็กแค่นี้ แต่ช่วยชีวิตนักเดินป่ามาแล้วทั่วโลก!&quot;</div>
-                            <div style="margin-top:4px"><strong>📣 CTA & Hashtags:</strong> &quot;แปะพิกัดของแท้ไว้ที่ลิงก์หน้าไบโอแล้ว กดเซฟคลิปไว้เลย! #หาทำไปเรื่อย #thedailyfindz #LifeStraw #เดินป่า #ของมันต้องมี&quot;</div>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap">
-                        <button type="button" class="cozy-btn" onclick="copyLaunchpadScript(1)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกบทพูด + แฮชแท็ก</button>
-                        <button type="button" class="cozy-btn green" onclick="fillSocialPostFromLaunchpad(1)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px">⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที</button>
-                    </div>
-                </div>
-
-                <!-- EP.3 Card -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #f59e0b;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-                    <div>
-                        <div style="background:#0f172a;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #334155;display:flex;flex-direction:column;align-items:center">
-                            <video id="launchpadVideo_2" controls playsinline preload="metadata" poster="/media/branding/ep03_preview_frame.jpg" src="/media/outbox/ep03_tactical_pen_special_forces.mp4" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
-                            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1e293b;font-size:0.72rem;color:#e2e8f0">
-                                <span>🎬 9:16 Reels/TikTok • เสียงพากย์ไทย + ซับเด้ง</span>
-                                <a href="/media/outbox/ep03_tactical_pen_special_forces.mp4?download=1" download="ep03_tactical_pen_special_forces.mp4" style="color:#38bdf8;font-weight:700;text-decoration:none">⬇️ ดาวน์โหลด .MP4</a>
-                            </div>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
-                            <span class="pill" style="background:#fef3c7;color:#92400e;font-weight:800;font-size:0.72rem">🎬 EP.3 • Everyday Carry (EDC)</span>
-                            <code style="font-size:0.68rem;color:var(--text-sub)">ep03_tactical_pen_special_forces.mp4</code>
-                        </div>
-                        <div style="font-size:0.88rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
-                            ปากกาแท่งละ 200 แต่ทำไมหน่วยรบพิเศษพกทุกคน?
-                        </div>
-                        <div style="font-size:0.74rem;color:#0284c7;font-weight:800;margin-bottom:8px">
-                            🛒 สินค้าผูกตะกร้า: ปากกา Tactical Pen เกรดอากาศยาน
-                        </div>
-                        <div style="font-size:0.75rem;color:var(--text-main);line-height:1.5;background:var(--bg-sub);padding:10px;border-radius:8px;border:1px solid var(--border-soft)">
-                            <div><strong>🪝 Hook (0-3s):</strong> &quot;มองเผิน ๆ นี่คือปากกาเซ็นเอกสารธรรมดา... แต่ทำไมหน่วยรบพิเศษและนักบินถึงพกติดตัวตลอดเวลา?!&quot;</div>
-                            <div style="margin-top:4px"><strong>📽️ Body (3-20s):</strong> &quot;เพราะบอดี้ทำจากอะลูมิเนียมเกรดอากาศยาน แข็งแกร่งจนรถทับไม่แบน! หัวปากกาฝังทังสเตนคาร์ไบด์ ถ้ารถตกน้ำประตูเปิดไม่ได้ กระแทกกระจกนิรภัยทีเดียวแตกละเอียดในเสี้ยววินาที แถมมีไฟฉายและมีดพับซ่อนข้างใน!&quot;</div>
-                            <div style="margin-top:4px"><strong>⚡ Twist (20-30s):</strong> &quot;พกขึ้นเครื่องได้ ไม่ผิดกฎหมาย แต่ช่วยชีวิตในนาทีฉุกเฉินได้จริง!&quot;</div>
-                            <div style="margin-top:4px"><strong>📣 CTA & Hashtags:</strong> &quot;ราคาหลักร้อยแต่คุ้มหลักล้าน พิกัดอยู่ในตะกร้าหน้าโปรไฟล์เลย! #หาทำไปเรื่อย #thedailyfindz #TacticalPen #EDC #ไอเทมป้องกันตัว&quot;</div>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap">
-                        <button type="button" class="cozy-btn" onclick="copyLaunchpadScript(2)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">📋 คัดลอกบทพูด + แฮชแท็ก</button>
-                        <button type="button" class="cozy-btn green" onclick="fillSocialPostFromLaunchpad(2)" style="flex:1;font-size:0.74rem;font-weight:800;padding:6px 10px">⚡ ดึงเข้าฟอร์มโพสต์อัตโนมัติทันที</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 🛒 ตารางตะกร้าสินค้า Affiliate ทำเงิน 5 รายการ -->
-            <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
-                <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:8px">
-                    🛒 ตารางตะกร้าสินค้า Affiliate ทำเงิน 5 รายการ (5 High-Converting Viral Affiliate SKUs)
-                </div>
+            <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
+                <strong style="font-size:0.9rem;color:var(--text-main);display:block;margin-bottom:10px">📦 ตารางตะกร้าสินค้า Affiliate (กดคัดลอกลิงก์ หรือแนบเข้าแคปชั่นโพสต์ในคลิกเดียว)</strong>
                 <div class="table-wrap">
-                    <table style="width:100%;font-size:0.78rem">
+                    <table style="width:100%;font-size:0.8rem">
                         <thead>
                             <tr>
-                                <th>#</th>
-                                <th>ชื่อสินค้า (Affiliate Product SKU)</th>
-                                <th>คลิปที่ผูก (Linked Episode)</th>
-                                <th>แพลตฟอร์มตะกร้า</th>
-                                <th style="text-align:right">ค่าคอมมิชชั่น</th>
+                                <th>ชื่อสินค้า</th>
+                                <th>แพลตฟอร์ม</th>
+                                <th>ลิงก์ Affiliate จริง</th>
+                                <th>คอมมิชชั่น</th>
+                                <th style="text-align:right">จัดการ / ดึงเข้าโพสต์</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>1</strong></td>
-                                <td>🔦 <strong>วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน 5-in-1 (Powerbank 4000mAh)</strong></td>
-                                <td><code>EP.1 ซอมบี้บุกตอนตี 3</code></td>
-                                <td><span class="pill" style="background:#ffedd5;color:#c2410c;font-weight:800;font-size:0.7rem">Shopee / Lazada / TikTok Shop</span></td>
-                                <td style="text-align:right;font-weight:900;color:#10b981">12% – 18%</td>
-                            </tr>
-                            <tr>
-                                <td><strong>2</strong></td>
-                                <td>💧 <strong>หลอดกรองน้ำพกพา LifeStraw Personal Water Filter ของแท้</strong></td>
-                                <td><code>EP.2 เปลี่ยนน้ำคลองเป็นน้ำดื่ม</code></td>
-                                <td><span class="pill" style="background:#e0f2fe;color:#0369a1;font-weight:800;font-size:0.7rem">Shopee / Lazada / Amazon</span></td>
-                                <td style="text-align:right;font-weight:900;color:#10b981">10% – 15%</td>
-                            </tr>
-                            <tr>
-                                <td><strong>3</strong></td>
-                                <td>🖊️ <strong>ปากกา Tactical Pen เกรดอากาศยาน + หัวทังสเตนทุบกระจกนิรภัย</strong></td>
-                                <td><code>EP.3 ปากกาหน่วยรบพิเศษ</code></td>
-                                <td><span class="pill" style="background:#fef3c7;color:#92400e;font-weight:800;font-size:0.7rem">TikTok Shop / Shopee</span></td>
-                                <td style="text-align:right;font-weight:900;color:#10b981">15% – 20%</td>
-                            </tr>
-                            <tr>
-                                <td><strong>4</strong></td>
-                                <td>🎒 <strong>ชุดกระเป๋ายังชีพฉุกเฉิน 72 ชั่วโมง (Emergency Survival Kit 35 ชิ้น)</strong></td>
-                                <td><code>EP.1 - EP.3 (Bundle ตะกร้าหลัก)</code></td>
-                                <td><span class="pill" style="background:#dcfce7;color:#166534;font-weight:800;font-size:0.7rem">Shopee / Lazada / Amazon</span></td>
-                                <td style="text-align:right;font-weight:900;color:#10b981">10% – 16%</td>
-                            </tr>
-                            <tr>
-                                <td><strong>5</strong></td>
-                                <td>🥫 <strong>อาหารแห้งฉุกเฉิน Seven Oceans / Emergency Ration อายุเก็บ 25 ปี</strong></td>
-                                <td><code>EP.1 & คลิปยาว YouTube 8-12 นาที</code></td>
-                                <td><span class="pill" style="background:#f3e8ff;color:#6b21a8;font-weight:800;font-size:0.7rem">Shopee / TikTok Shop</span></td>
-                                <td style="text-align:right;font-weight:900;color:#10b981">8% – 14%</td>
-                            </tr>
-                        </tbody>
+                        <tbody id="socialAffiliateTableBody"></tbody>
                     </table>
                 </div>
             </div>
         </div>
 
-        <!-- 2. Auto-Post Form Card -->
-        <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:18px">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
-                <div>
-                    <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
-                        🚀 ระบบโพสต์คลิปวิดีโออัตโนมัติ (Autonomous Cross-Platform Video Publisher)
-                    </strong>
-                    <div style="font-size:0.75rem;color:var(--text-sub);margin-top:2px">
-                        เลือกไฟล์วิดีโอที่เรนเดอร์เสร็จแล้วจากโฟลเดอร์ outbox แล้วกระจายโพสต์ลงโซเชียลมีเดียด้วยระบบตรวจสอบความถูกต้อง 2 ขั้นตอน
+        <!-- =============================================================== -->
+        <!-- TAB 4: PROFILE & BRAND SETTINGS (#socialWsTab_settings)         -->
+        <!-- =============================================================== -->
+        <div id="socialWsTab_settings" style="display:none">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px">
+                <!-- Left Box: Editable Handles & Link-in-Bio -->
+                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
+                    <strong style="font-size:0.92rem;color:var(--text-main);display:block;margin-bottom:10px">⚙️ ตั้งค่าชื่อช่อง Handle &amp; ลิงก์หน้าโปรไฟล์</strong>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+                        <div>
+                            <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">🔴 YouTube Handle:</label>
+                            <input type="text" id="cfgYtHandle" class="input-clean" value="@thedailyfindz" style="width:100%;background:var(--bg-card)">
+                        </div>
+                        <div>
+                            <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">📸 Instagram Handle:</label>
+                            <input type="text" id="cfgIgHandle" class="input-clean" value="@thedailyfindz.ai" style="width:100%;background:var(--bg-card)">
+                        </div>
+                        <div>
+                            <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">📘 Facebook Page Handle:</label>
+                            <input type="text" id="cfgFbHandle" class="input-clean" value="@thedailyfindz.studio" style="width:100%;background:var(--bg-card)">
+                        </div>
+                        <div>
+                            <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">🎵 TikTok Handle:</label>
+                            <input type="text" id="cfgTtHandle" class="input-clean" value="@thedailyfindz.ai" style="width:100%;background:var(--bg-card)">
+                        </div>
                     </div>
-                </div>
-                <span class="pill" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);font-weight:800;font-size:0.75rem">
-                    🔒 Safe 2-Step Gate
-                </span>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr;gap:12px">
-                <!-- Video Select Row + Live 9:16 Video Preview Box -->
-                <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start">
-                    <div>
+                    <div style="margin-bottom:10px">
+                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">🔗 ลิงก์รวมตะกร้าสินค้าหน้าโปรไฟล์ (Link in Bio / Linktree URL):</label>
+                        <input type="text" id="cfgLinkInBio" class="input-clean" placeholder="เช่น https://linktr.ee/thedailyfindz" style="width:100%;background:var(--bg-card)">
+                    </div>
+                    <div style="margin-bottom:10px">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                            <label for="socialHubVideoSelect" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
-                                🎬 เลือกไฟล์วิดีโอจากโฟลเดอร์ outbox (media/outbox/):
-                            </label>
-                            <button type="button" class="cozy-btn" onclick="loadSocialHubOutbox()" style="font-size:0.72rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col);color:var(--text-main)">
-                                🔄 รีเฟรชไฟล์ outbox
+                            <label style="font-size:0.74rem;font-weight:700">📝 Bio มาตรฐาน 3 บรรทัด:</label>
+                            <button type="button" class="cozy-btn gold" onclick="copyStandardSocialBio()" style="font-size:0.72rem;padding:3px 9px">📋 คัดลอก Bio</button>
+                        </div>
+                        <pre id="standardSocialBioText" style="margin:0;padding:10px;background:var(--bg-card);border:1px solid var(--border-col);border-radius:8px;font-size:0.78rem;font-weight:700;color:var(--text-main);line-height:1.5;white-space:pre-wrap;font-family:inherit">🎬 คอนเทนต์ไวรัล • ซอมบี้ &amp; สถานการณ์สมมุติ
+📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon &amp; ของน่าลอง
+🛒 พิกัดสินค้า ⬇️</pre>
+                    </div>
+                    <button type="button" class="cozy-btn green" onclick="saveSocialProfileConfig()" style="width:100%;font-weight:800;padding:9px 14px">
+                        💾 บันทึกการตั้งค่าโปรไฟล์ &amp; ซิงค์ยอดใหม่
+                    </button>
+                </div>
+
+                <!-- Right Box: Meta Token Updater & Brand Kit Downloads -->
+                <div style="display:flex;flex-direction:column;gap:14px">
+                    <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #3b82f6;border-radius:12px;padding:16px">
+                        <strong style="font-size:0.88rem;color:var(--text-main);display:block;margin-bottom:6px">
+                            🔑 ต่ออายุ Meta Access Token สดบนหน้าเว็บ (Instagram &amp; Facebook Auto-Post)
+                        </strong>
+                        <div style="font-size:0.74rem;color:var(--text-sub);margin-bottom:8px">
+                            วาง User/Page Access Token จาก Meta Graph API Explorer เพื่ออัปเดตลง <code>.env</code> และเปิดสิทธิ์โพสต์คลิปอัตโนมัติทันที
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                            <input type="password" id="socialMetaTokenInput" class="input-clean" placeholder="วาง Meta Access Token ที่นี่..." style="flex:1;min-width:200px;background:var(--bg-card)">
+                            <button type="button" id="btnSaveSocialMetaToken" class="cozy-btn" onclick="saveSocialMetaTokenFromWeb()" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#ffffff;border:none;font-weight:800;font-size:0.78rem;padding:8px 14px;border-radius:8px;cursor:pointer">
+                                💾 บันทึก Meta Token
                             </button>
                         </div>
-                        <select id="socialHubVideoSelect" class="input-clean" onchange="updateSocialOutboxVideoPreview()" style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem">
-                            <option value="">-- กำลังสแกนไฟล์ใน media/outbox/ --</option>
-                        </select>
-                        <div style="font-size:0.71rem;color:var(--text-sub);margin-top:3px">
-                            💡 วางไฟล์วิดีโอ .mp4 หรือ .mov ในโฟลเดอร์ <code>media/outbox/</code> (ระบบล็อกให้เข้าถึงเฉพาะโฟลเดอร์นี้เพื่อความปลอดภัย)
-                        </div>
+                        <div id="socialMetaTokenStatusMsg" style="font-size:0.76rem;font-weight:700;color:#10b981;margin-top:6px"></div>
                     </div>
 
-                    <!-- Live 9:16 Video Preview Box (#socialOutboxPreviewContainer) -->
-                    <div id="socialOutboxPreviewContainer" style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:10px;text-align:center;min-width:230px">
-                        <div style="font-size:0.73rem;font-weight:800;color:var(--text-main);margin-bottom:6px">
-                            👀 พรีวิวคลิปวิดีโอจริงที่จะโพสต์<br><span style="font-size:0.68rem;font-weight:600;color:var(--text-sub)">(กด Play เพื่อตรวจเช็คภาพและเสียงพากย์ก่อนโพสต์)</span>
-                        </div>
-                        <video id="socialOutboxVideoPlayer" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg?v=human5" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?v=human5" style="width:100%;max-width:220px;aspect-ratio:9/16;border-radius:10px;background:#000;border:2px solid #10b981;display:block;margin:0 auto"></video>
-                        <div style="margin-top:6px">
-                            <a id="socialOutboxDownloadLink" href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download style="font-size:0.73rem;font-weight:800;color:#0284c7;text-decoration:none">⬇️ ดาวน์โหลดไฟล์วิดีโอนี้ (.MP4)</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Title Input Row with Char Counter -->
-                <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                        <label for="socialHubTitleInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
-                            📝 หัวข้อคลิป / Title:
-                        </label>
-                        <span style="font-size:0.72rem;color:var(--text-sub)">
-                            <span id="socialHubTitleCharCount" style="font-weight:800;color:var(--text-main)">0</span>/100 ตัวอักษร
-                        </span>
-                    </div>
-                    <input type="text" id="socialHubTitleInput" maxlength="100" class="input-clean" placeholder="ระบุหัวข้อคลิป (เช่น 3 เคล็ดลับจัดโต๊ะทำงานสไตล์มินิมอล | thedailyfindz)..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem" oninput="document.getElementById('socialHubTitleCharCount').textContent = this.value.length">
-                </div>
-
-                <!-- Description Input Row -->
-                <div>
-                    <label for="socialHubDescInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:4px">
-                        📄 คำอธิบายคลิป & แฮชแท็ก (Description & Hashtags):
-                    </label>
-                    <textarea id="socialHubDescInput" rows="3" class="input-clean" placeholder="คำอธิบายวิดีโอ แฮชแท็ก #thedailyfindz #หาทำไปเรื่อย และลิงก์สินค้าสำหรับตะกร้า..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem"></textarea>
-                </div>
-
-                <!-- Platforms and Privacy Settings Row -->
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px">
-                    <!-- Platform Checkboxes -->
-                    <div>
-                        <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
-                            🌐 เลือกแพลตฟอร์มปลายทาง (Platforms):
-                        </div>
-                        <div style="display:flex;flex-direction:column;gap:6px">
-                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_youtube">
-                                <input type="checkbox" id="socialPlat_youtube" value="youtube" disabled>
-                                <span>🔴 YouTube (Shorts/Video)</span>
-                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_youtube"></span>
-                            </label>
-                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_instagram">
-                                <input type="checkbox" id="socialPlat_instagram" value="instagram" disabled>
-                                <span>📸 Instagram Reels</span>
-                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_instagram"></span>
-                            </label>
-                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_facebook">
-                                <input type="checkbox" id="socialPlat_facebook" value="facebook" disabled>
-                                <span>📘 Facebook Page / Reels</span>
-                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_facebook"></span>
-                            </label>
-                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_tiktok">
-                                <input type="checkbox" id="socialPlat_tiktok" value="tiktok" disabled>
-                                <span>🎵 TikTok</span>
-                                <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_tiktok"></span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Privacy Radios -->
-                    <div>
-                        <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
-                            🔒 ระดับการมองเห็น (Privacy):
-                        </div>
-                        <div style="display:flex;flex-direction:column;gap:8px">
-                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
-                                <input type="radio" name="socialPrivacy" value="private" id="socialPrivacyPrivate" checked>
-                                <span>🔒 ส่วนตัว (Private / Self-only — ปลอดภัยสำหรับทดสอบ)</span>
-                            </label>
-                            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
-                                <input type="radio" name="socialPrivacy" value="public" id="socialPrivacyPublic">
-                                <span>🌍 สาธารณะ (Public — ผู้ชมทุกคนเห็นได้ทันที)</span>
-                            </label>
-                        </div>
-                        <div style="font-size:0.7rem;color:var(--text-sub);margin-top:10px;line-height:1.4">
-                            ⚠️ <strong>ข้อจำกัด:</strong> IG Reels รองรับเฉพาะโหมดสาธารณะ • TikTok ที่ยังไม่ผ่าน audit โพสต์ได้เฉพาะส่วนตัว (Self-only)
+                    <!-- 3 Brand Asset Download Cards -->
+                    <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
+                        <strong style="font-size:0.88rem;color:var(--text-main);display:block;margin-bottom:10px">🎨 ชุดรูปโปรไฟล์และรูปปกช่องพร้อมดาวน์โหลด (Brand Kit)</strong>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">
+                            <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:8px;padding:8px;text-align:center">
+                                <div style="font-size:0.74rem;font-weight:800;margin-bottom:6px">🐱 Avatar (1:1)</div>
+                                <img src="/media/branding/thedailyfindz_avatar.jpg" alt="Avatar" style="width:100%;height:80px;object-fit:contain;background:#0f172a;border-radius:6px;margin-bottom:6px">
+                                <a href="/media/branding/thedailyfindz_avatar.jpg?download=1" download="thedailyfindz_avatar.jpg" class="cozy-btn" style="text-decoration:none;font-size:0.72rem;font-weight:800;padding:5px 8px;display:block;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main)">⬇️ ดาวน์โหลด Avatar</a>
+                            </div>
+                            <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:8px;padding:8px;text-align:center">
+                                <div style="font-size:0.74rem;font-weight:800;margin-bottom:6px">🔴 ปก YouTube</div>
+                                <img src="/media/branding/thedailyfindz_youtube_banner.jpg" alt="YT Banner" style="width:100%;height:80px;object-fit:cover;background:#0f172a;border-radius:6px;margin-bottom:6px">
+                                <a href="/media/branding/thedailyfindz_youtube_banner.jpg?download=1" download="thedailyfindz_youtube_banner.jpg" class="cozy-btn" style="text-decoration:none;font-size:0.72rem;font-weight:800;padding:5px 8px;display:block;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b">⬇️ ดาวน์โหลดปก YT</a>
+                            </div>
+                            <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:8px;padding:8px;text-align:center">
+                                <div style="font-size:0.74rem;font-weight:800;margin-bottom:6px">📘 ปก Facebook</div>
+                                <img src="/media/branding/thedailyfindz_facebook_cover.jpg" alt="FB Cover" style="width:100%;height:80px;object-fit:cover;background:#0f172a;border-radius:6px;margin-bottom:6px">
+                                <a href="/media/branding/thedailyfindz_facebook_cover.jpg?download=1" download="thedailyfindz_facebook_cover.jpg" class="cozy-btn" style="text-decoration:none;font-size:0.72rem;font-weight:800;padding:5px 8px;display:block;background:#dbeafe;border:1px solid #93c5fd;color:#1e40af">⬇️ ดาวน์โหลดปก FB</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Action Buttons Row -->
-                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px">
-                    <button type="button" id="btnSocialPreview" class="cozy-btn gold" onclick="previewSocialPost()" style="font-size:0.86rem;font-weight:800;padding:8px 18px;display:inline-flex;align-items:center;gap:6px">
-                        👀 ตรวจสอบก่อนโพสต์
-                    </button>
-                    <button type="button" id="btnSocialConfirm" class="cozy-btn green" onclick="confirmSocialPost()" disabled style="font-size:0.86rem;font-weight:800;padding:8px 18px;opacity:0.4;cursor:not-allowed;display:inline-flex;align-items:center;gap:6px">
-                        🚀 ยืนยันโพสต์จริง
-                    </button>
-                    <span id="socialPostStatusMsg" style="font-size:0.8rem;color:var(--text-sub);font-weight:600"></span>
-                </div>
-            </div>
-
-            <!-- Preview Box (Step 1 Result) -->
-            <div id="socialHubPreviewBox" style="display:none;background:var(--bg-card);border:1px dashed #f59e0b;border-radius:10px;padding:14px;margin-top:14px">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                    <strong style="color:#f59e0b;font-size:0.88rem;display:flex;align-items:center;gap:6px">
-                        <span>👀</span> ผลการตรวจสอบความพร้อมก่อนโพสต์ (Pre-flight Validation & Dry Run)
-                    </strong>
-                    <span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.72rem;font-weight:800">Dry-Run OK</span>
-                </div>
-                <div id="socialHubPreviewContent" style="font-size:0.8rem;color:var(--text-main);line-height:1.6"></div>
-            </div>
-
-            <!-- Results Box (Step 2 Result) -->
-            <div id="socialHubResultsBox" style="display:none;background:var(--bg-card);border:1px solid #10b981;border-radius:10px;padding:14px;margin-top:14px">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                    <strong style="color:#10b981;font-size:0.88rem;display:flex;align-items:center;gap:6px">
-                        <span>📢</span> ผลการส่งโพสต์จริงไปยังเครือข่ายโซเชียล (Live Posting Results)
-                    </strong>
-                    <span class="pill" style="background:#dcfce7;color:#166534;font-size:0.72rem;font-weight:800">Executed</span>
-                </div>
-                <div id="socialHubResultsContent" style="font-size:0.82rem;color:var(--text-main);line-height:1.6"></div>
             </div>
         </div>
     </div>
@@ -13429,128 +13297,143 @@ async function loadSocialHubStats(force = false) {{
     }}
 }}
 
+let _socialWorkspaceCache = {{
+    profile_config: {{}},
+    content_queue: [],
+    affiliate_products: [],
+    post_history: []
+}};
+
+function switchSocialWorkspaceTab(tabName) {{
+    const tabs = ['publisher', 'queue', 'affiliate', 'settings'];
+    tabs.forEach(t => {{
+        const panel = document.getElementById('socialWsTab_' + t);
+        const btn = document.getElementById('btnSocialWsTab_' + t);
+        if (panel) {{
+            panel.style.display = (t === tabName) ? 'block' : 'none';
+        }}
+        if (btn) {{
+            if (t === tabName) {{
+                btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+                btn.style.color = '#ffffff';
+                btn.style.border = 'none';
+            }} else {{
+                btn.style.background = 'var(--bg-card)';
+                btn.style.color = 'var(--text-main)';
+                btn.style.border = '1px solid var(--border-col)';
+            }}
+        }}
+    }});
+}}
+
 function updateSocialOutboxVideoPreview() {{
     const sel = document.getElementById('socialHubVideoSelect');
+    const wrapper = document.getElementById('socialOutboxPreviewWrapper');
     const player = document.getElementById('socialOutboxVideoPlayer');
     const dlLink = document.getElementById('socialOutboxDownloadLink');
-    const val = (sel && sel.value) ? sel.value : 'media/outbox/ep01_zombie_3am_solar_flashlight.mp4';
+    const fnLabel = document.getElementById('socialOutboxPreviewFilename');
+    const val = (sel && sel.value) ? sel.value.trim() : '';
+
+    if (!val) {{
+        if (wrapper) wrapper.style.display = 'none';
+        if (player) {{
+            player.removeAttribute('src');
+            player.load();
+        }}
+        return;
+    }}
+
     const rawUrl = '/' + val.replace(/^\\/+/, '');
-    const isEp1 = rawUrl.includes('ep01');
-    const url = isEp1 ? (rawUrl + '?v=human5') : rawUrl;
+    const parts = val.split('/');
+    const fname = parts[parts.length - 1] || val;
 
-    let posterUrl = '/media/branding/ep01_preview_frame.jpg?v=human5';
-    if (rawUrl.includes('ep02')) posterUrl = '/media/branding/ep02_preview_frame.jpg';
-    else if (rawUrl.includes('ep03')) posterUrl = '/media/branding/ep03_preview_frame.jpg';
-
+    if (wrapper) wrapper.style.display = 'block';
+    if (fnLabel) fnLabel.textContent = fname;
     if (player) {{
-        player.poster = posterUrl;
-        if (player.getAttribute('src') !== url) {{
-            player.src = url;
+        if (player.getAttribute('src') !== rawUrl) {{
+            player.src = rawUrl;
             player.load();
         }}
     }}
     if (dlLink) {{
         dlLink.href = rawUrl + '?download=1';
+        dlLink.setAttribute('download', fname);
     }}
 }}
 
-function openEp1QcStudio() {{
-    switchPage('page-meme-studio');
-    setTimeout(() => {{
-        const el = document.getElementById('ep1HumanQcStudio');
-        if (el) {{
-            el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-            el.style.boxShadow = '0 0 0 4px rgba(245,158,11,0.55), 0 12px 30px rgba(245,158,11,0.25)';
-            setTimeout(() => {{
-                el.style.boxShadow = '0 8px 24px rgba(245,158,11,0.12)';
-            }}, 2200);
-        }}
-    }}, 150);
-}}
-
-function playEp1QcFromStart() {{
-    const v = document.getElementById('ep1QcVideoPlayer');
-    if (v) {{
-        v.currentTime = 0;
-        const p = v.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {{}});
-    }}
-}}
-
-function seekEp1QcVideo(sec) {{
-    const v = document.getElementById('ep1QcVideoPlayer');
-    if (v) {{
-        v.currentTime = Number(sec) || 0;
-        const p = v.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {{}});
-    }}
-}}
-
-function copyEp1HumanCaption() {{
-    const titleEl = document.getElementById('ep1QcTitleInput');
-    const capEl = document.getElementById('ep1QcCaptionInput');
-    const titleTxt = titleEl ? titleEl.value.trim() : '';
-    const capTxt = capEl ? capEl.value.trim() : '';
-    const full = titleTxt ? (titleTxt + '\\n\\n' + capTxt) : capTxt;
-    if (navigator.clipboard) {{
-        navigator.clipboard.writeText(full).then(() => {{
-            if (typeof showGlobalToast === 'function') showGlobalToast('📋 คัดลอกหัวข้อ + แคปชั่นสไตล์คนเขียนจริงเรียบร้อยแล้ว!');
-            else alert('📋 คัดลอกหัวข้อ + แคปชั่นสไตล์คนเขียนจริงเรียบร้อยแล้ว!');
-        }}).catch(() => alert(full));
-    }} else {{
-        alert(full);
-    }}
-}}
-
-function approveEp1ToPostForm() {{
-    const titleEl = document.getElementById('ep1QcTitleInput');
-    const capEl = document.getElementById('ep1QcCaptionInput');
-    const videoSelect = document.getElementById('socialHubVideoSelect');
-    const postTitleInput = document.getElementById('socialHubTitleInput');
-    const postDescInput = document.getElementById('socialHubDescInput');
-    const charCount = document.getElementById('socialHubTitleCharCount');
-
-    const ep1File = 'ep01_zombie_3am_solar_flashlight.mp4';
-    if (videoSelect) {{
-        let matched = false;
-        for (let i = 0; i < videoSelect.options.length; i++) {{
-            const opt = videoSelect.options[i];
-            if (opt.value.endsWith(ep1File) || opt.textContent.includes(ep1File)) {{
-                videoSelect.selectedIndex = i;
-                matched = true;
-                break;
-            }}
-        }}
-        if (!matched) {{
-            const newOpt = document.createElement('option');
-            newOpt.value = 'media/outbox/' + ep1File;
-            newOpt.textContent = `${{ep1File}} (Human-Crafted 5-Shot QC)`;
-            videoSelect.appendChild(newOpt);
-            videoSelect.value = newOpt.value;
-        }}
-    }}
-
-    if (postTitleInput && titleEl) {{
-        postTitleInput.value = titleEl.value.trim().substring(0, 100);
-        if (charCount) charCount.textContent = String(postTitleInput.value.length);
-    }}
-    if (postDescInput && capEl) {{
-        postDescInput.value = capEl.value.trim();
-    }}
-
-    updateSocialOutboxVideoPreview();
-
-    if (postTitleInput) {{
-        postTitleInput.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
-        postTitleInput.focus();
-    }}
-    if (typeof showGlobalToast === 'function') {{
-        showGlobalToast('✅ อนุมัติคลิป EP.1 (5 มุมกล้องคนทำจริง) & ดึงแคปชั่นเข้าฟอร์มเตรียมโพสต์เรียบร้อย!');
-    }}
-}}
-
-async function loadSocialHubOutbox() {{
+function selectVideoInOutbox(videoPath) {{
     const sel = document.getElementById('socialHubVideoSelect');
+    if (sel) {{
+        sel.value = videoPath;
+        updateSocialOutboxVideoPreview();
+    }}
+}}
+
+async function uploadRealVideoToOutbox(inputEl) {{
+    if (!inputEl || !inputEl.files || inputEl.files.length === 0) return;
+    const file = inputEl.files[0];
+    const msgEl = document.getElementById('socialUploadStatusMsg');
+    if (msgEl) {{
+        msgEl.innerHTML = `<span style="color:#0284c7">⏳ กำลังอัปโหลดไฟล์ ${{file.name}} (${{(file.size / (1024 * 1024)).toFixed(1)}} MB)...</span>`;
+    }}
+
+    try {{
+        const res = await fetch('/api/social/upload?filename=' + encodeURIComponent(file.name), {{
+            method: 'POST',
+            headers: {{
+                'Content-Type': file.type || 'application/octet-stream',
+                'X-Filename': encodeURIComponent(file.name)
+            }},
+            body: file
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) {{
+            throw new Error(data.error || ('HTTP ' + res.status));
+        }}
+        if (msgEl) {{
+            msgEl.innerHTML = `<span style="color:#10b981">✅ อัปโหลดไฟล์ ${{data.filename || file.name}} สำเร็จ!</span>`;
+        }}
+        if (typeof showGlobalToast === 'function') {{
+            showGlobalToast(`✅ อัปโหลดไฟล์วิดีโอ ${{data.filename || file.name}} เข้าคลัง Outbox เรียบร้อย!`);
+        }}
+        await loadSocialHubOutbox(data.path || ('media/outbox/' + (data.filename || file.name)));
+    }} catch (err) {{
+        console.error('uploadRealVideoToOutbox error:', err);
+        if (msgEl) {{
+            msgEl.innerHTML = `<span style="color:#ef4444">❌ อัปโหลดไม่สำเร็จ: ${{err.message}}</span>`;
+        }}
+        alert('อัปโหลดวิดีโอไม่สำเร็จ: ' + err.message);
+    }} finally {{
+        inputEl.value = '';
+    }}
+}}
+
+async function deleteVideoFromOutbox(filename) {{
+    if (!filename) return;
+    if (!confirm(`🗑️ ยืนยันการลบไฟล์วิดีโอ "${{filename}}" ออกจากคลัง Outbox?`)) return;
+    try {{
+        const res = await fetch('/api/social/outbox/delete', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{ filename: filename }})
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) {{
+            throw new Error(data.error || ('HTTP ' + res.status));
+        }}
+        if (typeof showGlobalToast === 'function') {{
+            showGlobalToast(`🗑️ ลบไฟล์ ${{filename}} เรียบร้อยแล้ว`);
+        }}
+        await loadSocialHubOutbox();
+    }} catch (err) {{
+        console.error('deleteVideoFromOutbox error:', err);
+        alert('ลบไฟล์ไม่สำเร็จ: ' + err.message);
+    }}
+}}
+
+async function loadSocialHubOutbox(preferPath = '') {{
+    const sel = document.getElementById('socialHubVideoSelect');
+    const listBox = document.getElementById('socialOutboxListContainer');
     if (!sel) return;
     try {{
         const res = await fetch('/api/social/outbox');
@@ -13558,28 +13441,51 @@ async function loadSocialHubOutbox() {{
         const data = await res.json();
         const videos = data.videos || [];
         sel.innerHTML = '';
+
         if (videos.length === 0) {{
             const opt = document.createElement('option');
             opt.value = '';
-            opt.textContent = '-- ไม่พบไฟล์วิดีโอใน media/outbox/ (กรุณาวางไฟล์ .mp4 หรือ .mov) --';
+            opt.textContent = '-- ยังไม่มีไฟล์วิดีโอในระบบ (กรุณาอัปโหลดไฟล์ .mp4 หรือ .mov จากเครื่อง) --';
             sel.appendChild(opt);
+            if (listBox) {{
+                listBox.innerHTML = `<div style="background:var(--bg-card);border:1px dashed var(--border-col);border-radius:10px;padding:12px;font-size:0.78rem;color:var(--text-sub);line-height:1.5;text-align:center">
+                    📂 ตอนนี้ยังไม่มีไฟล์วิดีโอในระบบ (ลบคลิปตัวอย่างเดิมออกให้เรียบร้อยแล้ว) — กดปุ่มอัปโหลดไฟล์ .MP4 หรือ .MOV ที่คุณตัดต่อเสร็จแล้วจากเครื่องได้เลย
+                </div>`;
+            }}
         }} else {{
             const defaultOpt = document.createElement('option');
             defaultOpt.value = '';
             defaultOpt.textContent = `-- เลือกวิดีโอจากโฟลเดอร์ outbox (${{videos.length}} ไฟล์) --`;
             sel.appendChild(defaultOpt);
-            let ep1Path = '';
+
             videos.forEach(v => {{
                 const opt = document.createElement('option');
                 opt.value = v.path;
                 opt.textContent = `${{v.name}} (${{Number(v.size_mb).toFixed(1)}} MB)`;
                 sel.appendChild(opt);
-                if (!ep1Path && v.name && v.name.includes('ep01_zombie_3am_solar_flashlight.mp4')) {{
-                    ep1Path = v.path;
-                }}
             }});
-            if (!sel.value) {{
-                sel.value = ep1Path || videos[0].path;
+
+            if (preferPath) {{
+                sel.value = preferPath;
+            }}
+            if (!sel.value && videos.length > 0) {{
+                sel.value = videos[0].path;
+            }}
+
+            if (listBox) {{
+                listBox.innerHTML = videos.map(v => {{
+                    const safeName = String(v.name || '').replace(/'/g, "\\'");
+                    const safePath = String(v.path || '').replace(/'/g, "\\'");
+                    return `<div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                        <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);word-break:break-all">
+                            🎬 ${{v.name}} <span style="font-size:0.72rem;color:var(--text-sub);font-weight:600">(${{Number(v.size_mb).toFixed(1)}} MB)</span>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-shrink:0">
+                            <button type="button" class="cozy-btn" onclick="selectVideoInOutbox('${{safePath}}')" style="font-size:0.7rem;padding:3px 8px;background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;font-weight:800">▶️ พรีวิว &amp; เลือกใช้</button>
+                            <button type="button" class="cozy-btn" onclick="deleteVideoFromOutbox('${{safeName}}')" style="font-size:0.7rem;padding:3px 8px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;font-weight:800">🗑️ ลบไฟล์</button>
+                        </div>
+                    </div>`;
+                }}).join('');
             }}
         }}
         updateSocialOutboxVideoPreview();
@@ -13587,6 +13493,421 @@ async function loadSocialHubOutbox() {{
         console.error('loadSocialHubOutbox error:', err);
         sel.innerHTML = '<option value="">-- ไม่สามารถโหลดรายชื่อไฟล์ได้ --</option>';
         updateSocialOutboxVideoPreview();
+    }}
+}}
+
+function insertTextToSocialDesc(mode) {{
+    const descEl = document.getElementById('socialHubDescInput');
+    if (!descEl) return;
+    const cfg = _socialWorkspaceCache.profile_config || {{}};
+    let snippet = '';
+    if (mode === 'bio') {{
+        const bioEl = document.getElementById('standardSocialBioText');
+        snippet = (bioEl && bioEl.textContent) ? bioEl.textContent.trim() : "🎬 คอนเทนต์ไวรัล • ซอมบี้ & สถานการณ์สมมุติ\\n📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon & ของน่าลอง\\n🛒 พิกัดสินค้า ⬇️";
+    }} else if (mode === 'link') {{
+        const linkVal = (document.getElementById('cfgLinkInBio')?.value || cfg.link_in_bio || '').trim();
+        snippet = linkVal ? `🛒 พิกัดสินค้าทั้งหมดในคลิป: ${{linkVal}}` : '🛒 พิกัดสินค้าอยู่ในลิงก์หน้าโปรไฟล์ (Link in Bio) 👇';
+    }} else if (mode === 'hashtags') {{
+        snippet = '#หาทำไปเรื่อย #thedailyfindz #รีวิวของใช้ #ไอเทมเด็ด #ของมันต้องมี';
+    }}
+    if (!snippet) return;
+    const cur = descEl.value.trim();
+    descEl.value = cur ? (cur + '\\n\\n' + snippet) : snippet;
+    descEl.focus();
+}}
+
+async function loadSocialWorkspace() {{
+    try {{
+        const res = await fetch('/api/social/workspace');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        _socialWorkspaceCache = data || {{}};
+        renderSocialWorkspaceUI();
+    }} catch (err) {{
+        console.error('loadSocialWorkspace error:', err);
+    }}
+}}
+
+function renderSocialWorkspaceUI() {{
+    const data = _socialWorkspaceCache || {{}};
+    const cfg = data.profile_config || {{}};
+
+    // 1. Populate Profile Settings inputs
+    const ytInp = document.getElementById('cfgYtHandle');
+    const igInp = document.getElementById('cfgIgHandle');
+    const fbInp = document.getElementById('cfgFbHandle');
+    const ttInp = document.getElementById('cfgTtHandle');
+    const linkInp = document.getElementById('cfgLinkInBio');
+    const bioPre = document.getElementById('standardSocialBioText');
+
+    if (ytInp && cfg.youtube_handle) ytInp.value = cfg.youtube_handle;
+    if (igInp && cfg.instagram_handle) igInp.value = cfg.instagram_handle;
+    if (fbInp && cfg.facebook_handle) fbInp.value = cfg.facebook_handle;
+    if (ttInp && cfg.tiktok_handle) ttInp.value = cfg.tiktok_handle;
+    if (linkInp && cfg.link_in_bio !== undefined) linkInp.value = cfg.link_in_bio || '';
+    if (bioPre && cfg.bio_text) bioPre.textContent = cfg.bio_text;
+
+    // 2. Render Content Queue List (Tab 2)
+    const cqBox = document.getElementById('socialContentQueueList');
+    const queue = Array.isArray(data.content_queue) ? data.content_queue : [];
+    if (cqBox) {{
+        if (queue.length === 0) {{
+            cqBox.innerHTML = '<div style="padding:14px;background:var(--bg-card);border:1px dashed var(--border-col);border-radius:10px;text-align:center;color:var(--text-sub);font-size:0.8rem">ยังไม่มีรายการในคิวคอนเทนต์ — สามารถเพิ่มไอเดียหรือสคริปต์ใหม่จากฟอร์มด้านซ้ายได้เลย</div>';
+        }} else {{
+            const statusMap = {{
+                idea: {{ label: '💡 ไอเดีย', bg: '#fef3c7', col: '#92400e' }},
+                editing: {{ label: '🎬 กำลังตัดต่อ', bg: '#e0f2fe', col: '#0369a1' }},
+                ready: {{ label: '✅ พร้อมโพสต์', bg: '#dcfce7', col: '#166534' }},
+                posted: {{ label: '🚀 โพสต์แล้ว', bg: '#f3e8ff', col: '#6b21a8' }}
+            }};
+            cqBox.innerHTML = queue.map(item => {{
+                const st = statusMap[item.status] || statusMap.idea;
+                const safeId = String(item.id || '').replace(/'/g, "\\'");
+                return `<div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                        <strong style="font-size:0.86rem;color:var(--text-main)">${{item.title || '(ไม่มีชื่อหัวข้อ)'}}</strong>
+                        <span class="pill" style="background:${{st.bg}};color:${{st.col}};font-size:0.7rem;font-weight:800">${{st.label}}</span>
+                    </div>
+                    ${{item.affiliate_product ? `<div style="font-size:0.75rem;color:#0284c7;font-weight:700;margin-bottom:6px">🛒 สินค้าที่ผูก: ${{item.affiliate_product}}</div>` : ''}}
+                    ${{item.caption ? `<div style="font-size:0.76rem;color:var(--text-main);background:var(--bg-sub);padding:8px 10px;border-radius:8px;white-space:pre-wrap;line-height:1.45;margin-bottom:6px">${{item.caption}}</div>` : ''}}
+                    ${{item.hashtags ? `<div style="font-size:0.73rem;color:var(--text-sub);margin-bottom:8px">${{item.hashtags}}</div>` : ''}}
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="cozy-btn green" onclick="useContentQueueItemInPublisher('${{safeId}}')" style="font-size:0.73rem;font-weight:800;padding:5px 10px">⚡ ดึงไปเตรียมโพสต์ในแท็บ 1</button>
+                        <button type="button" class="cozy-btn" onclick="editContentQueueItem('${{safeId}}')" style="font-size:0.73rem;font-weight:800;padding:5px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">✏️ แก้ไข</button>
+                        <button type="button" class="cozy-btn" onclick="deleteContentQueueItem('${{safeId}}')" style="font-size:0.73rem;font-weight:800;padding:5px 10px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5">🗑️ ลบ</button>
+                    </div>
+                </div>`;
+            }}).join('');
+        }}
+    }}
+
+    // 3. Render Affiliate Products Table (Tab 3)
+    const afBody = document.getElementById('socialAffiliateTableBody');
+    const products = Array.isArray(data.affiliate_products) ? data.affiliate_products : [];
+    if (afBody) {{
+        if (products.length === 0) {{
+            afBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-sub);padding:14px">ยังไม่มีรายการสินค้า Affiliate — เพิ่มสินค้าและลิงก์จริงจากฟอร์มด้านบนได้เลย</td></tr>';
+        }} else {{
+            afBody.innerHTML = products.map(p => {{
+                const safeId = String(p.id || '').replace(/'/g, "\\'");
+                const hasUrl = Boolean(p.url && p.url.trim());
+                const urlHtml = hasUrl
+                    ? `<a href="${{p.url}}" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;text-decoration:underline;word-break:break-all">${{p.url}} ↗</a>`
+                    : `<span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.7rem;font-weight:800">⚠️ ยังไม่ใส่ลิงก์จริง</span>`;
+                return `<tr>
+                    <td><strong>${{p.name || '-'}}</strong></td>
+                    <td><span class="pill" style="background:var(--bg-card);border:1px solid var(--border-col);font-size:0.72rem;font-weight:800">${{p.platform || 'Shopee'}}</span></td>
+                    <td>${{urlHtml}}</td>
+                    <td style="font-weight:800;color:#10b981">${{p.commission || '-'}}</td>
+                    <td style="text-align:right;white-space:nowrap">
+                        <button type="button" class="cozy-btn" onclick="copyAffiliateUrl('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col)">📋 คัดลอกลิงก์</button>
+                        <button type="button" class="cozy-btn green" onclick="appendAffiliateToSocialDesc('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;font-weight:800">+ แนบพิกัดนี้เข้าแคปชั่นโพสต์</button>
+                        <button type="button" class="cozy-btn" onclick="editAffiliateProductItem('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col)">✏️ แก้ไข</button>
+                        <button type="button" class="cozy-btn" onclick="deleteAffiliateProductItem('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5">🗑️ ลบ</button>
+                    </td>
+                </tr>`;
+            }}).join('');
+        }}
+    }}
+
+    // 4. Render Post History (Bottom of Tab 1)
+    const histBox = document.getElementById('socialPostHistoryContainer');
+    const history = Array.isArray(data.post_history) ? data.post_history : [];
+    if (histBox) {{
+        if (history.length === 0) {{
+            histBox.innerHTML = '<div style="padding:10px;background:var(--bg-card);border:1px dashed var(--border-col);border-radius:8px;text-align:center;color:var(--text-sub)">ยังไม่มีประวัติการโพสต์คลิป</div>';
+        }} else {{
+            histBox.innerHTML = '<div style="display:flex;flex-direction:column;gap:6px">' + history.slice(0, 10).map(h => {{
+                const plats = Array.isArray(h.platforms) ? h.platforms.join(', ') : (h.platforms || '-');
+                const modeBadge = h.confirm
+                    ? '<span class="pill" style="background:#dcfce7;color:#166534;font-size:0.68rem;font-weight:800">🚀 โพสต์จริง</span>'
+                    : '<span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.68rem;font-weight:800">👀 ตรวจสอบ (Dry-Run)</span>';
+                return `<div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <div>
+                        ${{modeBadge}}
+                        <strong style="color:var(--text-main);margin-left:6px">${{h.title || h.video_path || '-'}}</strong>
+                        <span style="color:var(--text-sub);font-size:0.72rem;margin-left:6px">(${{plats}})</span>
+                    </div>
+                    <div style="font-size:0.72rem;color:var(--text-sub)">${{h.timestamp || h.created_at || ''}}</div>
+                </div>`;
+            }}).join('') + '</div>';
+        }}
+    }}
+}}
+
+function resetContentQueueForm() {{
+    const idEl = document.getElementById('cqIdInput');
+    const titleEl = document.getElementById('cqTitleInput');
+    const statusEl = document.getElementById('cqStatusSelect');
+    const affEl = document.getElementById('cqAffiliateInput');
+    const capEl = document.getElementById('cqCaptionInput');
+    const hashEl = document.getElementById('cqHashtagsInput');
+    if (idEl) idEl.value = '';
+    if (titleEl) titleEl.value = '';
+    if (statusEl) statusEl.value = 'idea';
+    if (affEl) affEl.value = '';
+    if (capEl) capEl.value = '';
+    if (hashEl) hashEl.value = '';
+}}
+
+async function saveContentQueueItem() {{
+    const idVal = document.getElementById('cqIdInput')?.value || '';
+    const titleVal = (document.getElementById('cqTitleInput')?.value || '').trim();
+    const statusVal = document.getElementById('cqStatusSelect')?.value || 'idea';
+    const affVal = (document.getElementById('cqAffiliateInput')?.value || '').trim();
+    const capVal = (document.getElementById('cqCaptionInput')?.value || '').trim();
+    const hashVal = (document.getElementById('cqHashtagsInput')?.value || '').trim();
+
+    if (!titleVal) {{
+        alert('กรุณาระบุหัวข้อคอนเทนต์ / ชื่อคลิป');
+        return;
+    }}
+
+    try {{
+        const res = await fetch('/api/social/workspace', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{
+                action: 'upsert_content',
+                item: {{
+                    id: idVal || undefined,
+                    title: titleVal,
+                    status: statusVal,
+                    affiliate_product: affVal,
+                    caption: capVal,
+                    hashtags: hashVal
+                }}
+            }})
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+        _socialWorkspaceCache = data.workspace || data;
+        renderSocialWorkspaceUI();
+        resetContentQueueForm();
+        if (typeof showGlobalToast === 'function') showGlobalToast('💾 บันทึกรายการลงคิวคอนเทนต์เรียบร้อย!');
+    }} catch (err) {{
+        console.error('saveContentQueueItem error:', err);
+        alert('บันทึกคิวคอนเทนต์ไม่สำเร็จ: ' + err.message);
+    }}
+}}
+
+function editContentQueueItem(itemId) {{
+    const queue = Array.isArray(_socialWorkspaceCache.content_queue) ? _socialWorkspaceCache.content_queue : [];
+    const item = queue.find(x => String(x.id) === String(itemId));
+    if (!item) return;
+    const idEl = document.getElementById('cqIdInput');
+    const titleEl = document.getElementById('cqTitleInput');
+    const statusEl = document.getElementById('cqStatusSelect');
+    const affEl = document.getElementById('cqAffiliateInput');
+    const capEl = document.getElementById('cqCaptionInput');
+    const hashEl = document.getElementById('cqHashtagsInput');
+    if (idEl) idEl.value = item.id || '';
+    if (titleEl) titleEl.value = item.title || '';
+    if (statusEl) statusEl.value = item.status || 'idea';
+    if (affEl) affEl.value = item.affiliate_product || '';
+    if (capEl) capEl.value = item.caption || '';
+    if (hashEl) hashEl.value = item.hashtags || '';
+    if (titleEl) titleEl.focus();
+}}
+
+async function deleteContentQueueItem(itemId) {{
+    if (!confirm('🗑️ ยืนยันการลบรายการนี้ออกจากคิวคอนเทนต์?')) return;
+    try {{
+        const res = await fetch('/api/social/workspace', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{ action: 'delete_content', id: itemId }})
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+        _socialWorkspaceCache = data.workspace || data;
+        renderSocialWorkspaceUI();
+    }} catch (err) {{
+        console.error('deleteContentQueueItem error:', err);
+        alert('ลบไม่สำเร็จ: ' + err.message);
+    }}
+}}
+
+function useContentQueueItemInPublisher(itemId) {{
+    const queue = Array.isArray(_socialWorkspaceCache.content_queue) ? _socialWorkspaceCache.content_queue : [];
+    const item = queue.find(x => String(x.id) === String(itemId));
+    if (!item) return;
+    const titleInput = document.getElementById('socialHubTitleInput');
+    const descInput = document.getElementById('socialHubDescInput');
+    const charCount = document.getElementById('socialHubTitleCharCount');
+
+    if (titleInput) {{
+        titleInput.value = (item.title || '').substring(0, 100);
+        if (charCount) charCount.textContent = String(titleInput.value.length);
+    }}
+    if (descInput) {{
+        const parts = [];
+        if (item.caption) parts.push(item.caption.trim());
+        if (item.hashtags) parts.push(item.hashtags.trim());
+        descInput.value = parts.join('\\n\\n');
+    }}
+    switchSocialWorkspaceTab('publisher');
+    if (titleInput) {{
+        titleInput.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+        titleInput.focus();
+    }}
+    if (typeof showGlobalToast === 'function') {{
+        showGlobalToast('⚡ ดึงหัวข้อและแคปชั่นเข้าฟอร์มเตรียมโพสต์เรียบร้อย!');
+    }}
+}}
+
+function resetAffiliateProductForm() {{
+    const idEl = document.getElementById('afIdInput');
+    const nameEl = document.getElementById('afNameInput');
+    const platEl = document.getElementById('afPlatformSelect');
+    const urlEl = document.getElementById('afUrlInput');
+    const commEl = document.getElementById('afCommissionInput');
+    if (idEl) idEl.value = '';
+    if (nameEl) nameEl.value = '';
+    if (platEl) platEl.value = 'Shopee';
+    if (urlEl) urlEl.value = '';
+    if (commEl) commEl.value = '';
+}}
+
+async function saveAffiliateProductItem() {{
+    const idVal = document.getElementById('afIdInput')?.value || '';
+    const nameVal = (document.getElementById('afNameInput')?.value || '').trim();
+    const platVal = document.getElementById('afPlatformSelect')?.value || 'Shopee';
+    const urlVal = (document.getElementById('afUrlInput')?.value || '').trim();
+    const commVal = (document.getElementById('afCommissionInput')?.value || '').trim();
+
+    if (!nameVal) {{
+        alert('กรุณาระบุชื่อสินค้า Affiliate');
+        return;
+    }}
+
+    try {{
+        const res = await fetch('/api/social/workspace', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{
+                action: 'upsert_affiliate',
+                item: {{
+                    id: idVal || undefined,
+                    name: nameVal,
+                    platform: platVal,
+                    url: urlVal,
+                    commission: commVal
+                }}
+            }})
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+        _socialWorkspaceCache = data.workspace || data;
+        renderSocialWorkspaceUI();
+        resetAffiliateProductForm();
+        if (typeof showGlobalToast === 'function') showGlobalToast('💾 บันทึกข้อมูลสินค้า Affiliate เรียบร้อย!');
+    }} catch (err) {{
+        console.error('saveAffiliateProductItem error:', err);
+        alert('บันทึกสินค้าไม่สำเร็จ: ' + err.message);
+    }}
+}}
+
+function editAffiliateProductItem(itemId) {{
+    const products = Array.isArray(_socialWorkspaceCache.affiliate_products) ? _socialWorkspaceCache.affiliate_products : [];
+    const item = products.find(x => String(x.id) === String(itemId));
+    if (!item) return;
+    const idEl = document.getElementById('afIdInput');
+    const nameEl = document.getElementById('afNameInput');
+    const platEl = document.getElementById('afPlatformSelect');
+    const urlEl = document.getElementById('afUrlInput');
+    const commEl = document.getElementById('afCommissionInput');
+    if (idEl) idEl.value = item.id || '';
+    if (nameEl) nameEl.value = item.name || '';
+    if (platEl) platEl.value = item.platform || 'Shopee';
+    if (urlEl) urlEl.value = item.url || '';
+    if (commEl) commEl.value = item.commission || '';
+    if (nameEl) nameEl.focus();
+}}
+
+async function deleteAffiliateProductItem(itemId) {{
+    if (!confirm('🗑️ ยืนยันการลบสินค้า Affiliate รายการนี้?')) return;
+    try {{
+        const res = await fetch('/api/social/workspace', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{ action: 'delete_affiliate', id: itemId }})
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+        _socialWorkspaceCache = data.workspace || data;
+        renderSocialWorkspaceUI();
+    }} catch (err) {{
+        console.error('deleteAffiliateProductItem error:', err);
+        alert('ลบสินค้าไม่สำเร็จ: ' + err.message);
+    }}
+}}
+
+function copyAffiliateUrl(itemId) {{
+    const products = Array.isArray(_socialWorkspaceCache.affiliate_products) ? _socialWorkspaceCache.affiliate_products : [];
+    const item = products.find(x => String(x.id) === String(itemId));
+    if (!item || !item.url) {{
+        alert('⚠️ รายการนี้ยังไม่ได้ใส่ลิงก์ Affiliate จริง กดปุ่ม "✏️ แก้ไข" เพื่อวางลิงก์ได้เลย');
+        return;
+    }}
+    if (navigator.clipboard) {{
+        navigator.clipboard.writeText(item.url).then(() => {{
+            if (typeof showGlobalToast === 'function') showGlobalToast(`📋 คัดลอกลิงก์ ${{item.name}} เรียบร้อยแล้ว!`);
+            else alert(`📋 คัดลอกลิงก์เรียบร้อย: ${{item.url}}`);
+        }}).catch(() => alert(item.url));
+    }} else {{
+        alert(item.url);
+    }}
+}}
+
+function appendAffiliateToSocialDesc(itemId) {{
+    const products = Array.isArray(_socialWorkspaceCache.affiliate_products) ? _socialWorkspaceCache.affiliate_products : [];
+    const item = products.find(x => String(x.id) === String(itemId));
+    if (!item) return;
+    const descEl = document.getElementById('socialHubDescInput');
+    if (!descEl) return;
+    const line = item.url ? `🛒 พิกัด ${{item.name}}: ${{item.url}}` : `🛒 พิกัด ${{item.name}}: (ดูที่ลิงก์หน้าโปรไฟล์)`;
+    const cur = descEl.value.trim();
+    descEl.value = cur ? (cur + '\\n' + line) : line;
+    switchSocialWorkspaceTab('publisher');
+    descEl.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+    descEl.focus();
+    if (typeof showGlobalToast === 'function') {{
+        showGlobalToast(`🛒 แนบพิกัด "${{item.name}}" เข้าแคปชั่นโพสต์เรียบร้อย!`);
+    }}
+}}
+
+async function saveSocialProfileConfig() {{
+    const ytVal = (document.getElementById('cfgYtHandle')?.value || '').trim();
+    const igVal = (document.getElementById('cfgIgHandle')?.value || '').trim();
+    const fbVal = (document.getElementById('cfgFbHandle')?.value || '').trim();
+    const ttVal = (document.getElementById('cfgTtHandle')?.value || '').trim();
+    const linkVal = (document.getElementById('cfgLinkInBio')?.value || '').trim();
+
+    try {{
+        const res = await fetch('/api/social/workspace', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{
+                action: 'update_profile',
+                profile_config: {{
+                    youtube_handle: ytVal,
+                    instagram_handle: igVal,
+                    facebook_handle: fbVal,
+                    tiktok_handle: ttVal,
+                    link_in_bio: linkVal
+                }}
+            }})
+        }});
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+        _socialWorkspaceCache = data.workspace || data;
+        renderSocialWorkspaceUI();
+        if (typeof showGlobalToast === 'function') showGlobalToast('✅ บันทึกการตั้งค่าโปรไฟล์เรียบร้อย! กำลังซิงค์ยอดใหม่...');
+        await loadSocialHubStats(true);
+    }} catch (err) {{
+        console.error('saveSocialProfileConfig error:', err);
+        alert('บันทึกการตั้งค่าไม่สำเร็จ: ' + err.message);
     }}
 }}
 
@@ -13763,9 +14084,11 @@ async function confirmSocialPost() {{
         if (statusMsg) statusMsg.innerHTML = '<span style="color:#10b981">🎉 ดำเนินการโพสต์เสร็จสิ้นแล้ว! ดูผลลัพธ์ด้านล่าง</span>';
         _pendingSocialPost = null;
 
-        // Auto reload stats after 2 seconds
+        // Auto reload stats & workspace history after 2 seconds
+        loadSocialWorkspace();
         setTimeout(() => {{
             loadSocialHubStats(true);
+            loadSocialWorkspace();
         }}, 2000);
 
     }} catch (err) {{
@@ -13782,44 +14105,9 @@ async function confirmSocialPost() {{
     }}
 }}
 
-const SOCIAL_LAUNCHPAD_EPISODES = [
-    {{
-        ep: 'EP.1',
-        file: 'ep01_zombie_3am_solar_flashlight.mp4',
-        title: 'ถ้าซอมบี้บุกไทยตอนตี 3 คุณจะเลือกหยิบอะไรใน 10 วินาที? | หาทำไปเรื่อย',
-        product: 'วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน',
-        hook: 'เสียงไซเรนดังตอนตี 3 ไฟดับทั้งกรุงเทพฯ ซอมบี้วิ่งอยู่หน้าปากซอย คุณมีเวลา 10 วินาที หยิบอะไร?!',
-        body: '90% หยิบมือถือ แต่แบตเหลือ 8% สัญญาณเน็ตล่ม! คนที่รอดจริงคือคนที่มีเจ้านี่... วิทยุฉุกเฉินโซลาร์เซลล์พ่วงไฟฉายมือหมุน ปั่นมือ 1 นาที ไฟสว่างจ้า ชาร์จมือถือได้ รับคลื่นวิทยุกู้ภัยได้แม้เสาสัญญาณล่ม!',
-        twist: 'ไม่ต้องรอซอมบี้บุก แค่ไฟดับพายุเข้าคืนนี้ก็ได้ใช้แล้ว!',
-        cta: 'พิกัดตัวท็อปอยู่ในลิงก์หน้าโปรไฟล์ กดดูก่อนของหมด!',
-        hashtags: '#หาทำไปเรื่อย #thedailyfindz #เอาชีวิตรอด #ซอมบี้ #ไอเทมลับ'
-    }},
-    {{
-        ep: 'EP.2',
-        file: 'ep02_lifestraw_canal_water_test.mp4',
-        title: 'หลอดดูดน้ำที่เปลี่ยนน้ำคลองให้ดื่มได้จริงหรอ?! | หาทำไปเรื่อย',
-        product: 'หลอดกรองน้ำพกพา LifeStraw',
-        hook: 'ถ้าหลงป่าหรือติดน้ำท่วมแล้วเหลือแค่น้ำคลองขุ่น ๆ แบบนี้... กล้าใช้หลอดนี้ดูดดื่มสด ๆ ไหม?!',
-        body: 'นี่คือหลอดกรองน้ำ LifeStraw เทคโนโลยีไมโครเมมเบรน กรองแบคทีเรียและปรสิตได้ 99.9999%! น้ำขุ่นแค่ไหน ดูดผ่านไส้กรองปุ๊บ สะอาดใสไร้กลิ่นคาว กรองน้ำได้ถึง 4,000 ลิตรโดยไม่ต้องใช้ไฟฟ้าเลย!',
-        twist: 'แท่งเล็กแค่นี้ แต่ช่วยชีวิตนักเดินป่ามาแล้วทั่วโลก!',
-        cta: 'แปะพิกัดของแท้ไว้ที่ลิงก์หน้าไบโอแล้ว กดเซฟคลิปไว้เลย!',
-        hashtags: '#หาทำไปเรื่อย #thedailyfindz #LifeStraw #เดินป่า #ของมันต้องมี'
-    }},
-    {{
-        ep: 'EP.3',
-        file: 'ep03_tactical_pen_special_forces.mp4',
-        title: 'ปากกาแท่งละ 200 แต่ทำไมหน่วยรบพิเศษพกทุกคน? | หาทำไปเรื่อย',
-        product: 'ปากกา Tactical Pen เกรดอากาศยาน',
-        hook: 'มองเผิน ๆ นี่คือปากกาเซ็นเอกสารธรรมดา... แต่ทำไมหน่วยรบพิเศษและนักบินถึงพกติดตัวตลอดเวลา?!',
-        body: 'เพราะบอดี้ทำจากอะลูมิเนียมเกรดอากาศยาน แข็งแกร่งจนรถทับไม่แบน! หัวปากกาฝังทังสเตนคาร์ไบด์ ถ้ารถตกน้ำประตูเปิดไม่ได้ กระแทกกระจกนิรภัยทีเดียวแตกละเอียดในเสี้ยววินาที แถมมีไฟฉายและมีดพับซ่อนข้างใน!',
-        twist: 'พกขึ้นเครื่องได้ ไม่ผิดกฎหมาย แต่ช่วยชีวิตในนาทีฉุกเฉินได้จริง!',
-        cta: 'ราคาหลักร้อยแต่คุ้มหลักล้าน พิกัดอยู่ในตะกร้าหน้าโปรไฟล์เลย!',
-        hashtags: '#หาทำไปเรื่อย #thedailyfindz #TacticalPen #EDC #ไอเทมป้องกันตัว'
-    }}
-];
-
 function copyStandardSocialBio() {{
-    const bio = "🎬 คอนเทนต์ไวรัล • ซอมบี้ & สถานการณ์สมมุติ\\n📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon & ของน่าลอง\\n🛒 พิกัดสินค้า ⬇️";
+    const bioEl = document.getElementById('standardSocialBioText');
+    const bio = (bioEl && bioEl.textContent) ? bioEl.textContent.trim() : "🎬 คอนเทนต์ไวรัล • ซอมบี้ & สถานการณ์สมมุติ\\n📦 เจาะลึกไอเทมเจ๋ง ๆ จาก Amazon & ของน่าลอง\\n🛒 พิกัดสินค้า ⬇️";
     if (navigator.clipboard) {{
         navigator.clipboard.writeText(bio).then(() => {{
             if (typeof showGlobalToast === 'function') showGlobalToast('📋 คัดลอก Bio มาตรฐาน 3 บรรทัดเรียบร้อยแล้ว!');
@@ -13827,25 +14115,6 @@ function copyStandardSocialBio() {{
         }}).catch(() => alert(bio));
     }} else {{
         alert('📋 คัดลอก Bio:\\n\\n' + bio);
-    }}
-}}
-
-function copyLinktreeTemplate() {{
-    const txt = [
-        "1. 🔦 [EP.1] วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน (Shopee / Lazada)",
-        "2. 💧 [EP.2] หลอดกรองน้ำพกพา LifeStraw เปลี่ยนน้ำคลองเป็นน้ำดื่ม",
-        "3. 🖊️ [EP.3] ปากกา Tactical Pen เกรดอากาศยาน ทุบกระจกแตก",
-        "4. 🎒 กระเป๋ายังชีพฉุกเฉิน 72 ชั่วโมง (ชุดรวมไอเทมเอาชีวิตรอด)",
-        "5. 🥫 อาหารแห้งฉุกเฉินอายุเก็บรักษา 25 ปี (Emergency Ration)",
-        "6. ▶️ ดูคลิปเต็ม 8-12 นาทีบน YouTube: The Daily Findz (@thedailyfindz)"
-    ].join('\\n');
-    if (navigator.clipboard) {{
-        navigator.clipboard.writeText(txt).then(() => {{
-            if (typeof showGlobalToast === 'function') showGlobalToast('📋 คัดลอกโครงสร้างปุ่ม Link in Bio ทั้ง 6 ปุ่มเรียบร้อยแล้ว!');
-            else alert('📋 คัดลอกโครงสร้างปุ่ม Link in Bio ทั้ง 6 ปุ่มเรียบร้อยแล้ว!');
-        }}).catch(() => alert(txt));
-    }} else {{
-        alert(txt);
     }}
 }}
 
@@ -13885,78 +14154,8 @@ async function saveSocialMetaTokenFromWeb() {{
     }} finally {{
         if (btn) {{
             btn.disabled = false;
-            btn.textContent = '💾 บันทึก Meta Token & ซิงค์สถานะสดทันที';
+            btn.textContent = '💾 บันทึก Meta Token';
         }}
-    }}
-}}
-
-function copyLaunchpadScript(idx) {{
-    const item = SOCIAL_LAUNCHPAD_EPISODES[idx];
-    if (!item) return;
-    const fullText = [
-        `[${{item.ep}}] ${{item.title}}`,
-        `สินค้าตะกร้า: ${{item.product}} (ไฟล์: ${{item.file}})`,
-        `Hook (0-3s): ${{item.hook}}`,
-        `Body (3-20s): ${{item.body}}`,
-        `Twist (20-30s): ${{item.twist}}`,
-        `CTA: ${{item.cta}}`,
-        `${{item.hashtags}}`
-    ].join('\\n');
-    if (navigator.clipboard) {{
-        navigator.clipboard.writeText(fullText).then(() => {{
-            if (typeof showGlobalToast === 'function') showGlobalToast(`📋 คัดลอกสคริปต์ ${{item.ep}} + แฮชแท็กเรียบร้อยแล้ว!`);
-            else alert(`📋 คัดลอกสคริปต์ ${{item.ep}} + แฮชแท็กเรียบร้อยแล้ว!`);
-        }}).catch(() => alert(fullText));
-    }} else {{
-        alert(fullText);
-    }}
-}}
-
-function fillSocialPostFromLaunchpad(idx) {{
-    const item = SOCIAL_LAUNCHPAD_EPISODES[idx];
-    if (!item) return;
-    const videoSelect = document.getElementById('socialHubVideoSelect');
-    const titleInput = document.getElementById('socialHubTitleInput');
-    const descInput = document.getElementById('socialHubDescInput');
-    const charCount = document.getElementById('socialHubTitleCharCount');
-
-    if (videoSelect) {{
-        let matched = false;
-        for (let i = 0; i < videoSelect.options.length; i++) {{
-            const opt = videoSelect.options[i];
-            if (opt.value.endsWith(item.file) || opt.textContent.includes(item.file)) {{
-                videoSelect.selectedIndex = i;
-                matched = true;
-                break;
-            }}
-        }}
-        if (!matched) {{
-            const newOpt = document.createElement('option');
-            newOpt.value = 'media/outbox/' + item.file;
-            newOpt.textContent = `${{item.file}} (Launchpad Preset)`;
-            videoSelect.appendChild(newOpt);
-            videoSelect.value = newOpt.value;
-        }}
-    }}
-
-    if (titleInput) {{
-        titleInput.value = item.title.substring(0, 100);
-        if (charCount) charCount.textContent = String(titleInput.value.length);
-    }}
-
-    if (descInput) {{
-        descInput.value = `${{item.hook}}\\n\\n${{item.body}}\\n${{item.twist}}\\n\\n🛒 ${{item.cta}}\\n${{item.hashtags}}`;
-    }}
-
-    updateSocialOutboxVideoPreview();
-
-    if (titleInput) {{
-        titleInput.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
-        titleInput.focus();
-    }}
-
-    if (typeof showGlobalToast === 'function') {{
-        showGlobalToast(`⚡ ดึงข้อมูล ${{item.ep}} เข้าฟอร์มโพสต์อัตโนมัติเรียบร้อยแล้ว!`);
     }}
 }}
 
@@ -16129,6 +16328,7 @@ function switchPage(pageId) {{
         generateEnterpriseViralScript();
         loadSocialHubStats(false);
         loadSocialHubOutbox();
+        loadSocialWorkspace();
     }}
     if (pageId === 'page-store-studio') calculateStoreUnitEconomics();
     if (pageId === 'page-tech-studio') selectTechStudioModule(currentTechModuleKey);
@@ -16151,6 +16351,7 @@ window.addEventListener('load', () => {{
     generateEnterpriseViralScript();
     loadSocialHubStats(false);
     loadSocialHubOutbox();
+    loadSocialWorkspace();
     calculateStoreUnitEconomics();
     selectTechStudioModule('LIQUIDITY_SCANNER');
     renderMonthlyPnlCalendar();

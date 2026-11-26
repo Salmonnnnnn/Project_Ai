@@ -806,19 +806,105 @@ def test_stats_includes_brand_kit_and_launchpad_and_audit(temp_project):
 
 
 def test_server_media_range_streaming():
-    """GET /media/outbox/ep01_zombie_3am_solar_flashlight.mp4 with Range header returns 206 Partial Content."""
-    handler = MockServerHandler("GET", "/media/outbox/ep01_zombie_3am_solar_flashlight.mp4")
-    handler.headers["Range"] = "bytes=0-15"
-    handler.do_GET()
+    """GET /media/outbox/<file>.mp4 with Range header returns 206 Partial Content."""
+    outbox = Path(os.getcwd()) / "media" / "outbox"
+    outbox.mkdir(parents=True, exist_ok=True)
+    test_clip = outbox / "_pytest_range_test.mp4"
+    test_clip.write_bytes(b"\x00\x00\x00\x1cftypisom" + b"\x00" * 64)
+    try:
+        handler = MockServerHandler("GET", "/media/outbox/_pytest_range_test.mp4")
+        handler.headers["Range"] = "bytes=0-15"
+        handler.do_GET()
 
-    assert handler._response_status == 206
-    assert handler._response_headers.get("Accept-Ranges") == "bytes"
-    assert handler._response_headers.get("Content-Type") == "video/mp4"
-    content_range = handler._response_headers.get("Content-Range", "")
-    assert content_range.startswith("bytes 0-15/")
-    handler.wfile.seek(0)
-    chunk = handler.wfile.read()
-    assert len(chunk) == 16
+        assert handler._response_status == 206
+        assert handler._response_headers.get("Accept-Ranges") == "bytes"
+        assert handler._response_headers.get("Content-Type") == "video/mp4"
+        content_range = handler._response_headers.get("Content-Range", "")
+        assert content_range.startswith("bytes 0-15/")
+        handler.wfile.seek(0)
+        chunk = handler.wfile.read()
+        assert len(chunk) == 16
+    finally:
+        if test_clip.exists():
+            test_clip.unlink()
+
+
+def test_upload_and_delete_outbox_video(temp_project):
+    """save_uploaded_video writes sanitized MP4 to media/outbox/ and delete_outbox_video removes it."""
+    hub = SocialHub(env={}, base_dir=temp_project)
+    mp4_bytes = b"\x00\x00\x00\x1cftypisom" + b"\x01" * 2048
+
+    up_res = hub.save_uploaded_video("My New Clip 01!.mp4", mp4_bytes)
+    assert up_res["status"] == "ok"
+    safe_name = up_res["uploaded"]["name"]
+    assert safe_name == "My_New_Clip_01_.mp4"
+    assert (temp_project / "media" / "outbox" / safe_name).is_file()
+
+    # Reject invalid extension
+    with pytest.raises(SocialHubValidationError, match="รองรับเฉพาะไฟล์วิดีโอ"):
+        hub.save_uploaded_video("script.exe", mp4_bytes)
+
+    # Delete uploaded video
+    del_res = hub.delete_outbox_video(safe_name)
+    assert del_res["status"] == "ok"
+    assert del_res["deleted"] == safe_name
+    assert not (temp_project / "media" / "outbox" / safe_name).exists()
+
+
+def test_workspace_crud_and_profile_update(temp_project):
+    """get_workspace and save_workspace persist profile_config, content_queue, and affiliate_products."""
+    hub = SocialHub(env={}, base_dir=temp_project)
+    ws = hub.get_workspace()
+    assert ws["status"] == "ok"
+    assert len(ws["content_queue"]) == 3
+    assert len(ws["affiliate_products"]) == 5
+
+    # Update profile handles and link in bio
+    ws_updated = hub.save_workspace({
+        "action": "update_profile",
+        "profile_config": {
+            "youtube_handle": "@thedailyfindz",
+            "instagram_handle": "thedailyfindz.ai",
+            "link_in_bio_url": "https://linktr.ee/thedailyfindz",
+        },
+    })
+    assert ws_updated["profile_config"]["link_in_bio_url"] == "https://linktr.ee/thedailyfindz"
+
+    # Add/update a content item
+    ws_cq = hub.save_workspace({
+        "action": "save_content_item",
+        "item": {
+            "id": "cq_custom_99",
+            "title": "รีวิวไฟฉายพวงกุญแจ COB 800 ลูเมน",
+            "status": "ready",
+            "caption": "เล็กแต่สว่างมาก พกติดกระเป๋าไว้เลย",
+            "hashtags": "#หาทำไปเรื่อย #ไฟฉาย",
+            "affiliate_sku": "af_5",
+        },
+    })
+    ids = [item["id"] for item in ws_cq["content_queue"]]
+    assert "cq_custom_99" in ids
+
+    # Delete the content item
+    ws_del = hub.save_workspace({"action": "delete_content_item", "id": "cq_custom_99"})
+    assert "cq_custom_99" not in [item["id"] for item in ws_del["content_queue"]]
+
+    # Upsert and delete an affiliate product
+    ws_af = hub.save_workspace({
+        "action": "save_affiliate_product",
+        "item": {
+            "id": "af_custom_1",
+            "name": "แบตสำรองโซลาร์เซลล์กันน้ำ",
+            "platform": "Shopee",
+            "affiliate_url": "https://shope.ee/test123",
+            "commission": "14%",
+            "ep": "EP.6",
+        },
+    })
+    assert "af_custom_1" in [p["id"] for p in ws_af["affiliate_products"]]
+    ws_af_del = hub.save_workspace({"action": "delete_affiliate_product", "id": "af_custom_1"})
+    assert "af_custom_1" not in [p["id"] for p in ws_af_del["affiliate_products"]]
+
 
 
 
