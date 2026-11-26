@@ -547,7 +547,16 @@
   - **Main HQ Page (`#page-island` / `page-office`) Live 4-Channel Social Status Bar (`#hqSocialQuickBar`)**:
     * Placed right below the 3D Island card on `#page-island` so all 4 connected social channels are immediately visible on the main HQ view.
     * Shows 4 live pills (`#hqSocialPill_youtube`, `#hqSocialPill_instagram`, `#hqSocialPill_facebook`, `#hqSocialPill_tiktok`) dynamically updated by `loadSocialHubStats()` with `🟢` (when `p.connected`), clickable profile links, and follower counts.
-    * Direct action button (`🚀 เปิดศูนย์ควบคุม Social Hub & ชุดตกแต่งโปรไฟล์ครบวงจร ↗`) calling `switchPage('page-meme-studio')`.
+    * Direct action buttons:
+      - `🔍 ตรวจเช็คงานคลิป EP.1 (5 มุมกล้องคนทำจริง • ยังไม่โพสต์) ↗` (`openEp1QcStudio()`) — switches to `page-meme-studio` and scrolls directly to `#ep1HumanQcStudio`.
+      - `🚀 เปิดศูนย์ควบคุม Social Hub & ชุดตกแต่งโปรไฟล์ครบวงจร ↗` (`switchPage('page-meme-studio')`).
+  - **🔍 ห้องตรวจงานคลิป EP.1 ก่อนลงจริง (Human-Crafted QC Studio — ตัดสลับ 5 มุมกล้องคนถ่ายจริง) (`#ep1HumanQcStudio`)**:
+    * Positioned at the top of `#socialHubPanel` immediately below the 4 stat cards (before Brand Kit, Launchpad, and Auto-Post form) with status pill `🛑 สถานะ: รอคุณตรวจเช็คงาน (ระบบจะไม่โพสต์อัตโนมัติจนกว่าคุณจะกดอนุมัติ)`.
+    * Left Column: Large 9:16 video player (`#ep1QcVideoPlayer`, `poster="/media/branding/ep01_preview_frame.jpg?v=human5"`, `src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?v=human5"`), `[▶️ เล่นตั้งแต่ต้น]` (`playEp1QcFromStart()`), and `[⬇️ ดาวน์โหลดไฟล์ EP.1 (.MP4)]`.
+    * Right Column:
+      1. 5-Shot Storyboard Inspector (`ep01_shot1_blackout.jpg` through `ep01_shot5_beam.jpg`) where clicking each shot card calls `seekEp1QcVideo(sec)` (`0.5`, `5.5`, `11.0`, `17.5`, `23.5`).
+      2. Human-Crafted vs AI checklist highlighting the 5 real B-roll cuts, CapCut-style subtitles (no robotic HUD), and natural human voiceover without loud sirens.
+      3. Editable human copywriting box (`#ep1QcTitleInput`, `#ep1QcCaptionInput`) with `[📋 คัดลอกแคปชั่นสไตล์คนเขียนจริง]` (`copyEp1HumanCaption()`) and `[✅ ตรวจผ่านแล้ว ➔ ส่งคลิป EP.1 และแคปชั่นนี้เข้าฟอร์มเตรียมโพสต์]` (`approveEp1ToPostForm()`).
   - **Live Profile Audit Checklist (`#socialAudit_<plat>`)**:
     * Embedded inside each of the 4 platform cards (`#socialAudit_youtube`, `#socialAudit_instagram`, `#socialAudit_facebook`, `#socialAudit_tiktok`).
     * Populated dynamically from `p.audit_items` (`✅` in green when `item.done === true`, `⚠️` in amber when `item.done === false` with `item.label` and `item.hint`) plus `p.token_notice`.
@@ -560,7 +569,7 @@
     * Live Meta Access Token updater (`#socialMetaTokenInput`, `#btnSaveSocialMetaToken`, `saveSocialMetaTokenFromWeb()`) that `POST`s `{"token": val}` to `/api/social/token` and triggers `loadSocialHubStats(true)`.
   - **🎬 คลังสคริปต์ไวรัล 3 คลิปแรก (EP.1 - EP.3) & ตะกร้าสินค้า Affiliate 5 ชิ้นบนหน้าเว็บ (`#socialLaunchpadSection`)**:
     * Renders EP.1 (`ep01_zombie_3am_solar_flashlight.mp4`), EP.2 (`ep02_lifestraw_canal_water_test.mp4`), and EP.3 (`ep03_tactical_pen_special_forces.mp4`) with full Hook (0-3s), Body (3-20s), Twist (20-30s), CTA, and Hashtags.
-    * **Embedded 9:16 HTML5 Video Players (`#launchpadVideo_0`, `#launchpadVideo_1`, `#launchpadVideo_2`)**: Each episode card features a vertical 9:16 `<video controls playsinline preload="metadata">` player with poster frames (`/media/branding/ep01_preview_frame.jpg`, `ep02_preview_frame.jpg`, `ep03_preview_frame.jpg`), video sources (`/media/outbox/ep01_...mp4`, `ep02_...mp4`, `ep03_...mp4`), and direct `⬇️ ดาวน์โหลด .MP4` (`?download=1`) links.
+    * **Embedded 9:16 HTML5 Video Players (`#launchpadVideo_0`, `#launchpadVideo_1`, `#launchpadVideo_2`)**: Each episode card features a vertical 9:16 `<video controls playsinline preload="metadata">` player with poster frames (`/media/branding/ep01_preview_frame.jpg?v=human5`, `ep02_preview_frame.jpg`, `ep03_preview_frame.jpg`), video sources (`/media/outbox/ep01_...mp4?v=human5`, `ep02_...mp4`, `ep03_...mp4`), and direct `⬇️ ดาวน์โหลด .MP4` (`?download=1`) links.
     * **Live Outbox 9:16 Video Preview Box (`#socialOutboxPreviewContainer`)**: Placed right next to `#socialHubVideoSelect` in the Auto-Post form with `<video id="socialOutboxVideoPlayer" controls playsinline preload="metadata">` and download link `#socialOutboxDownloadLink`. Automatically synchronizes via `updateSocialOutboxVideoPreview()` on dropdown change, `loadSocialHubOutbox()` (auto-selecting EP.1 by default), and `fillSocialPostFromLaunchpad(idx)`.
     * Buttons on each card: `copyLaunchpadScript(idx)` and `fillSocialPostFromLaunchpad(idx)` (1-click auto-fills `#socialHubVideoSelect`, `#socialHubTitleInput`, `#socialHubDescInput`, updates `#socialHubTitleCharCount`, updates `#socialOutboxVideoPlayer`, and scrolls to the post form).
     * 5-item Affiliate Basket table showing SKU name, linked episode, platforms (Shopee/Lazada/Amazon/TikTok Shop), and commission rates (8%–20%).
@@ -568,6 +577,11 @@
     * `loadSocialHubStats(force = false)`
     * `loadSocialHubOutbox()`
     * `updateSocialOutboxVideoPreview()`
+    * `openEp1QcStudio()`
+    * `playEp1QcFromStart()`
+    * `seekEp1QcVideo(sec)`
+    * `copyEp1HumanCaption()`
+    * `approveEp1ToPostForm()`
     * `previewSocialPost()`
     * `confirmSocialPost()`
     * `copyStandardSocialBio()`

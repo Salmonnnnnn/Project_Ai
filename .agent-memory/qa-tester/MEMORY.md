@@ -1,8 +1,8 @@
 # 🧪 QA & Test Engineer Memory
 
 ## 🎯 Test Suite Status
-- **Last Verified**: 2026-11-26 16:41 UTC+7 (Verification Quality Gate Run by Verification Runner)
-- **Quality Gate Outcome**: **100% GREEN (ALL 68 TESTS PASSED, ZERO SYNTAX ERRORS)**
+- **Last Verified**: 2026-11-26 16:55 UTC+7 (Verification Quality Gate Run by Verification Runner)
+- **Quality Gate Outcome**: **100% GREEN (ALL 68 TESTS PASSED, ZERO SYNTAX ERRORS, EP.1 HUMAN-CRAFTED ASSETS VALIDATED)**
 - **Verified Scope**:
   - **Committee & Core Multi-Venture Suite** (`tests/test_committee.py` - 11/11 PASSED):
     - Market data engine multi-TF, historical replay distinct dates & shifts, frontier models & custom model adder.
@@ -37,18 +37,23 @@
     - `python3 -m py_compile engine/dashboard_generator.py engine/social_hub.py data/database.py server.py scripts/youtube_oauth_setup.py scripts/check_social_connections.py scripts/render_viral_clips.py tests/test_social_hub.py`: **PASSED** (Exit Code: 0, 0 syntax errors)
   - **HTML & JavaScript Runtime Syntax Audit**:
     - `reports/latest_dashboard.html`: **PASSED (Exit Code: 0)**
-    - Size: 1,332,802 bytes
-    - Evaluated via `node --check` on inline `<script>` tags: 2 script tags parsed, main block 658,790 characters, 0 syntax errors.
-    - Confirmed 4 HTML5 `<video controls playsinline preload="metadata">` elements present with posters and range-streaming sources.
-  - **9:16 Viral Reels/TikTok Media Files Audit**:
-    - `media/outbox/ep01_zombie_3am_solar_flashlight.mp4`: 10,042,343 bytes (9.58 MB) — Verified > 5 MB
-    - `media/outbox/ep02_lifestraw_canal_water_test.mp4`: 10,153,149 bytes (9.68 MB) — Verified > 5 MB
-    - `media/outbox/ep03_tactical_pen_special_forces.mp4`: 10,305,572 bytes (9.83 MB) — Verified > 5 MB
+    - Size: 1,352,356 bytes
+    - Evaluated via `node --check` on inline `<script>` tags: 2 script tags parsed, main block 662,807 characters, 0 syntax errors.
+    - Confirmed `#ep1HumanQcStudio` (Human-Crafted QC Studio) present with `#ep1QcVideoPlayer`, 5-shot jump buttons (`seekEp1QcVideo`), custom headline & caption textareas, `copyEp1HumanCaption`, and `approveEp1ToPostForm`.
+  - **EP.1 Video & 5-Shot B-roll Asset Audit**:
+    - `media/outbox/ep01_zombie_3am_solar_flashlight.mp4`: **15,255,405 bytes (14.55 MB)** — Verified > 10 MB.
+    - 5 B-roll shot files in `media/branding/`:
+      1. `ep01_shot1_blackout.jpg` (487,844 bytes / 476 KB)
+      2. `ep01_shot2_balcony.jpg` (714,643 bytes / 698 KB)
+      3. `ep01_shot3_crank.jpg` (702,624 bytes / 686 KB)
+      4. `ep01_shot4_charge.jpg` (664,047 bytes / 648 KB)
+      5. `ep01_shot5_beam.jpg` (667,125 bytes / 651 KB)
+    - All 5 shots verified present and in 9:16 high-resolution format.
 
 - **Execution Commands & Results**:
-  - `./run_tests.sh`: **11/11 PASSED** (0.71s, Exit Code: 0) — *Target: `tests/test_committee.py`*
+  - `./run_tests.sh`: **11/11 PASSED** (0.69s, Exit Code: 0) — *Target: `tests/test_committee.py`*
   - `venv/bin/python3 -m pytest tests/test_social_hub.py -v`: **31/31 PASSED** (0.47s, Exit Code: 0)
-  - `venv/bin/python3 -m pytest tests/ -v`: **68/68 PASSED** (3.10s, Exit Code: 0, 100% Green)
+  - `venv/bin/python3 -m pytest tests/ -v`: **68/68 PASSED** (3.09s, Exit Code: 0, 100% Green)
   - `python3 -m py_compile engine/dashboard_generator.py engine/social_hub.py data/database.py server.py scripts/youtube_oauth_setup.py scripts/check_social_connections.py scripts/render_viral_clips.py tests/test_social_hub.py`: **PASSED** (Exit Code: 0)
   - `node --check` on inline scripts in `reports/latest_dashboard.html`: **PASSED** (0 syntax errors, Exit Code: 0)
 
@@ -91,7 +96,7 @@
 
 ---
 
-### 2. Committee & Core Suite (`./run_tests.sh` / `tests/test_committee.py`) - 11/11 PASSED (0.71s)
+### 2. Committee & Core Suite (`./run_tests.sh` / `tests/test_committee.py`) - 11/11 PASSED (0.69s)
 1. `test_market_data_engine_multi_tf`: PASSED
 2. `test_historical_replay_distinct_dates_and_shifts`: PASSED
 3. `test_frontier_models_and_custom_model_adder`: PASSED
@@ -143,5 +148,5 @@
 ### 5. Code & Template Compilation Audit
 - `python3 -m py_compile engine/dashboard_generator.py engine/social_hub.py data/database.py server.py scripts/youtube_oauth_setup.py scripts/check_social_connections.py scripts/render_viral_clips.py tests/test_social_hub.py`: **COMPILED CLEANLY** (Exit code 0, 0 syntax errors)
 - `reports/latest_dashboard.html`:
-  - HTML structure: Validated by parser without error (1,332,802 bytes)
-  - Inline JS: Evaluated via `node --check`, 2 script blocks, 658,790 chars, 0 syntax errors, Exit Code: 0
+  - HTML structure: Validated by parser without error (1,352,356 bytes)
+  - Inline JS: Evaluated via `node --check`, 2 script blocks, 662,807 chars, 0 syntax errors, Exit Code: 0

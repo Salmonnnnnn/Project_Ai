@@ -2,12 +2,12 @@
 """
 Native macOS 9:16 Viral Reels/TikTok Video Renderer for "หาทำไปเรื่อย | thedailyfindz.ai"
 Generates real playable 720x1280 (30 FPS, H.264 + AAC) MP4 videos for EP.1, EP.2, and EP.3:
-- Step A: Synthesizes Thai voiceover via /usr/bin/say (-v Kanya), mixes 124 BPM tactical synth pulse,
-  sub-bass hook impact, and transition whooshes, and encodes AAC .m4a via /usr/bin/afconvert.
-- Step B: Renders 9:16 vertical H.264 frames with 4 dynamic camera cuts, creator header bar,
-  tactical HUD specs, kinetic Thai subtitles, and bottom progress bar via Swift (AVFoundation/CoreGraphics/CoreText),
-  saves composite preview posters (media/branding/ep0X_preview_frame.jpg), and muxes video + audio
-  into media/outbox/ep0X_*.mp4.
+- Human-Crafted Creator Edit Style (CapCut / TikTok Native Typography):
+  * EP.1 uses 5 real handheld B-roll shots (Blackout POV -> Balcony -> Hand Crank -> USB Phone Charge -> LED Flashlight Beam)
+  * Subtle natural handheld camera drift/scale (1.02 -> 1.08), clean cuts between shots
+  * Clean CapCut white top hook pill during the opening hook (0% - 36%)
+  * 9 rapid pop-in conversational spoken subtitle pills at lower third with zero robotic HUD boxes
+  * Natural conversational Thai voiceover (Kanya @ -r 192 with comma breathing pauses) over a warm ~10% lo-fi ambient pulse and soft cut clicks.
 """
 
 import json
@@ -27,136 +27,193 @@ OUTBOX_DIR = BASE_DIR / "media" / "outbox"
 EPISODES = [
     {
         "id": "ep01",
-        "ep_badge": "EP.1 VIRAL SURVIVAL",
-        "scene_image": str(BRANDING_DIR / "ep01_scene.jpg"),
+        "speech_rate": 192,
+        "preview_progress": 0.42,
+        "top_hook_pill": "ไฟดับทั้งตึกตอนตี 3... มีเวลา 10 วิ หยิบอะไร? 🔦",
+        "top_hook_end": 0.36,
+        "scene_image": str(BRANDING_DIR / "ep01_shot3_crank.jpg"),
         "avatar_image": str(BRANDING_DIR / "thedailyfindz_avatar.jpg"),
         "preview_image": str(BRANDING_DIR / "ep01_preview_frame.jpg"),
         "output_mp4": str(OUTBOX_DIR / "ep01_zombie_3am_solar_flashlight.mp4"),
         "narration": (
-            "ถ้าจู่ๆ มีเสียงเตือนภัยซอมบี้บุกตอนตีสาม แล้วไฟดับทั้งตึก คุณมีเวลาสิบวินาที จะหยิบอะไร? "
-            "คนส่วนใหญ่จะวิ่งไปหยิบมีดทำครัว แต่สายหาทำแบบเราต้องตัวนี้! "
-            "กระบองไฟฉายฉุกเฉินพลังงานแสงอาทิตย์ พร้อมวิทยุหมุนมือในตัว "
-            "เช็คข่าวตอนเน็ตล่ม และเป็นพาวเวอร์แบงก์ปั่นไฟชาร์จมือถือได้ตลอดชีพ! "
-            "แถมมีหัวทุบกระจกเปิดทางหนีด้วย พิกัดปักไว้ให้ที่ลิงก์หน้าโปรไฟล์แล้วนะ!"
+            "ลองคิดดูนะ, ถ้าตีสามคืนนี้ไฟดับทั้งตึก, เน็ตล่ม, มือถือแบตเหลือสองเปอร์เซ็นต์, จะทำยังไง? "
+            "ส่วนใหญ่คว้ามือถือ, แต่แบตหมดคือจบเลยนะ. "
+            "ไปเจอตัวนี้มา, วิทยุไฟฉายปั่นไฟฉุกเฉิน. "
+            "ไม่ต้องง้อปลั๊กเลย, แค่กางก้านนี้ออกมาหมุนปั่นไฟ, หรือวางรับแสงอาทิตย์, ชาร์จไฟเก็บไว้ใช้ได้ตลอด. "
+            "เสียบสายชาร์จมือถือได้จริง, แถมรับคลื่นวิทยุตอนเน็ตล่มได้ด้วย. "
+            "ไฟฉายสว่างทะลุทางเดินมืดๆ, มีติดห้องไว้อุ่นใจมาก. "
+            "ไฟดับคืนเดียวก็คุ้มแล้ว, พิกัดแปะไว้ให้ที่หน้าโปรไฟล์นะ"
         ),
-        "cuts": [
+        "shots": [
             {
-                "tag": "🚨 HOOK 0-3 วิ • ซอมบี้บุกตี 3",
-                "caption": "ถ้าซอมบี้บุกตอนตี 3 แล้วไฟดับทั้งตึก...\nคุณมีเวลา 10 วินาที จะหยิบอะไร?!",
-                "accent": "#EF4444",
+                "image": str(BRANDING_DIR / "ep01_shot1_blackout.jpg"),
+                "start": 0.00,
+                "end": 0.18,
+                "zoom_start": 1.02,
+                "zoom_end": 1.07,
+                "pan_x": 8.0,
+                "pan_y": 10.0,
             },
             {
-                "tag": "📦 ไอเทมลับ AMAZON • สายหาทำ",
-                "caption": "คนส่วนใหญ่หยิบมีดทำครัว แต่เราต้องตัวนี้!\nกระบองไฟฉายโซลาร์เซลล์ + วิทยุหมุนมือฉุกเฉิน",
-                "accent": "#F59E0B",
+                "image": str(BRANDING_DIR / "ep01_shot2_balcony.jpg"),
+                "start": 0.18,
+                "end": 0.36,
+                "zoom_start": 1.03,
+                "zoom_end": 1.08,
+                "pan_x": -10.0,
+                "pan_y": 6.0,
             },
             {
-                "tag": "⚡ สเปกเอาชีวิตรอด 4-IN-1",
-                "caption": "เช็คข่าวตอนเน็ตล่ม ปั่นไฟชาร์จมือถือได้ตลอดชีพ\nแถมมีหัวทังสเตนทุบกระจกเปิดทางหนี!",
-                "accent": "#10B981",
+                "image": str(BRANDING_DIR / "ep01_shot3_crank.jpg"),
+                "start": 0.36,
+                "end": 0.58,
+                "zoom_start": 1.02,
+                "zoom_end": 1.08,
+                "pan_x": 6.0,
+                "pan_y": -8.0,
             },
             {
-                "tag": "🛒 พิกัดสินค้าหน้าโปรไฟล์",
-                "caption": "รอดตายเพราะแกดเจ็ตมีอยู่จริง!\nพิกัดปักไว้ที่ลิงก์ Bio หน้าโปรไฟล์แล้วนะ ⬇️",
-                "accent": "#10B981",
+                "image": str(BRANDING_DIR / "ep01_shot4_charge.jpg"),
+                "start": 0.58,
+                "end": 0.80,
+                "zoom_start": 1.03,
+                "zoom_end": 1.07,
+                "pan_x": -8.0,
+                "pan_y": -6.0,
+            },
+            {
+                "image": str(BRANDING_DIR / "ep01_shot5_beam.jpg"),
+                "start": 0.80,
+                "end": 1.00,
+                "zoom_start": 1.02,
+                "zoom_end": 1.08,
+                "pan_x": 0.0,
+                "pan_y": 10.0,
             },
         ],
-        "specs": [
-            "☀️ ชาร์จโซลาร์เซลล์ + มือหมุนปั่นไฟ 100%",
-            "📻 วิทยุฉุกเฉิน AM/FM เช็คข่าวตอนเน็ตล่ม",
-            "🔨 หัวทุบกระจกนิรภัย + ไซเรนขอความช่วยเหลือ",
+        "subtitles": [
+            {"start": 0.00, "end": 0.10, "text": "ลองคิดดูนะ... ถ้าตี 3 คืนนี้ไฟดับทั้งตึก", "highlight": False},
+            {"start": 0.10, "end": 0.18, "text": "เน็ตล่ม มือถือแบตเหลือ 2%... จะทำยังไง?", "highlight": True},
+            {"start": 0.18, "end": 0.27, "text": "ส่วนใหญ่คว้ามือถือ แต่แบตหมดคือจบเลยนะ", "highlight": False},
+            {"start": 0.27, "end": 0.36, "text": "ไปเจอตัวนี้มา... วิทยุไฟฉายปั่นไฟฉุกเฉิน", "highlight": True},
+            {"start": 0.36, "end": 0.47, "text": "ไม่ต้องง้อปลั๊ก แค่กางก้านนี้ออกมาหมุนปั่นไฟ", "highlight": False},
+            {"start": 0.47, "end": 0.58, "text": "หรือวางรับแสงอาทิตย์ ชาร์จไฟเก็บไว้ใช้ได้ตลอด", "highlight": False},
+            {"start": 0.58, "end": 0.70, "text": "เสียบสายชาร์จมือถือได้จริง + ฟังวิทยุตอนเน็ตล่ม", "highlight": True},
+            {"start": 0.70, "end": 0.85, "text": "ไฟฉายสว่างทะลุทางเดินมืดๆ มีติดห้องไว้อุ่นใจมาก", "highlight": False},
+            {"start": 0.85, "end": 1.00, "text": "ไฟดับคืนเดียวก็คุ้มแล้ว พิกัดแปะไว้หน้าโปรไฟล์นะ 👇", "highlight": True},
         ],
-        "product_title": "วิทยุฉุกเฉินโซลาร์เซลล์ + ไฟฉายมือหมุน",
     },
     {
         "id": "ep02",
-        "ep_badge": "EP.2 WATER SURVIVAL",
+        "speech_rate": 192,
+        "preview_progress": 0.45,
+        "top_hook_pill": "น้ำประปาไม่ไหล เหลือแค่น้ำขุ่นๆ กล้าดื่มไหม? 💧",
+        "top_hook_end": 0.35,
         "scene_image": str(BRANDING_DIR / "ep02_scene.jpg"),
         "avatar_image": str(BRANDING_DIR / "thedailyfindz_avatar.jpg"),
         "preview_image": str(BRANDING_DIR / "ep02_preview_frame.jpg"),
         "output_mp4": str(OUTBOX_DIR / "ep02_lifestraw_canal_water_test.mp4"),
         "narration": (
-            "ถ้าวันนึงน้ำประปาหยุดไหล แล้วเหลือแค่น้ำโคลนขุ่นๆ คุณจะกล้ากินไหม? "
-            "นี่คือ ไลฟ์สตรอว์ หลอดกรองน้ำฉุกเฉิน มีเมมเบรนกรองแบคทีเรียได้เก้าสิบเก้าจุดเก้าเก้าเปอร์เซ็นต์ "
-            "ไม่ต้องใช้ถ่าน ไม่ต้องต้ม แค่จุ่มลงไปดูดผ่านหลอด น้ำที่ได้ใสสะอาดระดับน้ำดื่ม! "
-            "สายแคมป์ปิ้งหรือเตรียมรับวันสิ้นโลก ต้องมีติดกระเป๋าไว้ พิกัดอยู่ที่ลิงก์ไบโอหน้าช่องเลยครับ!"
+            "ถ้าวันนึงน้ำประปาที่บ้านหยุดไหล, แล้วเหลือแค่น้ำขุ่นๆ, คุณจะกล้ากินไหม? "
+            "อันนี้คือ ไลฟ์สตรอว์, หลอดกรองน้ำฉุกเฉินที่สายเดินป่าพกกัน. "
+            "ข้างในมีเมมเบรนละเอียดมาก, กรองแบคทีเรียได้เก้าสิบเก้าจุดเก้าเก้าเปอร์เซ็นต์เลย. "
+            "ไม่ต้องใช้ถ่าน, ไม่ต้องต้ม, แค่จุ่มลงไปดูดผ่านหลอด, น้ำที่ได้คือสะอาดดื่มได้ทันที. "
+            "ใครชอบแคมป์ปิ้งหรืออยากมีติดกระเป๋าฉุกเฉินไว้สักอัน, พิกัดอยู่ที่หน้าโปรไฟล์เลยครับ"
         ),
-        "cuts": [
+        "shots": [
             {
-                "tag": "🚨 HOOK 0-3 วิ • น้ำประปาหยุดไหล",
-                "caption": "ถ้าน้ำประปาหยุดไหล เหลือแค่น้ำคลองขุ่นๆ...\nคุณจะกล้าก้มลงไปดื่มไหม?!",
-                "accent": "#EF4444",
+                "image": str(BRANDING_DIR / "ep02_scene.jpg"),
+                "start": 0.00,
+                "end": 0.35,
+                "zoom_start": 1.02,
+                "zoom_end": 1.07,
+                "pan_x": 8.0,
+                "pan_y": 10.0,
             },
             {
-                "tag": "💧 ไอเทมลับ AMAZON • LIFESTRAW",
-                "caption": "นี่คือ LifeStraw หลอดกรองน้ำฉุกเฉิน!\nจุ่มดูดจากแหล่งน้ำธรรมชาติได้ทันที ไม่ต้องต้ม",
-                "accent": "#0EA5E9",
+                "image": str(BRANDING_DIR / "ep02_scene.jpg"),
+                "start": 0.35,
+                "end": 0.70,
+                "zoom_start": 1.05,
+                "zoom_end": 1.09,
+                "pan_x": -8.0,
+                "pan_y": -8.0,
             },
             {
-                "tag": "⚡ สเปกเมมเบรนระดับห้องแล็บ",
-                "caption": "กรองแบคทีเรีย & ปรสิต 99.999%\nหลอดเดียวกรองน้ำสะอาดได้ถึง 4,000 ลิตร!",
-                "accent": "#10B981",
-            },
-            {
-                "tag": "🛒 พิกัดสินค้าหน้าโปรไฟล์",
-                "caption": "สายแคมป์ปิ้งหรือเตรียมรับวันสิ้นโลกต้องมี!\nจิ้มพิกัดที่ลิงก์ Bio หน้าโปรไฟล์เลยครับ ⬇️",
-                "accent": "#10B981",
+                "image": str(BRANDING_DIR / "ep02_scene.jpg"),
+                "start": 0.70,
+                "end": 1.00,
+                "zoom_start": 1.08,
+                "zoom_end": 1.03,
+                "pan_x": 0.0,
+                "pan_y": 6.0,
             },
         ],
-        "specs": [
-            "🦠 กรองแบคทีเรีย & ปรสิต 99.999%",
-            "💧 กรองน้ำสะอาดได้สูงสุด 4,000 ลิตร",
-            "🎒 น้ำหนักเบาเพียง 46 กรัม ไม่ต้องใช้ไฟฟ้า",
+        "subtitles": [
+            {"start": 0.00, "end": 0.18, "text": "ถ้าวันนึงน้ำประปาหยุดไหล เหลือแค่น้ำขุ่นๆ...", "highlight": False},
+            {"start": 0.18, "end": 0.35, "text": "อันนี้คือ LifeStraw หลอดกรองน้ำฉุกเฉินพกพา", "highlight": True},
+            {"start": 0.35, "end": 0.56, "text": "มีเมมเบรนกรองแบคทีเรียและสิ่งสกปรก 99.999%", "highlight": False},
+            {"start": 0.56, "end": 0.78, "text": "ไม่ต้องใช้ถ่าน ไม่ต้องต้ม จุ่มดูดดื่มได้ทันที", "highlight": True},
+            {"start": 0.78, "end": 1.00, "text": "พกติดกระเป๋าฉุกเฉินไว้อุ่นใจมาก พิกัดหน้าโปรไฟล์นะ 👇", "highlight": True},
         ],
-        "product_title": "หลอดกรองน้ำพกพา LifeStraw",
     },
     {
         "id": "ep03",
-        "ep_badge": "EP.3 TACTICAL EDC",
+        "speech_rate": 192,
+        "preview_progress": 0.45,
+        "top_hook_pill": "ปากกาแท่งละ 200... ทำไมคนขับรถควรมีติดไว้? 🖋️",
+        "top_hook_end": 0.35,
         "scene_image": str(BRANDING_DIR / "ep03_scene.jpg"),
         "avatar_image": str(BRANDING_DIR / "thedailyfindz_avatar.jpg"),
         "preview_image": str(BRANDING_DIR / "ep03_preview_frame.jpg"),
         "output_mp4": str(OUTBOX_DIR / "ep03_tactical_pen_special_forces.mp4"),
         "narration": (
-            "ปากกาแท่งละสองร้อย แต่ทำไมหน่วยรบพิเศษถึงพกกันทุกคน? "
-            "อย่ามองว่านี่เป็นแค่ปากกาธรรมดา เพราะมันอาจช่วยชีวิตคุณได้ในเสี้ยววินาที! "
-            "นี่คือ แทคติคอลเพน อะลูมิเนียมเกรดอากาศยาน เขียนลื่นปกติ "
-            "แต่หัวอีกด้านเป็นทังสเตนคาร์ไบด์ ใช้ทุบกระจกรถยนต์เวลาฉุกเฉินได้ในทีเดียว! "
-            "พกขึ้นเครื่องได้ แข็งแกร่งระดับยุทธวิธี จิ้มลิงก์หน้าโปรไฟล์ได้เลย!"
+            "ดูเผินๆ เหมือนปากกาธรรมดาใช่ไหม, แต่จริงๆ มันช่วยชีวิตเวลาฉุกเฉินได้เลยนะ. "
+            "ตัวนี้คือ แทคติคอลเพน, บอดี้ทำจากอะลูมิเนียมเกรดอากาศยาน, จับถนัดมือและเขียนลื่นปกติเลย. "
+            "แต่จุดเด่นคือหัวอีกด้านเป็นทังสเตนคาร์ไบด์ที่แข็งมาก, ใช้กระแทกกระจกรถยนต์เวลาฉุกเฉินให้แตกได้ในทีเดียว. "
+            "เหน็บกระเป๋าหรือติดรถไว้สักแท่ง, ราคาหลักร้อยแต่อุ่นใจสุดๆ, พิกัดแปะไว้หน้าโปรไฟล์นะ"
         ),
-        "cuts": [
+        "shots": [
             {
-                "tag": "🚨 HOOK 0-3 วิ • ความลับหน่วยรบพิเศษ",
-                "caption": "ปากกาแท่งละ 200 บาท...\nแต่ทำไมหน่วยรบพิเศษถึงพกติดตัวทุกคน?!",
-                "accent": "#EF4444",
+                "image": str(BRANDING_DIR / "ep03_scene.jpg"),
+                "start": 0.00,
+                "end": 0.35,
+                "zoom_start": 1.02,
+                "zoom_end": 1.07,
+                "pan_x": 8.0,
+                "pan_y": 10.0,
             },
             {
-                "tag": "🖋️ ไอเทมลับ EDC • TACTICAL PEN",
-                "caption": "อย่ามองว่าเป็นแค่ปากกาธรรมดา!\nตัวบอดี้ผลิตจากอะลูมิเนียมเกรดอากาศยาน แข็งแกร่งสุดๆ",
-                "accent": "#F59E0B",
+                "image": str(BRANDING_DIR / "ep03_scene.jpg"),
+                "start": 0.35,
+                "end": 0.70,
+                "zoom_start": 1.05,
+                "zoom_end": 1.09,
+                "pan_x": -8.0,
+                "pan_y": -8.0,
             },
             {
-                "tag": "⚡ หัวทังสเตนคาร์ไบด์ ทุบกระจกแตก!",
-                "caption": "หัวอีกด้านเป็นทังสเตนคาร์ไบด์ความแข็งสูง\nใช้กระแทกกระจกรถยนต์หนีตายในเสี้ยววินาที!",
-                "accent": "#10B981",
-            },
-            {
-                "tag": "🛒 พิกัดสินค้าหน้าโปรไฟล์",
-                "caption": "ราคาหลักร้อยแต่คุ้มครองชีวิตได้จริง!\nจิ้มพิกัดที่ลิงก์ Bio หน้าโปรไฟล์ได้เลย ⬇️",
-                "accent": "#10B981",
+                "image": str(BRANDING_DIR / "ep03_scene.jpg"),
+                "start": 0.70,
+                "end": 1.00,
+                "zoom_start": 1.08,
+                "zoom_end": 1.03,
+                "pan_x": 0.0,
+                "pan_y": 6.0,
             },
         ],
-        "specs": [
-            "✈️ อะลูมิเนียมเกรดอากาศยาน (Aircraft Grade)",
-            "💥 หัวทังสเตนคาร์ไบด์ ทุบกระจกนิรภัยแตกในทีเดียว",
-            "🖊️ เขียนลื่นจริง + พกติดตัวได้ทุกวัน (EDC)",
+        "subtitles": [
+            {"start": 0.00, "end": 0.18, "text": "ดูเผินๆ เหมือนปากกาธรรมดา แต่ช่วยชีวิตได้เลยนะ", "highlight": False},
+            {"start": 0.18, "end": 0.38, "text": "ตัวนี้คือ Tactical Pen อะลูมิเนียมเกรดอากาศยาน", "highlight": True},
+            {"start": 0.38, "end": 0.60, "text": "เขียนลื่นปกติ แต่หัวอีกด้านเป็นทังสเตนคาร์ไบด์", "highlight": False},
+            {"start": 0.60, "end": 0.80, "text": "ใช้ทุบกระจกรถยนต์เปิดทางหนีเวลาฉุกเฉินได้ในทีเดียว", "highlight": True},
+            {"start": 0.80, "end": 1.00, "text": "มีติดรถไว้สักแท่งอุ่นใจมาก พิกัดหน้าโปรไฟล์นะ 👇", "highlight": True},
         ],
-        "product_title": "ปากกา Tactical Pen เกรดอากาศยาน",
     },
 ]
 
 
-def _generate_fallback_vo_wav(wav_path: Path, duration_sec: float = 18.0, sample_rate: int = 44100):
+def _generate_fallback_vo_wav(wav_path: Path, duration_sec: float = 19.5, sample_rate: int = 44100):
     total_frames = int(duration_sec * sample_rate)
     with wave.open(str(wav_path), "wb") as wf:
         wf.setnchannels(2)
@@ -165,19 +222,20 @@ def _generate_fallback_vo_wav(wav_path: Path, duration_sec: float = 18.0, sample
         buf = bytearray()
         for i in range(total_frames):
             t = i / sample_rate
-            env = 0.5 * (1.0 + math.sin(2.0 * math.pi * 2.5 * t))
-            sig = int(4500 * env * math.sin(2.0 * math.pi * 220.0 * t))
+            env = 0.5 * (1.0 + math.sin(2.0 * math.pi * 2.2 * t))
+            sig = int(3800 * env * math.sin(2.0 * math.pi * 210.0 * t))
             buf.extend(struct.pack("<hh", sig, sig))
         wf.writeframes(bytes(buf))
 
 
 def synthesize_and_mix_audio(ep: dict, tmp_dir: Path) -> tuple[Path, float]:
     """
-    Synthesizes Thai narration via /usr/bin/say -v Kanya, converts to 44.1kHz stereo WAV,
-    mixes background synth pulse + sound effects, and encodes AAC .m4a.
-    Returns (m4a_path, duration_seconds).
+    Synthesizes conversational Thai narration via /usr/bin/say -v Kanya -r 192,
+    mixes a subtle warm lo-fi ambient background pulse (~10% volume) + soft camera cut clicks
+    (NO harsh sirens), and encodes AAC .m4a.
     """
     ep_id = ep["id"]
+    rate = str(ep.get("speech_rate", 192))
     aiff_path = tmp_dir / f"{ep_id}_vo.aiff"
     vo_wav_path = tmp_dir / f"{ep_id}_vo.wav"
     mixed_wav_path = tmp_dir / f"{ep_id}_mixed.wav"
@@ -187,7 +245,7 @@ def synthesize_and_mix_audio(ep: dict, tmp_dir: Path) -> tuple[Path, float]:
     if Path("/usr/bin/say").exists():
         try:
             subprocess.run(
-                ["/usr/bin/say", "-v", "Kanya", "-r", "205", "-o", str(aiff_path), ep["narration"]],
+                ["/usr/bin/say", "-v", "Kanya", "-r", rate, "-o", str(aiff_path), ep["narration"]],
                 check=True,
                 timeout=60,
             )
@@ -202,7 +260,7 @@ def synthesize_and_mix_audio(ep: dict, tmp_dir: Path) -> tuple[Path, float]:
             print(f"⚠️ [Audio] /usr/bin/say fallback triggered for {ep_id}: {exc}")
 
     if not say_ok:
-        _generate_fallback_vo_wav(vo_wav_path, duration_sec=19.5)
+        _generate_fallback_vo_wav(vo_wav_path, duration_sec=20.0)
 
     with wave.open(str(vo_wav_path), "rb") as wf:
         sample_rate = wf.getframerate()
@@ -223,12 +281,16 @@ def synthesize_and_mix_audio(ep: dict, tmp_dir: Path) -> tuple[Path, float]:
             r_val = l_val
         vo_samples.append((l_val, r_val))
 
-    tail_frames = int(0.8 * sample_rate)
+    tail_frames = int(0.65 * sample_rate)
     total_frames = len(vo_samples) + tail_frames
     duration_sec = total_frames / float(sample_rate)
 
-    cut_times = [0.22 * duration_sec, 0.52 * duration_sec, 0.78 * duration_sec]
-    bpm = 124.0
+    cut_times = [
+        shot["start"] * duration_sec
+        for shot in ep.get("shots", [])[1:]
+        if 0.0 < shot.get("start", 0.0) < 1.0
+    ]
+    bpm = 96.0
     beat_period = 60.0 / bpm
 
     mixed_buf = bytearray(total_frames * 4)
@@ -241,51 +303,36 @@ def synthesize_and_mix_audio(ep: dict, tmp_dir: Path) -> tuple[Path, float]:
         else:
             vo_l, vo_r = 0, 0
 
-        # Boost voiceover clarity slightly
-        vo_l = int(vo_l * 1.18)
-        vo_r = int(vo_r * 1.18)
+        # Keep voiceover warm, natural, and upfront
+        vo_l = int(vo_l * 1.15)
+        vo_r = int(vo_r * 1.15)
 
-        sfx = 0.0
+        bg = 0.0
 
-        # 1. Opening sub-bass impact + alert chime (0.0s - 0.7s)
-        if t < 0.7:
-            decay = math.exp(-t * 4.5)
-            freq_drop = 115.0 - 65.0 * (t / 0.7)
-            sub_impact = math.sin(two_pi * freq_drop * t) * decay * 6500.0
-            chime_env = math.exp(-max(0.0, t - 0.08) * 9.0) if t >= 0.08 else 0.0
-            chime = math.sin(two_pi * 880.0 * t) * chime_env * 3200.0
-            sfx += sub_impact + chime
-
-        # 2. Dark 124 BPM synthwave/tactical pulse beat (~18% amplitude)
+        # Warm lo-fi ambient background pulse (~10% amplitude, no sirens!)
         beat_phase = (t % beat_period) / beat_period
-        kick_env = math.exp(-beat_phase * 7.5)
-        kick_freq = 92.0 - 42.0 * min(1.0, beat_phase * 3.0)
-        kick = math.sin(two_pi * kick_freq * (t % beat_period)) * kick_env * 2800.0
+        soft_thump_env = math.exp(-beat_phase * 8.5)
+        soft_thump = math.sin(two_pi * 68.0 * (t % beat_period)) * soft_thump_env * 1150.0
 
-        # Off-beat cyberpunk bass drone
-        bass_freq = 110.0 if int(t / (beat_period * 4)) % 2 == 0 else 98.0
-        bass_pulse = (0.5 + 0.5 * math.sin(two_pi * (t / (beat_period * 0.5))))
-        bass = math.sin(two_pi * bass_freq * t) * bass_pulse * 1250.0
+        # Warm electric piano / lo-fi chord pad (A minor 7 gentle hum)
+        chord_mod = 0.65 + 0.35 * math.sin(two_pi * 0.25 * t)
+        pad = (
+            math.sin(two_pi * 220.0 * t) * 0.45
+            + math.sin(two_pi * 261.63 * t) * 0.30
+            + math.sin(two_pi * 329.63 * t) * 0.25
+        ) * chord_mod * 620.0
 
-        # Hi-hat tick on half-beats
-        sub_beat = (t + beat_period * 0.5) % beat_period
-        hat = 0.0
-        if sub_beat < 0.035:
-            hat_env = math.exp(-sub_beat * 95.0)
-            hat = math.sin(two_pi * 5200.0 * t + math.sin(two_pi * 1730.0 * t) * 4.0) * hat_env * 900.0
+        bg += soft_thump + pad
 
-        sfx += kick + bass + hat
-
-        # 3. Scene transition whoosh clicks at 22%, 52%, 78%
+        # Subtle camera shutter/cut click at shot transitions
         for ct in cut_times:
             dt = t - ct
-            if 0.0 <= dt < 0.28:
-                w_env = math.sin((dt / 0.28) * math.pi)
-                sweep_freq = 280.0 + 950.0 * (dt / 0.28)
-                sfx += math.sin(two_pi * sweep_freq * dt) * w_env * 3400.0
+            if 0.0 <= dt < 0.06:
+                c_env = math.exp(-dt * 75.0)
+                bg += math.sin(two_pi * 420.0 * dt) * c_env * 1300.0
 
-        out_l = max(-32760, min(32760, int(vo_l + sfx)))
-        out_r = max(-32760, min(32760, int(vo_r + sfx)))
+        out_l = max(-32760, min(32760, int(vo_l + bg)))
+        out_r = max(-32760, min(32760, int(vo_r + bg)))
         struct.pack_into("<hh", mixed_buf, i * 4, out_l, out_r)
 
     with wave.open(str(mixed_wav_path), "wb") as wf:
@@ -316,24 +363,34 @@ import CoreGraphics
 import CoreText
 import AppKit
 
-struct CutSpec: Codable {
-    let tag: String
-    let caption: String
-    let accent: String
+struct ShotSpec: Codable {
+    let image: String
+    let start: Double
+    let end: Double
+    let zoom_start: Double
+    let zoom_end: Double
+    let pan_x: Double
+    let pan_y: Double
+}
+
+struct SubtitleSpec: Codable {
+    let start: Double
+    let end: Double
+    let text: String
+    let highlight: Bool
 }
 
 struct EpisodeJob: Codable {
     let id: String
-    let ep_badge: String
-    let scene_image: String
-    let avatar_image: String
+    let preview_progress: Double
+    let top_hook_pill: String
+    let top_hook_end: Double
     let preview_image: String
     let output_mp4: String
     let audio_m4a: String
     let duration: Double
-    let cuts: [CutSpec]
-    let specs: [String]
-    let product_title: String
+    let shots: [ShotSpec]
+    let subtitles: [SubtitleSpec]
 }
 
 func hexColor(_ hex: String, alpha: CGFloat = 1.0) -> CGColor {
@@ -355,50 +412,108 @@ func loadCGImage(_ path: String) -> CGImage? {
 
 func savePreviewJPEG(_ cgImage: CGImage, to path: String) {
     let rep = NSBitmapImageRep(cgImage: cgImage)
-    guard let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.92]) else { return }
+    guard let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.93]) else { return }
     try? data.write(to: URL(fileURLWithPath: path))
 }
 
-func drawText(_ ctx: CGContext, text: String, rect: CGRect, fontName: String, fontSize: CGFloat, color: NSColor, alignment: NSTextAlignment = .left) {
+func measureAndDrawText(
+    _ ctx: CGContext,
+    text: String,
+    centerX: CGFloat,
+    centerY: CGFloat,
+    maxWidth: CGFloat,
+    fontName: String,
+    fontSize: CGFloat,
+    textColor: NSColor,
+    pillFill: CGColor,
+    pillStroke: CGColor?,
+    padX: CGFloat,
+    padY: CGFloat,
+    cornerRadius: CGFloat,
+    addShadow: Bool = true
+) {
     NSGraphicsContext.saveGraphicsState()
     let nsCtx = NSGraphicsContext(cgContext: ctx, flipped: false)
     NSGraphicsContext.current = nsCtx
 
     let font = NSFont(name: fontName, size: fontSize) ?? NSFont.boldSystemFont(ofSize: fontSize)
     let para = NSMutableParagraphStyle()
-    para.alignment = alignment
+    para.alignment = .center
     para.lineBreakMode = .byWordWrapping
-    para.lineSpacing = 4.0
-
-    let shadow = NSShadow()
-    shadow.shadowColor = NSColor.black.withAlphaComponent(0.75)
-    shadow.shadowOffset = NSSize(width: 0, height: -2)
-    shadow.shadowBlurRadius = 4.0
+    para.lineSpacing = 3.0
 
     let attrs: [NSAttributedString.Key: Any] = [
         .font: font,
-        .foregroundColor: color,
-        .paragraphStyle: para,
-        .shadow: shadow
+        .foregroundColor: textColor,
+        .paragraphStyle: para
     ]
     let attrStr = NSAttributedString(string: text, attributes: attrs)
-    attrStr.draw(with: rect, options: [.usesLineFragmentOrigin, .usesFontLeading])
+    let bound = attrStr.boundingRect(
+        with: NSSize(width: maxWidth, height: 240),
+        options: [.usesLineFragmentOrigin, .usesFontLeading]
+    )
+
+    let boxW = min(maxWidth + padX * 2.0, max(240.0, ceil(bound.width) + padX * 2.0))
+    let boxH = ceil(bound.height) + padY * 2.0
+    let boxRect = CGRect(
+        x: centerX - boxW * 0.5,
+        y: centerY - boxH * 0.5,
+        width: boxW,
+        height: boxH
+    )
+
+    ctx.saveGState()
+    if addShadow {
+        ctx.setShadow(
+            offset: CGSize(width: 0, height: -4),
+            blur: 14.0,
+            color: CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 0.42)
+        )
+    }
+    let path = CGPath(roundedRect: boxRect, cornerWidth: cornerRadius, cornerHeight: cornerRadius, transform: nil)
+    ctx.addPath(path)
+    ctx.setFillColor(pillFill)
+    ctx.fillPath()
+    ctx.restoreGState()
+
+    if let stroke = pillStroke {
+        ctx.saveGState()
+        ctx.addPath(path)
+        ctx.setStrokeColor(stroke)
+        ctx.setLineWidth(1.5)
+        ctx.strokePath()
+        ctx.restoreGState()
+    }
+
+    let textRect = CGRect(
+        x: boxRect.origin.x + padX,
+        y: boxRect.origin.y + padY - 1.0,
+        width: boxW - padX * 2.0,
+        height: ceil(bound.height) + 4.0
+    )
+    attrStr.draw(with: textRect, options: [.usesLineFragmentOrigin, .usesFontLeading])
     NSGraphicsContext.restoreGraphicsState()
 }
 
-func drawRoundedRect(_ ctx: CGContext, rect: CGRect, radius: CGFloat, fill: CGColor, stroke: CGColor? = nil, lineWidth: CGFloat = 2.0) {
-    let path = CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
-    ctx.saveGState()
-    ctx.addPath(path)
-    ctx.setFillColor(fill)
-    ctx.fillPath()
-    if let sc = stroke {
-        ctx.addPath(path)
-        ctx.setStrokeColor(sc)
-        ctx.setLineWidth(lineWidth)
-        ctx.strokePath()
-    }
-    ctx.restoreGState()
+func drawSubtleWatermark(_ ctx: CGContext, text: String, x: CGFloat, y: CGFloat) {
+    NSGraphicsContext.saveGraphicsState()
+    let nsCtx = NSGraphicsContext(cgContext: ctx, flipped: false)
+    NSGraphicsContext.current = nsCtx
+
+    let font = NSFont(name: "Thonburi-Bold", size: 17) ?? NSFont.boldSystemFont(ofSize: 17)
+    let shadow = NSShadow()
+    shadow.shadowColor = NSColor.black.withAlphaComponent(0.65)
+    shadow.shadowOffset = NSSize(width: 0, height: -1)
+    shadow.shadowBlurRadius = 3.0
+
+    let attrs: [NSAttributedString.Key: Any] = [
+        .font: font,
+        .foregroundColor: NSColor.white.withAlphaComponent(0.65),
+        .shadow: shadow
+    ]
+    let attrStr = NSAttributedString(string: text, attributes: attrs)
+    attrStr.draw(at: NSPoint(x: x, y: y))
+    NSGraphicsContext.restoreGraphicsState()
 }
 
 func renderFrame(
@@ -408,295 +523,123 @@ func renderFrame(
     t: Double,
     duration: Double,
     job: EpisodeJob,
-    sceneImg: CGImage?,
-    avatarImg: CGImage?
+    shotImages: [String: CGImage]
 ) {
     let progress = max(0.0, min(1.0, t / max(duration, 0.1)))
-    ctx.setFillColor(hexColor("#070B14"))
+    ctx.setFillColor(hexColor("#090D16"))
     ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
 
-    // Determine camera cut (0: 0-22%, 1: 22-52%, 2: 52-78%, 3: 78-100%)
-    var cutIdx = 0
-    var localP = 0.0
-    var zoom: CGFloat = 1.0
-    var panX: CGFloat = 0.0
-    var panY: CGFloat = 0.0
-
-    if progress < 0.22 {
-        cutIdx = 0
-        localP = progress / 0.22
-        zoom = CGFloat(1.0 + 0.14 * localP)
-        panY = CGFloat(18.0 * localP)
-    } else if progress < 0.52 {
-        cutIdx = 1
-        localP = (progress - 0.22) / 0.30
-        zoom = CGFloat(1.12 + 0.12 * localP)
-        panX = CGFloat(-16.0 + 32.0 * localP)
-        panY = CGFloat(-14.0 * localP)
-    } else if progress < 0.78 {
-        cutIdx = 2
-        localP = (progress - 0.52) / 0.26
-        zoom = CGFloat(1.20 + 0.08 * localP)
-        panX = CGFloat(12.0 * (1.0 - localP))
-        panY = CGFloat(-22.0 * localP)
-    } else {
-        cutIdx = 3
-        localP = (progress - 0.78) / 0.22
-        zoom = CGFloat(1.18 - 0.13 * localP)
-        panY = 0.0
+    // 1. Find active B-roll shot & compute natural handheld drift
+    var activeShot = job.shots.first!
+    for s in job.shots {
+        if progress >= s.start && progress <= s.end {
+            activeShot = s
+            break
+        }
     }
+    let shotSpan = max(0.01, activeShot.end - activeShot.start)
+    let localP = max(0.0, min(1.0, (progress - activeShot.start) / shotSpan))
+    // Smooth ease-in-out drift
+    let eased = 0.5 - 0.5 * cos(localP * Double.pi)
+    let zoom = CGFloat(activeShot.zoom_start + (activeShot.zoom_end - activeShot.zoom_start) * eased)
+    // Gentle handheld micro-sway
+    let swayX = CGFloat(activeShot.pan_x * (eased - 0.5) + 3.5 * sin(t * 1.9))
+    let swayY = CGFloat(activeShot.pan_y * (eased - 0.5) + 2.5 * cos(t * 2.3))
 
-    // 1. Draw 9:16 Scene Image with Ken Burns Zoom/Pan
-    if let img = sceneImg {
+    if let img = shotImages[activeShot.image] {
         ctx.saveGState()
         let imgW = CGFloat(img.width)
         let imgH = CGFloat(img.height)
         let baseScale = max(width / imgW, height / imgH) * zoom
         let drawW = imgW * baseScale
         let drawH = imgH * baseScale
-        let drawX = (width - drawW) * 0.5 + panX
-        let drawY = (height - drawH) * 0.5 + panY
+        let drawX = (width - drawW) * 0.5 + swayX
+        let drawY = (height - drawH) * 0.5 + swayY
         ctx.draw(img, in: CGRect(x: drawX, y: drawY, width: drawW, height: drawH))
         ctx.restoreGState()
     }
 
-    // Cinematic top & bottom dark gradient vignettes for text readability
+    // Subtle natural lower vignette so subtitles pop cleanly without blocking the B-roll
     let colorSpace = CGColorSpaceCreateDeviceRGB()
     if let grad = CGGradient(
         colorsSpace: colorSpace,
         colors: [
-            CGColor(srgbRed: 0.02, green: 0.04, blue: 0.08, alpha: 0.85),
-            CGColor(srgbRed: 0.02, green: 0.04, blue: 0.08, alpha: 0.10),
-            CGColor(srgbRed: 0.02, green: 0.04, blue: 0.08, alpha: 0.90)
+            CGColor(srgbRed: 0.0, green: 0.0, blue: 0.0, alpha: 0.52),
+            CGColor(srgbRed: 0.0, green: 0.0, blue: 0.0, alpha: 0.0),
+            CGColor(srgbRed: 0.0, green: 0.0, blue: 0.0, alpha: 0.25)
         ] as CFArray,
-        locations: [0.0, 0.52, 1.0]
+        locations: [0.0, 0.35, 1.0]
     ) {
         ctx.drawLinearGradient(
             grad,
-            start: CGPoint(x: width * 0.5, y: height),
-            end: CGPoint(x: width * 0.5, y: 0),
+            start: CGPoint(x: width * 0.5, y: 0),
+            end: CGPoint(x: width * 0.5, y: height),
             options: []
         )
     }
 
-    // Cut 1 Emergency Hook Flashing Red Glow
-    if cutIdx == 0 {
-        let pulse = CGFloat(0.35 + 0.35 * sin(t * 14.0))
-        let borderRect = CGRect(x: 6, y: 6, width: width - 12, height: height - 12)
-        drawRoundedRect(ctx, rect: borderRect, radius: 22, fill: CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 0), stroke: hexColor("#EF4444", alpha: pulse), lineWidth: 8.0)
-    }
+    // 2. Subtle Creator Watermark in top-left corner (no clunky dashboard bars)
+    drawSubtleWatermark(ctx, text: "@thedailyfindz.ai", x: 32, y: 1218)
 
-    // 2. Top Creator Header Bar (y = 1160..1234)
-    let headerRect = CGRect(x: 28, y: 1162, width: width - 56, height: 72)
-    drawRoundedRect(
-        ctx,
-        rect: headerRect,
-        radius: 36,
-        fill: hexColor("#0B111E", alpha: 0.84),
-        stroke: hexColor("#F59E0B", alpha: 0.55),
-        lineWidth: 2.0
-    )
-
-    if let av = avatarImg {
-        let avRect = CGRect(x: 40, y: 1172, width: 52, height: 52)
-        ctx.saveGState()
-        ctx.addEllipse(in: avRect)
-        ctx.clip()
-        ctx.draw(av, in: avRect)
-        ctx.restoreGState()
-        ctx.saveGState()
-        ctx.setStrokeColor(hexColor("#F59E0B"))
-        ctx.setLineWidth(2.5)
-        ctx.strokeEllipse(in: avRect)
-        ctx.restoreGState()
-    }
-
-    drawText(
-        ctx,
-        text: "@thedailyfindz.ai • หาทำไปเรื่อย",
-        rect: CGRect(x: 104, y: 1194, width: 360, height: 30),
-        fontName: "Thonburi-Bold",
-        fontSize: 20,
-        color: NSColor.white
-    )
-    drawText(
-        ctx,
-        text: "Amazon & Survival Gadget Lab",
-        rect: CGRect(x: 104, y: 1170, width: 340, height: 24),
-        fontName: "Thonburi",
-        fontSize: 15,
-        color: NSColor(calibratedRed: 0.75, green: 0.82, blue: 0.92, alpha: 1.0)
-    )
-
-    // Episode badge pill on top-right
-    let badgeRect = CGRect(x: width - 252, y: 1178, width: 210, height: 40)
-    drawRoundedRect(ctx, rect: badgeRect, radius: 20, fill: hexColor("#EF4444", alpha: 0.92))
-    drawText(
-        ctx,
-        text: job.ep_badge,
-        rect: CGRect(x: width - 246, y: 1185, width: 198, height: 26),
-        fontName: "Thonburi-Bold",
-        fontSize: 15,
-        color: NSColor.white,
-        alignment: .center
-    )
-
-    // 3. Cut 3 (52% - 78%): Tactical HUD Spec Pills
-    if cutIdx == 2 {
-        for (idx, specText) in job.specs.enumerated() {
-            let threshold = Double(idx) * 0.22
-            if localP >= threshold {
-                let pillY = CGFloat(980 - idx * 78)
-                let pillRect = CGRect(x: 38, y: pillY, width: width - 76, height: 64)
-                drawRoundedRect(
-                    ctx,
-                    rect: pillRect,
-                    radius: 18,
-                    fill: hexColor("#0A1324", alpha: 0.88),
-                    stroke: hexColor("#10B981", alpha: 0.90),
-                    lineWidth: 2.5
-                )
-                drawText(
-                    ctx,
-                    text: specText,
-                    rect: CGRect(x: 58, y: pillY + 14, width: width - 116, height: 36),
-                    fontName: "Thonburi-Bold",
-                    fontSize: 22,
-                    color: NSColor(calibratedRed: 0.65, green: 0.98, blue: 0.83, alpha: 1.0)
-                )
-            }
-        }
-    }
-
-    // 4. Cut 4 (78% - 100%): Affiliate CTA Finale Card
-    if cutIdx == 3 {
-        ctx.saveGState()
-        ctx.setFillColor(hexColor("#050914", alpha: 0.62))
-        ctx.fill(CGRect(x: 0, y: 380, width: width, height: 760))
-        ctx.restoreGState()
-
-        let ctaCard = CGRect(x: 44, y: 540, width: width - 88, height: 480)
-        drawRoundedRect(
+    // 3. Clean CapCut White Hook Pill (ONLY visible during Shot 1 & Shot 2, 0% - 36%)
+    if progress <= job.top_hook_end && !job.top_hook_pill.isEmpty {
+        measureAndDrawText(
             ctx,
-            rect: ctaCard,
-            radius: 28,
-            fill: hexColor("#0F172A", alpha: 0.94),
-            stroke: hexColor("#10B981", alpha: 0.95),
-            lineWidth: 3.5
+            text: job.top_hook_pill,
+            centerX: width * 0.5,
+            centerY: 1125,
+            maxWidth: 550,
+            fontName: "Thonburi-Bold",
+            fontSize: 23,
+            textColor: NSColor(calibratedRed: 0.06, green: 0.09, blue: 0.16, alpha: 1.0),
+            pillFill: CGColor(srgbRed: 1.0, green: 1.0, blue: 1.0, alpha: 0.95),
+            pillStroke: nil,
+            padX: 24,
+            padY: 14,
+            cornerRadius: 18,
+            addShadow: true
         )
+    }
 
-        if let av = avatarImg {
-            let avBig = CGRect(x: (width - 130) * 0.5, y: 860, width: 130, height: 130)
-            ctx.saveGState()
-            ctx.addEllipse(in: avBig)
-            ctx.clip()
-            ctx.draw(av, in: avBig)
-            ctx.restoreGState()
-            ctx.saveGState()
-            ctx.setStrokeColor(hexColor("#F59E0B"))
-            ctx.setLineWidth(4.0)
-            ctx.strokeEllipse(in: avBig)
-            ctx.restoreGState()
+    // 4. Rapid Pop-In Conversational Spoken Subtitles (y = 220..340)
+    var activeSub: SubtitleSpec? = nil
+    for sub in job.subtitles {
+        if progress >= sub.start && progress <= sub.end {
+            activeSub = sub
+            break
         }
+    }
+    if activeSub == nil {
+        activeSub = job.subtitles.last
+    }
 
-        drawText(
+    if let sub = activeSub {
+        let subSpan = max(0.01, sub.end - sub.start)
+        let subLocal = max(0.0, min(1.0, (progress - sub.start) / subSpan))
+        // Subtle pop-in bounce on the first 12% of each spoken phrase
+        let popOffset: CGFloat = subLocal < 0.12 ? CGFloat((1.0 - subLocal / 0.12) * -6.0) : 0.0
+
+        let textColor = sub.highlight
+            ? NSColor(calibratedRed: 0.99, green: 0.88, blue: 0.28, alpha: 1.0) // #fde047 warm yellow
+            : NSColor.white
+
+        measureAndDrawText(
             ctx,
-            text: job.product_title,
-            rect: CGRect(x: 68, y: 780, width: width - 136, height: 64),
+            text: sub.text,
+            centerX: width * 0.5,
+            centerY: 268 + popOffset,
+            maxWidth: 580,
             fontName: "Thonburi-Bold",
             fontSize: 26,
-            color: NSColor.white,
-            alignment: .center
-        )
-        drawText(
-            ctx,
-            text: "คัดของเจ๋ง • รีวิวไอเทมรอดตาย • ปักตะกร้าพร้อมส่ง",
-            rect: CGRect(x: 68, y: 734, width: width - 136, height: 36),
-            fontName: "Thonburi",
-            fontSize: 19,
-            color: NSColor(calibratedRed: 0.98, green: 0.82, blue: 0.35, alpha: 1.0),
-            alignment: .center
-        )
-
-        let btnRect = CGRect(x: 76, y: 590, width: width - 152, height: 84)
-        drawRoundedRect(
-            ctx,
-            rect: btnRect,
-            radius: 42,
-            fill: hexColor("#10B981", alpha: 0.96),
-            stroke: hexColor("#A7F3D0", alpha: 1.0),
-            lineWidth: 2.5
-        )
-        drawText(
-            ctx,
-            text: "🛒 พิกัดสินค้าที่ลิงก์หน้าโปรไฟล์ ⬇️",
-            rect: CGRect(x: 86, y: 612, width: width - 172, height: 42),
-            fontName: "Thonburi-Bold",
-            fontSize: 25,
-            color: NSColor.white,
-            alignment: .center
+            textColor: textColor,
+            pillFill: CGColor(srgbRed: 0.06, green: 0.09, blue: 0.16, alpha: 0.82),
+            pillStroke: CGColor(srgbRed: 1.0, green: 1.0, blue: 1.0, alpha: 0.20),
+            padX: 26,
+            padY: 15,
+            cornerRadius: 16,
+            addShadow: true
         )
     }
-
-    // 5. Kinetic Thai Subtitles Card (Lower Third y = 110..360)
-    let activeCut = job.cuts[min(cutIdx, job.cuts.count - 1)]
-    let subCard = CGRect(x: 28, y: 112, width: width - 56, height: 235)
-    drawRoundedRect(
-        ctx,
-        rect: subCard,
-        radius: 24,
-        fill: hexColor("#0A0E17", alpha: 0.90),
-        stroke: hexColor(activeCut.accent, alpha: 0.95),
-        lineWidth: 3.5
-    )
-
-    // Segment Tag Pill inside top of subtitle card
-    let tagPill = CGRect(x: 48, y: 288, width: width - 96, height: 42)
-    drawRoundedRect(
-        ctx,
-        rect: tagPill,
-        radius: 14,
-        fill: hexColor(activeCut.accent, alpha: 0.24),
-        stroke: hexColor(activeCut.accent, alpha: 0.85),
-        lineWidth: 1.5
-    )
-    drawText(
-        ctx,
-        text: activeCut.tag,
-        rect: CGRect(x: 62, y: 294, width: width - 124, height: 30),
-        fontName: "Thonburi-Bold",
-        fontSize: 19,
-        color: NSColor(calibratedRed: 1.0, green: 0.92, blue: 0.55, alpha: 1.0),
-        alignment: .left
-    )
-
-    // Main Thai Caption Lines
-    drawText(
-        ctx,
-        text: activeCut.caption,
-        rect: CGRect(x: 48, y: 132, width: width - 96, height: 144),
-        fontName: "Thonburi-Bold",
-        fontSize: 28,
-        color: NSColor.white,
-        alignment: .left
-    )
-
-    // Footer watermark bar above progress bar
-    drawText(
-        ctx,
-        text: "🎬 หาทำไปเรื่อย | @thedailyfindz • YouTube / IG / FB / TikTok",
-        rect: CGRect(x: 36, y: 42, width: width - 72, height: 32),
-        fontName: "Thonburi-Bold",
-        fontSize: 17,
-        color: NSColor(calibratedRed: 0.82, green: 0.88, blue: 0.96, alpha: 0.92),
-        alignment: .center
-    )
-
-    // 6. Bottom TikTok/Reels Neon Progress Bar (y = 0..10)
-    ctx.setFillColor(hexColor("#1E293B", alpha: 0.85))
-    ctx.fill(CGRect(x: 0, y: 0, width: width, height: 10))
-    ctx.setFillColor(hexColor(activeCut.accent, alpha: 1.0))
-    ctx.fill(CGRect(x: 0, y: 0, width: width * CGFloat(progress), height: 10))
 }
 
 func renderSilentVideo(job: EpisodeJob, tempVideoURL: URL) throws {
@@ -709,7 +652,7 @@ func renderSilentVideo(job: EpisodeJob, tempVideoURL: URL) throws {
         AVVideoWidthKey: width,
         AVVideoHeightKey: height,
         AVVideoCompressionPropertiesKey: [
-            AVVideoAverageBitRateKey: 2_800_000,
+            AVVideoAverageBitRateKey: 3_000_000,
             AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel
         ]
     ]
@@ -728,12 +671,16 @@ func renderSilentVideo(job: EpisodeJob, tempVideoURL: URL) throws {
     writer.startWriting()
     writer.startSession(atSourceTime: .zero)
 
-    let sceneImg = loadCGImage(job.scene_image)
-    let avatarImg = loadCGImage(job.avatar_image)
+    var shotImages: [String: CGImage] = [:]
+    for s in job.shots {
+        if shotImages[s.image] == nil, let cg = loadCGImage(s.image) {
+            shotImages[s.image] = cg
+        }
+    }
 
     let fps: Int32 = 30
     let totalFrames = Int(job.duration * Double(fps))
-    let previewFrameIndex = Int(Double(totalFrames) * 0.60)
+    let previewFrameIndex = Int(Double(totalFrames) * job.preview_progress)
     var savedPreview = false
     let colorSpace = CGColorSpaceCreateDeviceRGB()
     let bitmapInfo = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
@@ -771,8 +718,7 @@ func renderSilentVideo(job: EpisodeJob, tempVideoURL: URL) throws {
                         t: t,
                         duration: job.duration,
                         job: job,
-                        sceneImg: sceneImg,
-                        avatarImg: avatarImg
+                        shotImages: shotImages
                     )
                     if !savedPreview && frameIdx >= previewFrameIndex {
                         if let cgSnap = ctx.makeImage() {
@@ -839,7 +785,7 @@ let data = try Data(contentsOf: jsonURL)
 let jobs = try JSONDecoder().decode([EpisodeJob].self, from: data)
 
 for job in jobs {
-    print("🎬 [Swift] Rendering 9:16 H.264 video for \(job.id) (\(String(format: "%.1f", job.duration))s @ 30fps)...")
+    print("🎬 [Swift] Rendering 9:16 H.264 creator-edit video for \(job.id) (\(String(format: "%.1f", job.duration))s @ 30fps)...")
     let tempVideoURL = URL(fileURLWithPath: job.output_mp4 + ".silent.mp4")
     let audioURL = URL(fileURLWithPath: job.audio_m4a)
     let outURL = URL(fileURLWithPath: job.output_mp4)
@@ -859,21 +805,20 @@ def render_all_episodes():
         tmp_dir = Path(tmp)
         jobs = []
         for ep in EPISODES:
-            print(f"🎙️ [Audio] Synthesizing Thai TTS (Kanya) + 124 BPM synthwave mix for {ep['id']}...")
+            print(f"🎙️ [Audio] Synthesizing conversational Thai TTS (Kanya @ -r {ep.get('speech_rate', 192)}) + warm lo-fi mix for {ep['id']}...")
             m4a_path, duration = synthesize_and_mix_audio(ep, tmp_dir)
             print(f"   -> Audio ready: {m4a_path.name} ({duration:.2f}s)")
             jobs.append({
                 "id": ep["id"],
-                "ep_badge": ep["ep_badge"],
-                "scene_image": ep["scene_image"],
-                "avatar_image": ep["avatar_image"],
+                "preview_progress": ep.get("preview_progress", 0.42),
+                "top_hook_pill": ep.get("top_hook_pill", ""),
+                "top_hook_end": ep.get("top_hook_end", 0.36),
                 "preview_image": ep["preview_image"],
                 "output_mp4": ep["output_mp4"],
                 "audio_m4a": str(m4a_path),
                 "duration": round(duration, 2),
-                "cuts": ep["cuts"],
-                "specs": ep["specs"],
-                "product_title": ep["product_title"],
+                "shots": ep["shots"],
+                "subtitles": ep["subtitles"],
             })
 
         jobs_json_path = tmp_dir / "jobs.json"
@@ -885,7 +830,7 @@ def render_all_episodes():
         mod_cache_dir.mkdir(parents=True, exist_ok=True)
         swift_src_path.write_text(SWIFT_RENDERER_SOURCE, encoding="utf-8")
 
-        print("⚙️ [Swift] Compiling AVFoundation 9:16 video renderer...")
+        print("⚙️ [Swift] Compiling AVFoundation 9:16 human-edit video renderer...")
         subprocess.run(
             [
                 "/usr/bin/swiftc",
@@ -907,7 +852,7 @@ def render_all_episodes():
         )
 
     print("\n" + "=" * 68)
-    print("🚀 VIRAL 9:16 REELS/TIKTOK RENDER SUMMARY")
+    print("🚀 VIRAL 9:16 CREATOR-EDIT RENDER SUMMARY")
     print("=" * 68)
     for ep in EPISODES:
         mp4_p = Path(ep["output_mp4"])

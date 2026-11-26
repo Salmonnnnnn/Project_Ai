@@ -380,6 +380,14 @@
     * Enriched `LAUNCHPAD_DATA["scripts"]` with `video_url`, `poster_url`, and `scene_url` for EP.1, EP.2, and EP.3.
   - `tests/test_social_hub.py`:
     * Added `test_server_media_range_streaming` verifying `206 Partial Content` byte-range streaming and updated `test_stats_includes_brand_kit_and_launchpad_and_audit` to assert `video_url`, `poster_url`, and `scene_url`.
+- Upgraded Viral Video Renderer (`scripts/render_viral_clips.py`) & `engine/social_hub.py` to Human-Crafted Creator Edit Style (5 Handheld B-Roll Shots + Clean CapCut/TikTok Subtitles):
+  - `scripts/render_viral_clips.py`:
+    * Replaced single AI image + green computer HUD overlays for `EP.1` with 5 real handheld B-roll shots (`ep01_shot1_blackout.jpg`, `ep01_shot2_balcony.jpg`, `ep01_shot3_crank.jpg`, `ep01_shot4_charge.jpg`, `ep01_shot5_beam.jpg`) featuring subtle natural handheld drift/scale (`1.02 -> 1.08`).
+    * Removed all robotic HUD boxes, terminal frames, and top dashboard header bars; added authentic CapCut-style white top hook pill (`0% - 36%`), subtle `@thedailyfindz.ai` watermark, and 9 rapid pop-in conversational subtitle pills (`rgba(15, 23, 42, 0.82)` with warm `#fde047` highlight lines).
+    * Updated Thai voiceover narration (`Kanya` @ `-r 192`) with natural comma breathing pauses and replaced loud siren SFX with a subtle ~10% warm lo-fi ambient chord pulse + soft camera shutter cut clicks.
+  - `engine/social_hub.py`:
+    * Updated `LAUNCHPAD_DATA["scripts"][0]` with the natural conversational script, `human_caption`, and 5-shot storyboard metadata (`shots`).
+
 
 
 

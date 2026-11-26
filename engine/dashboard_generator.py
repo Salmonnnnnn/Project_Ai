@@ -3149,7 +3149,10 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                 <span class="pill" style="background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);padding:4px 10px">🎵 TikTok: <span id="hqSocialPill_tiktok">🟢 Hatum Pai (@thedailyfindz.ai)</span></span>
             </div>
         </div>
-        <button class="cozy-btn" onclick="switchPage('page-meme-studio')" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.8rem;white-space:nowrap">🚀 เปิดศูนย์ควบคุม Social Hub & ชุดตกแต่งโปรไฟล์ครบวงจร ↗</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button class="cozy-btn" onclick="openEp1QcStudio()" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.8rem;white-space:nowrap">🔍 ตรวจเช็คงานคลิป EP.1 (5 มุมกล้องคนทำจริง • ยังไม่โพสต์) ↗</button>
+            <button class="cozy-btn" onclick="switchPage('page-meme-studio')" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.8rem;white-space:nowrap">🚀 เปิดศูนย์ควบคุม Social Hub & ชุดตกแต่งโปรไฟล์ครบวงจร ↗</button>
+        </div>
     </div>
 
     <!-- ================================================================== -->
@@ -3583,6 +3586,110 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
             </div>
         </div>
 
+        <!-- 1.4 🔍 ห้องตรวจงานคลิป EP.1 ก่อนลงจริง (Human-Crafted QC Studio — ตัดสลับ 5 มุมกล้องคนถ่ายจริง) (#ep1HumanQcStudio) -->
+        <div id="ep1HumanQcStudio" style="background:linear-gradient(145deg,rgba(245,158,11,0.08),var(--bg-sub));border:2px solid #f59e0b;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(245,158,11,0.12)">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;border-bottom:1px solid var(--border-soft);padding-bottom:12px">
+                <div>
+                    <strong style="color:var(--text-main);font-size:1.05rem;display:flex;align-items:center;gap:8px">
+                        🔍 ห้องตรวจงานคลิป EP.1 ก่อนลงจริง (Human-Crafted Edition • ตัดสลับ 5 มุมกล้องคนถ่ายจริง)
+                    </strong>
+                    <div style="font-size:0.77rem;color:var(--text-sub);margin-top:3px">
+                        ตรวจสอบคุณภาพวิดีโอ 5 ฉากถ่ายจริง ซับไตเติ้ลสไตล์คนตัดต่อ และแก้ไขแคปชั่นภาษาคนเล่าให้เพื่อนฟังได้ตามใจชอบก่อนส่งเข้าฟอร์มโพสต์
+                    </div>
+                </div>
+                <span class="pill" style="background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;font-weight:900;font-size:0.76rem;padding:5px 12px">
+                    🛑 สถานะ: รอคุณตรวจเช็คงาน (ระบบจะไม่โพสต์อัตโนมัติจนกว่าคุณจะกดอนุมัติ)
+                </span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:minmax(260px, 310px) 1fr;gap:18px;align-items:start">
+                <!-- Left Column: Large 9:16 Video Inspection Player -->
+                <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px;text-align:center">
+                    <video id="ep1QcVideoPlayer" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg?v=human5" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?v=human5" style="width:100%;max-width:290px;aspect-ratio:9/16;border-radius:14px;background:#000;border:2px solid #f59e0b;display:block;margin:0 auto;box-shadow:0 10px 25px rgba(0,0,0,0.35)"></video>
+                    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px">
+                        <button type="button" class="cozy-btn gold" onclick="playEp1QcFromStart()" style="font-size:0.76rem;font-weight:800;padding:6px 12px">▶️ เล่นตั้งแต่ต้น</button>
+                        <a href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download="ep01_zombie_3am_solar_flashlight.mp4" class="cozy-btn" style="text-decoration:none;font-size:0.76rem;font-weight:800;padding:6px 12px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main)">⬇️ ดาวน์โหลดไฟล์ EP.1 (.MP4)</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: 5-Shot Storyboard Inspector & Human Copywriting -->
+                <div style="display:flex;flex-direction:column;gap:12px">
+                    <!-- Section 1: 5-Shot Storyboard Strip -->
+                    <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px">
+                        <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:8px">
+                            🎞️ ตรวจเช็คฟุตเทจทั้ง 5 มุมกล้อง (คลิกที่รูปเพื่อข้ามไปดูวินาทีนั้นในคลิป)
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px">
+                            <!-- Shot 1 -->
+                            <div onclick="seekEp1QcVideo(0.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 1 (0:00)">
+                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 1 (0:00 - 0:05)</div>
+                                <img src="/media/branding/ep01_shot1_blackout.jpg" alt="Shot 1" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
+                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">POV ไฟดับตอนตี 3 แบตมือถือเหลือ 2%</div>
+                            </div>
+                            <!-- Shot 2 -->
+                            <div onclick="seekEp1QcVideo(5.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 2 (0:05)">
+                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 2 (0:05 - 0:10)</div>
+                                <img src="/media/branding/ep01_shot2_balcony.jpg" alt="Shot 2" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
+                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">วิวคอนโดไฟดับทั้งตึก &amp; วิทยุฉุกเฉินบนโต๊ะ</div>
+                            </div>
+                            <!-- Shot 3 -->
+                            <div onclick="seekEp1QcVideo(11.0)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 3 (0:11)">
+                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 3 (0:10 - 0:16)</div>
+                                <img src="/media/branding/ep01_shot3_crank.jpg" alt="Shot 3" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
+                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">มือคนจริงหมุนก้านปั่นไฟ Dynamo ไฟเขียวติด</div>
+                            </div>
+                            <!-- Shot 4 -->
+                            <div onclick="seekEp1QcVideo(17.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 4 (0:17)">
+                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 4 (0:16 - 0:22)</div>
+                                <img src="/media/branding/ep01_shot4_charge.jpg" alt="Shot 4" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
+                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">เสียบสาย USB ชาร์จมือถือไฟเข้าจริง 42%</div>
+                            </div>
+                            <!-- Shot 5 -->
+                            <div onclick="seekEp1QcVideo(23.5)" style="cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:8px;padding:6px;transition:transform 0.12s" title="คลิกเพื่อดู Shot 5 (0:23)">
+                                <div style="font-size:0.7rem;font-weight:800;color:#f59e0b;margin-bottom:4px">Shot 5 (0:22 - 0:28)</div>
+                                <img src="/media/branding/ep01_shot5_beam.jpg" alt="Shot 5" style="width:100%;height:95px;object-fit:cover;border-radius:6px;background:#0f172a;display:block;margin-bottom:4px">
+                                <div style="font-size:0.7rem;font-weight:700;color:var(--text-main);line-height:1.35">ถือส่องไฟฉาย LED ทะลุทางเดินมืดสนิท</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Human-Crafted vs AI Checklist -->
+                    <div style="background:var(--bg-card);border:1px solid var(--border-col);border-left:4px solid #10b981;border-radius:12px;padding:12px">
+                        <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:6px">
+                            🛠️ สิ่งที่ปรับแก้ให้เหมือนคนตั้งใจทำจริง (Human-Crafted vs AI)
+                        </div>
+                        <div style="font-size:0.76rem;color:var(--text-main);line-height:1.6">
+                            <div>✅ ตัดสลับ 5 มุมกล้องถ่ายจริง (Handheld B-Roll) เปลี่ยนฉากทุก 4-5 วินาที ไม่ใช่ภาพเดียวนิ่งๆ</div>
+                            <div>✅ เอาป้ายกรอบเขียว HUD หุ่นยนต์ออกทั้งหมด ใช้ซับไตเติ้ลสไตล์คนตัดใน CapCut ขึ้นทีละประโยคสั้นๆ (9 ประโยค)</div>
+                            <div>✅ บทพูดและแคปชั่นภาษาคนเล่าให้เพื่อนฟัง ตัดเสียงไซเรนดังหนวกหูออก</div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Editable Human Copywriting -->
+                    <div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px">
+                        <div style="font-size:0.84rem;font-weight:900;color:var(--text-main);margin-bottom:8px">
+                            ✍️ แคปชั่นสไตล์คนเขียนจริง (แก้ไขปรับคำได้ตามใจชอบก่อนส่งเข้าฟอร์มโพสต์)
+                        </div>
+                        <div style="margin-bottom:8px">
+                            <label for="ep1QcTitleInput" style="font-size:0.75rem;font-weight:800;color:var(--text-sub);display:block;margin-bottom:3px">หัวข้อคลิป (Title):</label>
+                            <input type="text" id="ep1QcTitleInput" class="input-clean" value="ไฟดับทั้งตึกตอนตี 3 แบตมือถือเหลือ 2%... มีตัวนี้รอด 🔦" style="width:100%;background:var(--bg-sub);color:var(--text-main);border:1px solid var(--border-col);padding:7px 10px;border-radius:8px;font-size:0.82rem;font-weight:700">
+                        </div>
+                        <div style="margin-bottom:10px">
+                            <label for="ep1QcCaptionInput" style="font-size:0.75rem;font-weight:800;color:var(--text-sub);display:block;margin-bottom:3px">แคปชั่น &amp; แฮชแท็ก (Caption):</label>
+                            <textarea id="ep1QcCaptionInput" rows="4" class="input-clean" style="width:100%;background:var(--bg-sub);color:var(--text-main);border:1px solid var(--border-col);padding:8px 10px;border-radius:8px;font-size:0.79rem;line-height:1.5">เคยคิดเล่นๆ มั้ย ถ้าคืนนี้ไฟดับทั้งตึกตอนตี 3 แล้วแบตมือถือเหลือ 2% จะทำยังไง... 🔦
+ไปเจอตัวนี้มาจาก Amazon เป็นวิทยุฉุกเฉินที่มีก้านหมุนปั่นไฟในตัว + แผงโซลาร์เซลล์ คือไม่ต้องง้อปลั๊กไฟเลย หมุนปั่นไฟเสียบชาร์จมือถือได้จริง แถมไฟฉายสว่างมาก มีติดห้องหรือติดรถไว้อุ่นใจกว่าเยอะ
+ใครอยากได้พิกัดตัวเดียวกับในคลิป แปะไว้ให้ที่ลิงก์หน้าโปรไฟล์แล้วนะ 👇
+#หาทำไปเรื่อย #ของใช้ในบ้าน #ไฟดับ #ไอเทมเด็ด #รีวิวของใช้ #เอาชีวิตรอด</textarea>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button type="button" class="cozy-btn" onclick="copyEp1HumanCaption()" style="font-size:0.78rem;font-weight:800;padding:8px 14px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main)">📋 คัดลอกแคปชั่นสไตล์คนเขียนจริง</button>
+                            <button type="button" class="cozy-btn green" onclick="approveEp1ToPostForm()" style="flex:1;font-size:0.8rem;font-weight:900;padding:8px 16px">✅ ตรวจผ่านแล้ว ➔ ส่งคลิป EP.1 และแคปชั่นนี้เข้าฟอร์มเตรียมโพสต์</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- 1.5 🎨 ชุดตกแต่งโปรไฟล์ & รูปปกพร้อมดาวน์โหลด + ช่องต่ออายุ Token บนหน้าเว็บ (#socialBrandKitSection) -->
         <div id="socialBrandKitSection" style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px;margin-bottom:16px">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
@@ -3702,7 +3809,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                 <div style="background:var(--bg-card);border:1px solid var(--border-col);border-top:4px solid #ef4444;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
                     <div>
                         <div style="background:#0f172a;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #334155;display:flex;flex-direction:column;align-items:center">
-                            <video id="launchpadVideo_0" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
+                            <video id="launchpadVideo_0" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg?v=human5" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?v=human5" style="width:100%;max-width:240px;aspect-ratio:9/16;background:#000;display:block;margin:0 auto"></video>
                             <div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1e293b;font-size:0.72rem;color:#e2e8f0">
                                 <span>🎬 9:16 Reels/TikTok • เสียงพากย์ไทย + ซับเด้ง</span>
                                 <a href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download="ep01_zombie_3am_solar_flashlight.mp4" style="color:#38bdf8;font-weight:700;text-decoration:none">⬇️ ดาวน์โหลด .MP4</a>
@@ -3897,7 +4004,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                         <div style="font-size:0.73rem;font-weight:800;color:var(--text-main);margin-bottom:6px">
                             👀 พรีวิวคลิปวิดีโอจริงที่จะโพสต์<br><span style="font-size:0.68rem;font-weight:600;color:var(--text-sub)">(กด Play เพื่อตรวจเช็คภาพและเสียงพากย์ก่อนโพสต์)</span>
                         </div>
-                        <video id="socialOutboxVideoPlayer" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4" style="width:100%;max-width:220px;aspect-ratio:9/16;border-radius:10px;background:#000;border:2px solid #10b981;display:block;margin:0 auto"></video>
+                        <video id="socialOutboxVideoPlayer" controls playsinline preload="metadata" poster="/media/branding/ep01_preview_frame.jpg?v=human5" src="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?v=human5" style="width:100%;max-width:220px;aspect-ratio:9/16;border-radius:10px;background:#000;border:2px solid #10b981;display:block;margin:0 auto"></video>
                         <div style="margin-top:6px">
                             <a id="socialOutboxDownloadLink" href="/media/outbox/ep01_zombie_3am_solar_flashlight.mp4?download=1" download style="font-size:0.73rem;font-weight:800;color:#0284c7;text-decoration:none">⬇️ ดาวน์โหลดไฟล์วิดีโอนี้ (.MP4)</a>
                         </div>
@@ -13327,11 +13434,13 @@ function updateSocialOutboxVideoPreview() {{
     const player = document.getElementById('socialOutboxVideoPlayer');
     const dlLink = document.getElementById('socialOutboxDownloadLink');
     const val = (sel && sel.value) ? sel.value : 'media/outbox/ep01_zombie_3am_solar_flashlight.mp4';
-    const url = '/' + val.replace(/^\\/+/, '');
+    const rawUrl = '/' + val.replace(/^\\/+/, '');
+    const isEp1 = rawUrl.includes('ep01');
+    const url = isEp1 ? (rawUrl + '?v=human5') : rawUrl;
 
-    let posterUrl = '/media/branding/ep01_preview_frame.jpg';
-    if (url.includes('ep02')) posterUrl = '/media/branding/ep02_preview_frame.jpg';
-    else if (url.includes('ep03')) posterUrl = '/media/branding/ep03_preview_frame.jpg';
+    let posterUrl = '/media/branding/ep01_preview_frame.jpg?v=human5';
+    if (rawUrl.includes('ep02')) posterUrl = '/media/branding/ep02_preview_frame.jpg';
+    else if (rawUrl.includes('ep03')) posterUrl = '/media/branding/ep03_preview_frame.jpg';
 
     if (player) {{
         player.poster = posterUrl;
@@ -13341,7 +13450,102 @@ function updateSocialOutboxVideoPreview() {{
         }}
     }}
     if (dlLink) {{
-        dlLink.href = url + '?download=1';
+        dlLink.href = rawUrl + '?download=1';
+    }}
+}}
+
+function openEp1QcStudio() {{
+    switchPage('page-meme-studio');
+    setTimeout(() => {{
+        const el = document.getElementById('ep1HumanQcStudio');
+        if (el) {{
+            el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+            el.style.boxShadow = '0 0 0 4px rgba(245,158,11,0.55), 0 12px 30px rgba(245,158,11,0.25)';
+            setTimeout(() => {{
+                el.style.boxShadow = '0 8px 24px rgba(245,158,11,0.12)';
+            }}, 2200);
+        }}
+    }}, 150);
+}}
+
+function playEp1QcFromStart() {{
+    const v = document.getElementById('ep1QcVideoPlayer');
+    if (v) {{
+        v.currentTime = 0;
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {{}});
+    }}
+}}
+
+function seekEp1QcVideo(sec) {{
+    const v = document.getElementById('ep1QcVideoPlayer');
+    if (v) {{
+        v.currentTime = Number(sec) || 0;
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {{}});
+    }}
+}}
+
+function copyEp1HumanCaption() {{
+    const titleEl = document.getElementById('ep1QcTitleInput');
+    const capEl = document.getElementById('ep1QcCaptionInput');
+    const titleTxt = titleEl ? titleEl.value.trim() : '';
+    const capTxt = capEl ? capEl.value.trim() : '';
+    const full = titleTxt ? (titleTxt + '\\n\\n' + capTxt) : capTxt;
+    if (navigator.clipboard) {{
+        navigator.clipboard.writeText(full).then(() => {{
+            if (typeof showGlobalToast === 'function') showGlobalToast('📋 คัดลอกหัวข้อ + แคปชั่นสไตล์คนเขียนจริงเรียบร้อยแล้ว!');
+            else alert('📋 คัดลอกหัวข้อ + แคปชั่นสไตล์คนเขียนจริงเรียบร้อยแล้ว!');
+        }}).catch(() => alert(full));
+    }} else {{
+        alert(full);
+    }}
+}}
+
+function approveEp1ToPostForm() {{
+    const titleEl = document.getElementById('ep1QcTitleInput');
+    const capEl = document.getElementById('ep1QcCaptionInput');
+    const videoSelect = document.getElementById('socialHubVideoSelect');
+    const postTitleInput = document.getElementById('socialHubTitleInput');
+    const postDescInput = document.getElementById('socialHubDescInput');
+    const charCount = document.getElementById('socialHubTitleCharCount');
+
+    const ep1File = 'ep01_zombie_3am_solar_flashlight.mp4';
+    if (videoSelect) {{
+        let matched = false;
+        for (let i = 0; i < videoSelect.options.length; i++) {{
+            const opt = videoSelect.options[i];
+            if (opt.value.endsWith(ep1File) || opt.textContent.includes(ep1File)) {{
+                videoSelect.selectedIndex = i;
+                matched = true;
+                break;
+            }}
+        }}
+        if (!matched) {{
+            const newOpt = document.createElement('option');
+            newOpt.value = 'media/outbox/' + ep1File;
+            newOpt.textContent = `${{ep1File}} (Human-Crafted 5-Shot QC)`;
+            videoSelect.appendChild(newOpt);
+            videoSelect.value = newOpt.value;
+        }}
+    }}
+
+    if (postTitleInput && titleEl) {{
+        postTitleInput.value = titleEl.value.trim().substring(0, 100);
+        if (charCount) charCount.textContent = String(postTitleInput.value.length);
+    }}
+    if (postDescInput && capEl) {{
+        postDescInput.value = capEl.value.trim();
+    }}
+
+    updateSocialOutboxVideoPreview();
+
+    if (postTitleInput) {{
+        postTitleInput.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+        postTitleInput.focus();
+    }}
+    if (typeof showGlobalToast === 'function') {{
+        showGlobalToast('✅ อนุมัติคลิป EP.1 (5 มุมกล้องคนทำจริง) & ดึงแคปชั่นเข้าฟอร์มเตรียมโพสต์เรียบร้อย!');
     }}
 }}
 

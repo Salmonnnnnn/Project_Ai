@@ -793,7 +793,9 @@ def test_stats_includes_brand_kit_and_launchpad_and_audit(temp_project):
     assert lp["scripts"][0]["ep"] == "EP.1"
     assert lp["scripts"][0]["video_url"] == "/media/outbox/ep01_zombie_3am_solar_flashlight.mp4"
     assert lp["scripts"][0]["poster_url"] == "/media/branding/ep01_preview_frame.jpg"
-    assert lp["scripts"][0]["scene_url"] == "/media/branding/ep01_scene.jpg"
+    assert lp["scripts"][0]["scene_url"] == "/media/branding/ep01_shot3_crank.jpg"
+    assert len(lp["scripts"][0]["shots"]) == 5
+    assert "human_caption" in lp["scripts"][0]
     assert len(lp["affiliate_basket"]) == 5
 
     for p in PLATFORMS:
