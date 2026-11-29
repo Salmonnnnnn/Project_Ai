@@ -8,13 +8,19 @@
   <!-- SEO & Social Meta Tags -->
   <meta name="description" content="Curated Amazon Finds for Small Apartments & Cozy Spaces. Rental-friendly upgrades under $50.">
   <meta name="theme-color" content="#FBF9F5">
+
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Affordable Aesthetic Living — Beautiful things that actually make life better.">
   <meta property="og:description" content="Curated Amazon Finds for Small Apartments & Cozy Spaces. Rental-friendly upgrades under $50.">
-  <meta property="og:image" content="/media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg">
+  <meta property="og:image" content="media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg">
+  <meta property="og:image:alt" content="Affordable Aesthetic Living — Candle Warmer Lamp in Cozy Bedroom">
+
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Affordable Aesthetic Living">
+  <meta name="twitter:title" content="Affordable Aesthetic Living — Beautiful things that actually make life better.">
   <meta name="twitter:description" content="Rental-friendly upgrades under $50. Curated Amazon Finds for small apartments.">
+  <meta name="twitter:image" content="media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg">
 
   <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,6 +184,43 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
+    }
+
+    /* Hero Action Buttons */
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn-share-showcase {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      color: var(--text-main);
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-share-showcase:hover {
+      background: #F4EFEA;
+      border-color: var(--brand-taupe);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--brand-taupe-dark);
+    }
+    .btn-share-showcase:active {
+      transform: translateY(0);
+    }
+    .btn-share-showcase .share-icon {
+      font-size: 0.95rem;
     }
 
     /* Controls & Category Filter Bar */
@@ -654,6 +697,20 @@
       <div class="trust-pill">🛡️ Deposit-Saving Hacks</div>
       <div class="trust-pill">🏷️ Budget Friendly &lt; $50</div>
     </div>
+
+    <!-- Share Showcase Action -->
+    <div class="hero-actions">
+      <button 
+        type="button" 
+        class="btn-share-showcase" 
+        id="btnShareShowcase" 
+        onclick="shareShowcase()" 
+        title="Share this showcase link"
+      >
+        <span class="share-icon">🔗</span>
+        <span>Share Showcase / Copy Link</span>
+      </button>
+    </div>
   </header>
 
   <!-- 3. Category Filter & Search Bar (Sticky) -->
@@ -727,7 +784,7 @@
         categories: ["Bathroom", "Small Apartment"],
         tag: "#RentalFriendly",
         viralStat: "⭐ 4.7 • 35k+ Reviews",
-        image: "/media/affordable_aesthetic/pins/pin_01_rental_bathroom.jpg",
+        image: "media/affordable_aesthetic/pins/pin_01_rental_bathroom.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Holds up to 40 lbs with damage-free waterproof adhesive. Zero drilling into rental tiles, peels off clean with a hairdryer on move-out day.",
         amazonUrl: "https://www.amazon.com/dp/B0BLSCY6PR"
@@ -742,7 +799,7 @@
         categories: ["Bedroom Glow", "Small Apartment"],
         tag: "#CozyVibes",
         viralStat: "⭐ 4.8 • Viral TikTok",
-        image: "/media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg",
+        image: "media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Zero open flames or smoke to trigger apartment alarms. Melts wax evenly to double the lifespan of expensive candles while casting a warm amber glow.",
         amazonUrl: "https://www.amazon.com/dp/B0BRSJJW7J"
@@ -757,7 +814,7 @@
         categories: ["Desk & WFH", "Bedroom Glow"],
         tag: "#DeskAesthetic",
         viralStat: "⭐ 4.6 • ASMR Favorite",
-        image: "/media/affordable_aesthetic/pins/pin_03_desk_rain_cloud.jpg",
+        image: "media/affordable_aesthetic/pins/pin_03_desk_rain_cloud.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1517495306684-24558509b762?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Gentle rain dripping sounds act as natural white noise for deep focus or sleep, while keeping dry AC room air comfortably humidified.",
         amazonUrl: "https://www.amazon.com/dp/B0C1S3QLND"
@@ -772,7 +829,7 @@
         categories: ["Bathroom", "Problem Solvers"],
         tag: "#CleanTok",
         viralStat: "⭐ 4.6 • 18k+ Sold",
-        image: "/media/affordable_aesthetic/pins/pin_04_spin_scrubber.jpg",
+        image: "media/affordable_aesthetic/pins/pin_04_spin_scrubber.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Save your back and your rental deposit: cleans discolored shower grout and tub grime in 5 minutes without kneeling on cold tile floors.",
         amazonUrl: "https://www.amazon.com/dp/B09W2QLLM3"
@@ -787,7 +844,7 @@
         categories: ["Problem Solvers"],
         tag: "#DepositSaver",
         viralStat: "⭐ 4.5 • 150k+ Reviews",
-        image: "/media/affordable_aesthetic/pins/pin_05_the_pink_stuff.jpg",
+        image: "media/affordable_aesthetic/pins/pin_05_the_pink_stuff.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=800&q=80",
         whyEssential: "The ultimate rental inspection lifesaver. Gently erases mysterious wall scuffs, stovetop burn marks, and hard water spots without harsh toxic smells.",
         amazonUrl: "https://www.amazon.com/dp/B0DU5SRIY"
@@ -802,7 +859,7 @@
         categories: ["Desk & WFH", "Small Apartment"],
         tag: "#WFHEssential",
         viralStat: "⭐ 4.5 • 22k+ Reviews",
-        image: "/media/affordable_aesthetic/pins/pin_06_desktop_vacuum.jpg",
+        image: "media/affordable_aesthetic/pins/pin_06_desktop_vacuum.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Takes up zero desk real estate in tiny apartment study nooks. Sucks up keyboard crumbs, eraser shavings, and cat hair in seconds.",
         amazonUrl: "https://www.amazon.com/dp/B07PWV84GP"
@@ -817,7 +874,7 @@
         categories: ["Small Apartment", "Problem Solvers"],
         tag: "#GlassSkin",
         viralStat: "⭐ 4.7 • 80k+ Reviews",
-        image: "/media/affordable_aesthetic/pins/pin_07_cosrx_essence.jpg",
+        image: "media/affordable_aesthetic/pins/pin_07_cosrx_essence.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Declutters cramped apartment vanity mirrors: one potent multi-tasking bottle replaces 3 heavy toners and moisturizers for glowy, hydrated skin.",
         amazonUrl: "https://www.amazon.com/dp/B00PBX3L7K"
@@ -832,7 +889,7 @@
         categories: ["Problem Solvers", "Small Apartment"],
         tag: "#ResetRoutine",
         viralStat: "⭐ 4.7 • Amazon Choice",
-        image: "/media/affordable_aesthetic/pins/pin_08_fabric_shaver.jpg",
+        image: "media/affordable_aesthetic/pins/pin_08_fabric_shaver.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Revives thrifted apartment furniture, pill-covered sofa cushions, and cozy winter throws to look brand-new without buying replacements.",
         amazonUrl: "https://www.amazon.com/dp/B0CX7VJ6WD"
@@ -847,7 +904,7 @@
         categories: ["Problem Solvers"],
         tag: "#EverydayCarry",
         viralStat: "⭐ 4.8 • 40k+ Reviews",
-        image: "/media/affordable_aesthetic/pins/pin_09_resqme_safety.jpg",
+        image: "media/affordable_aesthetic/pins/pin_09_resqme_safety.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Lightweight peace of mind: fits directly onto your apartment key ring so you and your loved ones are always protected on rideshares and road trips.",
         amazonUrl: "https://www.amazon.com/dp/B01G6C18EC"
@@ -862,7 +919,7 @@
         categories: ["Problem Solvers"],
         tag: "#ApartmentPrep",
         viralStat: "⭐ 4.8 • 100k+ Reviews",
-        image: "/media/affordable_aesthetic/pins/pin_10_lifestraw_purifier.jpg",
+        image: "media/affordable_aesthetic/pins/pin_10_lifestraw_purifier.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Essential apartment disaster emergency prep: compact enough to store in any kitchen drawer or bug-out backpack without taking up pantry shelf space.",
         amazonUrl: "https://www.amazon.com/dp/B006QF3TW4"
@@ -969,7 +1026,7 @@
               alt="${p.title}" 
               class="card-img" 
               loading="lazy"
-              onerror="this.onerror=null; this.src='${p.fallbackImage}';"
+              onerror="handleImgError(this, '${p.fallbackImage}');"
             >
           </div>
 
@@ -1030,26 +1087,69 @@
       renderProducts();
     });
 
+    // Image fallback handler: prevents looping and safely falls back
+    window.handleImgError = function(img, fallbackUrl) {
+      if (img.dataset.triedFallback) {
+        img.onerror = null;
+        return;
+      }
+      img.dataset.triedFallback = "true";
+      img.src = fallbackUrl;
+    };
+
     // Copy ASIN utility with Toast
     let toastTimer = null;
     window.copyAsin = function(asin, title) {
+      const msg = `📋 Copied ASIN: ${asin} (${title})`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(asin).then(() => {
-          showToast(`📋 Copied ASIN: ${asin} (${title})`);
-        }).catch(() => fallbackCopy(asin));
+          showToast(msg);
+        }).catch(() => fallbackCopy(asin, msg));
       } else {
-        fallbackCopy(asin);
+        fallbackCopy(asin, msg);
       }
     };
 
-    function fallbackCopy(text) {
+    // Share showcase link handler with toast confirmation
+    window.shareShowcase = function() {
+      const shareUrl = window.location.href.split('#')[0];
+      const shareData = {
+        title: "Affordable Aesthetic Living",
+        text: "Curated Amazon Finds for Small Apartments & Cozy Spaces — Rental-friendly upgrades under $50.",
+        url: shareUrl
+      };
+
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        navigator.share(shareData).then(() => {
+          showToast("🔗 Store link shared successfully!");
+        }).catch((err) => {
+          if (err.name !== "AbortError") {
+            copyShareLink(shareUrl);
+          }
+        });
+      } else {
+        copyShareLink(shareUrl);
+      }
+    };
+
+    function copyShareLink(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast("🔗 Store link copied to clipboard!");
+        }).catch(() => fallbackCopy(url, "🔗 Store link copied to clipboard!"));
+      } else {
+        fallbackCopy(url, "🔗 Store link copied to clipboard!");
+      }
+    }
+
+    function fallbackCopy(text, customMsg) {
       const tempInput = document.createElement("input");
       tempInput.value = text;
       document.body.appendChild(tempInput);
       tempInput.select();
       document.execCommand("copy");
       document.body.removeChild(tempInput);
-      showToast(`📋 Copied ASIN: ${text}`);
+      showToast(customMsg || `📋 Copied ASIN: ${text}`);
     }
 
     function showToast(message) {

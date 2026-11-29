@@ -628,6 +628,18 @@
   - Complementary pin lifestyle graphics in `media/affordable_aesthetic/pins/` (`pin_04_spin_scrubber.jpg` to `pin_10_lifestraw_purifier.jpg`) matching 848x1264 dimensions.
 - **Verification Note**: Per `ORCHESTRATION_PROTOCOL.md`, `frontend-ui` did not run `./run_tests.sh`, pytest, linter, or the live server; verification awaits `verification-runner`.
 
+## November 29, 2026 — 100% Self-Contained & Portable Static Site for Free Hosting (`site/`)
+- **Objective**: Make `site/` completely portable and self-contained for free static hosting (GitHub Pages, Cloudflare Pages, Vercel) on root and subpath domains.
+- **Media Asset Bundling (`site/media/affordable_aesthetic/pins/`)**:
+  - Copied all 10 pin lifestyle JPG images (`pin_01_rental_bathroom.jpg` to `pin_10_lifestraw_purifier.jpg`) into `site/media/affordable_aesthetic/pins/`.
+- **Showcase Codebase Upgrades (`site/index.html`)**:
+  - Converted all 10 product dataset image paths from absolute `/media/...` to relative paths `media/affordable_aesthetic/pins/...` so assets resolve seamlessly on subpath URLs (`https://<user>.github.io/<repo>/`) as well as root domains (`https://showcase.domain.com/`).
+  - Upgraded image rendering and error fallback logic with `handleImgError(img, fallbackUrl)` preventing infinite loops and falling back to Unsplash lifestyle imagery gracefully if assets are missing.
+  - Added "Share Showcase / Copy Link" button (`.btn-share-showcase`) in the hero section below trust badges with toast confirmation (`🔗 Store link copied to clipboard!`), supporting native Web Share API (`navigator.share`) with automatic clipboard fallback (`copyShareLink` / `fallbackCopy`).
+  - Added standard Open Graph (`og:image`, `og:image:alt`) and Twitter Card (`twitter:image`, `twitter:card`, `twitter:title`, `twitter:description`) tags with relative/flexible asset paths.
+- **Verification Note**: Per `ORCHESTRATION_PROTOCOL.md`, `frontend-ui` did not run `./run_tests.sh`, pytest, linter, or the live server; verification awaits `verification-runner`.
+
+
 
 
 
