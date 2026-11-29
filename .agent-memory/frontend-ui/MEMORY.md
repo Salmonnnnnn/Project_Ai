@@ -595,6 +595,40 @@
   - Upgraded **Tab 3 (`#socialWsTab_affiliate`)** with `#afAsinInput`, `#afCategorySelect`, `#afWhySellsInput`, `#socialAffiliateSearchInput`, Cards/Table switcher (`#btnAfView_cards`/`#btnAfView_table`, `setSocialAffiliateViewMode`), Category filter pills (`#socialAffiliateCategoryFilterBar`, `filterSocialAffiliateCategory`), `.social-affiliate-cards-grid`, and `#socialAffiliateTableWrap` (`#socialAffiliateTableBody`), displaying ASIN copy chip, Category pill, `why_it_sells`, `🛒 เปิดหน้า Amazon ↗`, `📋 คัดลอกลิงก์`, and `+ แนบเข้าโพสต์`. Added `renderSocialWorkspaceData()` and `loadSocialHubWorkspace()` aliases forwarding to `renderSocialWorkspaceUI()` and `loadSocialWorkspace()`.
 - **Verification Note**: Per `ORCHESTRATION_PROTOCOL.md`, `frontend-ui` did not run `./run_tests.sh`, pytest, linter, or the live server; verification awaits `verification-runner`.
 
+## November 29, 2026 — Standalone Affordable Aesthetic Living Showcase Landing Page (`site/index.html` & `engine/dashboard_generator.py`)
+- **Branch**: `frontend/affordable-aesthetic-store-showcase` (commit `feat(ui): create standalone Affordable Aesthetic Living showcase landing page and link in store studio`).
+- **Showcase Landing Page (`site/index.html`)**:
+  - Implemented standalone, mobile-first responsive showcase landing page for **Affordable Aesthetic Living — Beautiful things that actually make life better.**
+  - **Color Palette & Typography**:
+    * Cream `#FBF9F5`, Warm Oat `#E6DEC8`, Muted Taupe `#8C7A6B`, Deep Charcoal `#2D2825`, White `#FFFFFF`.
+    * Google Fonts: `Playfair Display` (editorial serif headings) + `Plus Jakarta Sans` (clean modern UI sans-serif).
+  - **Hero Header & Bio**:
+    * Eyebrow: `✨ Aesthetic Living • Rental Friendly`
+    * Title: `Affordable Aesthetic Living — Beautiful things that actually make life better.`
+    * Subtitle/Bio: `Curated Amazon Finds for Small Apartments & Cozy Spaces. Rental-friendly upgrades under $50.`
+    * Trust Badges: `✨ Zero Drill & No Damage`, `📦 Amazon Prime 1-2 Day Shipping`, `🛡️ Deposit-Saving Hacks`, `🏷️ Budget Friendly < $50`.
+  - **Compliant FTC Disclosure**:
+    * Top announcement banner with `#AD` badge: `As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.`
+    * Full legal affiliate disclaimer and Amazon Services LLC Associates Program notice in the footer.
+  - **Category Filter Pills**:
+    * `All (10)`, `Small Apartment`, `Bathroom`, `Bedroom Glow`, `Desk & WFH`, `Problem Solvers` with dynamic count badges, horizontal scroll container, and active pill state.
+    * Real-time search filter input with debouncer matching titles, subtitles, ASINs, categories, and rental hooks.
+  - **Curated 10-Product Grid**:
+    * Lifestyle imagery using `/media/affordable_aesthetic/pins/pin_01_rental_bathroom.jpg`, `pin_02_candle_warmer_bedroom.jpg`, `pin_03_desk_rain_cloud.jpg` through `pin_10_lifestraw_purifier.jpg` with graceful Unsplash lifestyle fallback via `onerror`.
+    * Interactive ASIN badge with copy button and toast notification (`📋 Copied ASIN: <ASIN>`).
+    * Dedicated 'Why It's Essential for Rentals' hook box highlighting zero-drill damage prevention, security deposit protection, and apartment space optimization.
+    * 1-Click `View on Amazon ↗` button (`https://www.amazon.com/dp/<ASIN>`) with compliant rel attributes (`nofollow noopener noreferrer`).
+  - **Zero-Backend Standalone Deployability**:
+    * Completely embedded 10-item JSON dataset inside inline JavaScript.
+    * Deployable directly to Cloudflare Pages, Vercel, Netlify, or GitHub Pages with zero server/API dependencies.
+- **Store Studio Link Integration (`engine/dashboard_generator.py`)**:
+  - Added public showcase launch button inside the Store Studio hero banner (`#page-store-studio`):
+    `🌐 เปิดหน้าเว็บสาธารณะ (Public Showcase / Link-in-Bio) ↗` linking directly to `/showcase`.
+- **Media Assets**:
+  - Complementary pin lifestyle graphics in `media/affordable_aesthetic/pins/` (`pin_04_spin_scrubber.jpg` to `pin_10_lifestraw_purifier.jpg`) matching 848x1264 dimensions.
+- **Verification Note**: Per `ORCHESTRATION_PROTOCOL.md`, `frontend-ui` did not run `./run_tests.sh`, pytest, linter, or the live server; verification awaits `verification-runner`.
+
+
 
 
 
