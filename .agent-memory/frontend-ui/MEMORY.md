@@ -47,3 +47,16 @@
     - Footer Amazon Storefront link (`https://www.amazon.com/?tag=salmonfinds02-20`).
     - Pinterest pin links (via product cards directing users to tagged affiliate destination pages).
 - [x] Verified 100% test pass rate via `verification-runner` (11/11 `./run_tests.sh`, 70/70 pytest suite).
+- [x] Pinterest SEO, US Viral Discoverability & Profile Setup Guide (`site/index.html`):
+  - Canonical & OpenGraph & Twitter Meta Tags Enhancement:
+    - Added `<link rel="canonical" href="https://salmonnnnnn.github.io/Project_Ai/">`
+    - Added `<meta property="og:url" content="https://salmonnnnnn.github.io/Project_Ai/">`
+    - Added `<meta property="og:site_name" content="Affordable Aesthetic Living">`
+    - Added `<meta name="p:domain_verify" content="PINTEREST_DOMAIN_VERIFICATION_KEY">` with instructions for claiming domain on Pinterest.
+    - Updated `og:image` and `twitter:image` to absolute canonical URL (`https://salmonnnnnn.github.io/Project_Ai/media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg`).
+  - Schema.org JSON-LD Rich Snippet for Pinterest & Google Rich Pins:
+    - Added structured `@graph` containing `WebSite` (with SearchAction) and `ItemList` indexing all 15 curated items with absolute URLs and canonical pin images.
+  - Pinterest 1-Click Publisher Modal Enhancements:
+    - Added collapsible "📋 Pinterest Profile & Board Setup Guide" banner with 1-click copy buttons for Profile Name (`Affordable Aesthetic Living | Small Apartment Decor & Amazon Finds`), Profile Bio, and 4 core SEO boards.
+    - Added 1-click "📋 Copy Pin" button to each product row in modal for copying preformatted Title, Description, and link if popups are blocked.
+    - Verified clean JS syntax with Node AST parser. Commit `a93a5cf` on branch `frontend/pinterest-seo-and-profile-setup`.
