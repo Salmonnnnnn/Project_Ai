@@ -12,6 +12,7 @@ import time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import parse_qs, unquote
 
 if sys.platform.startswith("win"):
     try:
@@ -405,7 +406,12 @@ class V7RequestHandler(BaseHTTPRequestHandler):
                 elif path == "/api/social/status":
                     self._send_json(hub.status())
                 elif path == "/api/social/workspace":
-                    self._send_json(hub.get_workspace())
+                    query_str = self.path.split("?", 1)[1] if "?" in self.path else ""
+                    qs = parse_qs(query_str)
+                    cat = (qs.get("category") or [""])[0] or None
+                    search_q = (qs.get("q") or qs.get("query") or [""])[0] or None
+                    v_tag = (qs.get("viral_tag") or [""])[0] or None
+                    self._send_json(hub.get_workspace(category=cat, query=search_q, viral_tag=v_tag))
                 elif path == "/api/social/history":
                     self._send_json({"status": "ok", "history": hub.get_post_history(20)})
                 else:
@@ -446,41 +452,63 @@ class V7RequestHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         global LATEST_REPORT
         room, report = ensure_state()
-        length = int(self.headers.get("Content-Length", 0))
-        raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
-        try:
-            body = json.loads(raw)
-        except Exception:
-            body = {}
-
         path = self.path.split("?")[0]
-        if path == "/api/social/workspace":
-            if not isinstance(body, dict):
-                self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
-                return
+        length = int(self.headers.get("Content-Length", 0))
+        raw_bytes = self.rfile.read(length) if length > 0 else b""
+        if path == "/api/social/upload":
+            content_type = (self.headers.get("Content-Type") or "").lower()
             try:
-                res = get_social_hub().save_workspace(body)
-                self._send_json(res)
+                if "application/json" in content_type or raw_bytes.lstrip().startswith(b"{"):
+                    try:
+                        body = json.loads(raw_bytes.decode("utf-8")) if raw_bytes else {}
+                    except Exception:
+                        body = {}
+                    if not isinstance(body, dict):
+                        self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
+                        return
+                    filename = str(body.get("filename") or "").strip()
+                    b64 = str(body.get("data_base64") or "").strip()
+                    if "," in b64 and b64.startswith("data:"):
+                        b64 = b64.split(",", 1)[1]
+                    try:
+                        file_bytes = base64.b64decode(b64, validate=False) if b64 else b""
+                    except Exception:
+                        raise SocialHubValidationError("ข้อมูลไฟล์ base64 ไม่ถูกต้อง")
+                else:
+                    query_str = self.path.split("?", 1)[1] if "?" in self.path else ""
+                    qs = parse_qs(query_str)
+                    raw_fname = (
+                        (qs.get("filename") or [""])[0]
+                        or self.headers.get("X-Filename")
+                        or ""
+                    )
+                    filename = unquote(str(raw_fname)).strip()
+                    file_bytes = raw_bytes
+                res = get_social_hub().save_uploaded_video(filename, file_bytes)
+                uploaded = res.get("uploaded") or {}
+                self._send_json({
+                    **res,
+                    "filename": uploaded.get("name"),
+                    "path": uploaded.get("path"),
+                })
             except SocialHubValidationError as exc:
                 self._send_json({"error": str(exc)}, status=400)
             except Exception as exc:
                 self._send_json({"error": f"social hub error: {type(exc).__name__}"}, status=500)
             return
 
-        if path == "/api/social/upload":
+        raw = raw_bytes.decode("utf-8", errors="replace") if raw_bytes else "{}"
+        try:
+            body = json.loads(raw)
+        except Exception:
+            body = {}
+
+        if path == "/api/social/workspace":
             if not isinstance(body, dict):
                 self._send_json({"error": "JSON body ต้องเป็น object"}, status=400)
                 return
             try:
-                filename = str(body.get("filename") or "").strip()
-                b64 = str(body.get("data_base64") or "").strip()
-                if "," in b64 and b64.startswith("data:"):
-                    b64 = b64.split(",", 1)[1]
-                try:
-                    raw_bytes = base64.b64decode(b64, validate=False) if b64 else b""
-                except Exception:
-                    raise SocialHubValidationError("ข้อมูลไฟล์ base64 ไม่ถูกต้อง")
-                res = get_social_hub().save_uploaded_video(filename, raw_bytes)
+                res = get_social_hub().save_workspace(body)
                 self._send_json(res)
             except SocialHubValidationError as exc:
                 self._send_json({"error": str(exc)}, status=400)

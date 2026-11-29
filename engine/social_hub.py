@@ -1011,17 +1011,106 @@ class SocialHub:
         entries.reverse()
         return entries[: max(1, int(limit or 20))]
 
+    @staticmethod
+    def _normalize_profile_config(pc: dict) -> dict:
+        out = dict(pc or {})
+        link_val = str(out.get("link_in_bio_url") or out.get("link_in_bio") or "").strip()
+        bio_val = str(out.get("standard_bio") or out.get("bio_text") or BRAND_KIT["standard_bio"])
+        out["link_in_bio_url"] = link_val
+        out["link_in_bio"] = link_val
+        out["standard_bio"] = bio_val
+        out["bio_text"] = bio_val
+        return out
+
+    @staticmethod
+    def _normalize_affiliate_product(item: dict, item_id: str | None = None, existing: dict | None = None) -> dict:
+        base = dict(existing or {})
+        src = dict(item or {})
+        resolved_id = str(item_id or src.get("id") or base.get("id") or "").strip()
+        name = str(src.get("name") if src.get("name") is not None else base.get("name") or "").strip()
+        asin = str(src.get("asin") if "asin" in src and src.get("asin") is not None else base.get("asin") or "").strip().upper()
+        platform_default = "Amazon" if (asin or src.get("amazon_url") or base.get("amazon_url")) else "Shopee / Lazada / TikTok Shop"
+        platform = str(src.get("platform") if src.get("platform") is not None else base.get("platform") or platform_default).strip()
+        is_amazon = "amazon" in platform.lower() or bool(asin)
+
+        has_incoming_url = any(k in src and src.get(k) is not None for k in ("amazon_url", "affiliate_url", "url"))
+        if has_incoming_url:
+            primary_url = str(src.get("amazon_url") or src.get("affiliate_url") or src.get("url") or "").strip()
+        else:
+            primary_url = str(base.get("amazon_url") or base.get("affiliate_url") or base.get("url") or "").strip()
+        if not primary_url and asin:
+            primary_url = f"https://www.amazon.com/dp/{asin}"
+
+        affiliate_url = str(src["affiliate_url"]).strip() if ("affiliate_url" in src and src["affiliate_url"] is not None) else primary_url
+        url_val = str(src["url"]).strip() if ("url" in src and src["url"] is not None) else (affiliate_url or primary_url)
+        if "amazon_url" in src and src["amazon_url"] is not None:
+            amazon_url = str(src["amazon_url"]).strip()
+        elif is_amazon or "amazon." in primary_url.lower():
+            amazon_url = primary_url
+        else:
+            amazon_url = str(base.get("amazon_url") or "").strip()
+
+        category_default = "Amazon Finds" if is_amazon else "General"
+        category = str(src.get("category") if "category" in src and src.get("category") is not None else base.get("category") or category_default).strip()
+        commission = str(src.get("commission") if "commission" in src and src.get("commission") is not None else base.get("commission") or ("4% - 10%" if is_amazon else "10% - 15%")).strip()
+        viral_tag = str(src.get("viral_tag") if "viral_tag" in src and src.get("viral_tag") is not None else base.get("viral_tag") or "").strip()
+        why_it_sells = str(src.get("why_it_sells") if "why_it_sells" in src and src.get("why_it_sells") is not None else base.get("why_it_sells") or "").strip()
+        ep = str(src.get("ep") if "ep" in src and src.get("ep") is not None else base.get("ep") or "").strip()
+
+        record = {
+            "id": resolved_id,
+            "name": name,
+            "category": category,
+            "asin": asin,
+            "platform": platform,
+            "amazon_url": amazon_url,
+            "affiliate_url": affiliate_url,
+            "url": url_val,
+            "commission": commission,
+            "viral_tag": viral_tag,
+            "why_it_sells": why_it_sells,
+        }
+        if ep:
+            record["ep"] = ep
+        return record
+
+    @staticmethod
+    def _filter_affiliate_products(products: list, category: str | None = None,
+                                   query: str | None = None, viral_tag: str | None = None) -> list:
+        cat_q = (category or "").strip().lower()
+        text_q = (query or "").strip().lower()
+        tag_q = (viral_tag or "").strip().lower()
+        out = []
+        for p in products:
+            if not isinstance(p, dict):
+                continue
+            if cat_q and cat_q != "all":
+                if cat_q not in str(p.get("category") or "").lower():
+                    continue
+            if tag_q:
+                if tag_q not in str(p.get("viral_tag") or "").lower():
+                    continue
+            if text_q:
+                haystack = " ".join(
+                    str(p.get(k) or "")
+                    for k in ("id", "name", "category", "asin", "platform", "viral_tag", "why_it_sells")
+                ).lower()
+                if text_q not in haystack:
+                    continue
+            out.append(p)
+        return out
+
     def _default_workspace_data(self) -> dict:
         now_iso = _utc_iso()
         return {
-            "profile_config": {
+            "profile_config": self._normalize_profile_config({
                 "youtube_handle": self._env("YOUTUBE_CHANNEL_HANDLE") or DEFAULT_YOUTUBE_HANDLE,
                 "instagram_handle": self._env("INSTAGRAM_HANDLE") or DEFAULT_INSTAGRAM_HANDLE,
                 "facebook_handle": self._env("FACEBOOK_PAGE_HANDLE") or DEFAULT_FACEBOOK_HANDLE,
                 "tiktok_handle": self._env("TIKTOK_HANDLE") or DEFAULT_TIKTOK_HANDLE,
                 "link_in_bio_url": self._env("SOCIAL_LINK_IN_BIO_URL") or "",
                 "standard_bio": BRAND_KIT["standard_bio"],
-            },
+            }),
             "content_queue": [
                 {
                     "id": "cq_1",
@@ -1030,6 +1119,7 @@ class SocialHub:
                     "caption": LAUNCHPAD_DATA["scripts"][0].get("human_caption") or LAUNCHPAD_DATA["scripts"][0]["body"],
                     "hashtags": LAUNCHPAD_DATA["scripts"][0]["hashtags"],
                     "affiliate_sku": "af_1",
+                    "affiliate_product": "af_1",
                     "updated_at": now_iso,
                 },
                 {
@@ -1039,6 +1129,7 @@ class SocialHub:
                     "caption": LAUNCHPAD_DATA["scripts"][1]["body"],
                     "hashtags": LAUNCHPAD_DATA["scripts"][1]["hashtags"],
                     "affiliate_sku": "af_2",
+                    "affiliate_product": "af_2",
                     "updated_at": now_iso,
                 },
                 {
@@ -1048,18 +1139,19 @@ class SocialHub:
                     "caption": LAUNCHPAD_DATA["scripts"][2]["body"],
                     "hashtags": LAUNCHPAD_DATA["scripts"][2]["hashtags"],
                     "affiliate_sku": "af_3",
+                    "affiliate_product": "af_3",
                     "updated_at": now_iso,
                 },
             ],
             "affiliate_products": [
-                {
+                self._normalize_affiliate_product({
                     "id": f"af_{idx + 1}",
                     "name": item["name"],
                     "platform": item["platform"],
                     "affiliate_url": "",
                     "commission": item["commission"],
                     "ep": item["ep"],
-                }
+                })
                 for idx, item in enumerate(LAUNCHPAD_DATA["affiliate_basket"])
             ],
         }
@@ -1075,12 +1167,15 @@ class SocialHub:
             pc = dict(defaults["profile_config"])
             if isinstance(data.get("profile_config"), dict):
                 pc.update(data["profile_config"])
+            pc = self._normalize_profile_config(pc)
             cq = data.get("content_queue")
             if not isinstance(cq, list):
                 cq = defaults["content_queue"]
             ap = data.get("affiliate_products")
             if not isinstance(ap, list):
                 ap = defaults["affiliate_products"]
+            else:
+                ap = [self._normalize_affiliate_product(x) for x in ap if isinstance(x, dict)]
             return {
                 "profile_config": pc,
                 "content_queue": cq,
@@ -1089,13 +1184,29 @@ class SocialHub:
         except Exception:
             return defaults
 
-    def get_workspace(self) -> dict:
+    def get_affiliate_products(self, category: str | None = None,
+                               query: str | None = None, viral_tag: str | None = None) -> list:
+        """Query affiliate basket items with optional category, search query, or viral_tag filter."""
         ws = self._load_workspace_file()
+        return self._filter_affiliate_products(
+            ws["affiliate_products"], category=category, query=query, viral_tag=viral_tag
+        )
+
+    def get_workspace(self, category: str | None = None,
+                      query: str | None = None, viral_tag: str | None = None) -> dict:
+        ws = self._load_workspace_file()
+        all_products = ws["affiliate_products"]
+        filtered_products = self._filter_affiliate_products(
+            all_products, category=category, query=query, viral_tag=viral_tag
+        )
+        categories = sorted({str(p.get("category") or "").strip() for p in all_products if p.get("category")})
         return {
             "status": "ok",
             "profile_config": ws["profile_config"],
             "content_queue": ws["content_queue"],
-            "affiliate_products": ws["affiliate_products"],
+            "affiliate_products": filtered_products,
+            "total_affiliate_products": len(all_products),
+            "categories": categories,
             "post_history": self.get_post_history(20),
             "outbox": self.list_outbox(),
         }
@@ -1119,6 +1230,20 @@ class SocialHub:
             ):
                 if field in incoming and incoming[field] is not None:
                     pc[field] = str(incoming[field]).strip()
+            if "link_in_bio_url" in incoming and incoming["link_in_bio_url"] is not None:
+                pc["link_in_bio"] = pc["link_in_bio_url"]
+            elif "link_in_bio" in incoming and incoming["link_in_bio"] is not None:
+                val = str(incoming["link_in_bio"]).strip()
+                pc["link_in_bio_url"] = val
+                pc["link_in_bio"] = val
+            if "standard_bio" in incoming and incoming["standard_bio"] is not None:
+                pc["bio_text"] = pc["standard_bio"]
+            elif "bio_text" in incoming and incoming["bio_text"] is not None:
+                val = str(incoming["bio_text"]).strip()
+                pc["standard_bio"] = val
+                pc["bio_text"] = val
+            ws["profile_config"] = self._normalize_profile_config(pc)
+            pc = ws["profile_config"]
             env_map = {
                 "YOUTUBE_CHANNEL_HANDLE": pc.get("youtube_handle", ""),
                 "INSTAGRAM_HANDLE": pc.get("instagram_handle", ""),
@@ -1146,19 +1271,21 @@ class SocialHub:
             with self._lock:
                 self._cache = None
 
-        elif action == "save_content_item":
+        elif action in ("save_content_item", "upsert_content"):
             item = payload.get("item") if isinstance(payload.get("item"), dict) else {}
             title = str(item.get("title") or "").strip()
             if not title:
                 raise SocialHubValidationError("ต้องระบุชื่อคอนเทนต์ (title)")
             item_id = str(item.get("id") or "").strip() or f"cq_{int(self.clock() * 1000)}"
+            sku = str(item.get("affiliate_sku") or item.get("affiliate_product") or "").strip()
             record = {
                 "id": item_id,
                 "title": title,
                 "status": str(item.get("status") or "idea").strip(),
                 "caption": str(item.get("caption") or "").strip(),
                 "hashtags": str(item.get("hashtags") or "").strip(),
-                "affiliate_sku": str(item.get("affiliate_sku") or "").strip(),
+                "affiliate_sku": sku,
+                "affiliate_product": sku,
                 "updated_at": _utc_iso(),
             }
             replaced = False
@@ -1170,24 +1297,18 @@ class SocialHub:
             if not replaced:
                 ws["content_queue"].append(record)
 
-        elif action == "delete_content_item":
+        elif action in ("delete_content_item", "delete_content"):
             target_id = str(payload.get("id") or "").strip()
             ws["content_queue"] = [x for x in ws["content_queue"] if x.get("id") != target_id]
 
-        elif action == "save_affiliate_product":
+        elif action in ("save_affiliate_product", "upsert_affiliate"):
             item = payload.get("item") if isinstance(payload.get("item"), dict) else {}
             name = str(item.get("name") or "").strip()
             if not name:
                 raise SocialHubValidationError("ต้องระบุชื่อสินค้า Affiliate (name)")
             item_id = str(item.get("id") or "").strip() or f"af_{int(self.clock() * 1000)}"
-            record = {
-                "id": item_id,
-                "name": name,
-                "platform": str(item.get("platform") or "Shopee / Lazada / TikTok Shop").strip(),
-                "affiliate_url": str(item.get("affiliate_url") or "").strip(),
-                "commission": str(item.get("commission") or "10% - 15%").strip(),
-                "ep": str(item.get("ep") or "").strip(),
-            }
+            existing_item = next((x for x in ws["affiliate_products"] if x.get("id") == item_id), None)
+            record = self._normalize_affiliate_product(item, item_id=item_id, existing=existing_item)
             replaced = False
             for idx, existing in enumerate(ws["affiliate_products"]):
                 if existing.get("id") == item_id:
@@ -1197,7 +1318,7 @@ class SocialHub:
             if not replaced:
                 ws["affiliate_products"].append(record)
 
-        elif action == "delete_affiliate_product":
+        elif action in ("delete_affiliate_product", "delete_affiliate"):
             target_id = str(payload.get("id") or "").strip()
             ws["affiliate_products"] = [x for x in ws["affiliate_products"] if x.get("id") != target_id]
 

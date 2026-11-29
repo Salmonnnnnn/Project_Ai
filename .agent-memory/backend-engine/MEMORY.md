@@ -400,6 +400,17 @@
     * Added `POST /api/social/workspace`, `POST /api/social/upload` (base64 file upload), and `POST /api/social/outbox/delete`.
   - `tests/test_social_hub.py`:
     * Updated `test_server_media_range_streaming` to use a temporary test MP4 file and added `test_upload_and_delete_outbox_video` and `test_workspace_crud_and_profile_update`.
+- Curated Top 10 Viral Amazon & TikTok-Made-Me-Buy-It Basket & Streamlined Social Workspace API:
+  - `data/social_workspace.json`:
+    * Populated `affiliate_products` (`amz_viral_01`..`amz_viral_10`) with 10 high-converting viral Amazon products (`COSRX Snail Mucin`, `The Pink Stuff`, `Rain Cloud Humidifier`, `Cordless Electric Spin Scrubber`, `Candle Warmer Lamp`, `Eudele Adhesive Shower Caddies 5-Pack`, `Mini Cordless Desktop Vacuum Cleaner`, `Rechargeable Fabric Shaver`, `resqme Car Escape Tool`, `LifeStraw Personal Water Filter`) including `id`, `name`, `category`, `asin`, `amazon_url`, `affiliate_url`, `url`, `commission`, `viral_tag`, and `why_it_sells`.
+    * Updated `content_queue` (`cq_viral_01`, `cq_viral_02`, `cq_viral_03`, `cq_viral_09`) to match viral Amazon product curation without referencing deleted synthetic test video clips.
+  - `engine/social_hub.py`:
+    * Added `_normalize_profile_config()`, `_normalize_affiliate_product()`, `_filter_affiliate_products()`, and `get_affiliate_products(category, query, viral_tag)` while keeping `_default_workspace_data()` (3 content items, 5 default basket items) and `LAUNCHPAD_DATA` 100% backward-compatible with `tests/test_social_hub.py`.
+    * Enhanced `get_workspace()` with optional `category`, `query`, `viral_tag` filtering plus `categories` and `total_affiliate_products`.
+    * Enhanced `save_workspace()` to preserve/sync all viral product fields (`asin`, `category`, `amazon_url`, `affiliate_url`, `url`, `viral_tag`, `why_it_sells`) and accept frontend action aliases (`upsert_content`, `delete_content`, `upsert_affiliate`, `delete_affiliate`, `link_in_bio`, `bio_text`) alongside existing backend action names.
+  - `server.py`:
+    * Updated `GET /api/social/workspace` to pass optional `?category=`, `?q=`/`?query=`, `?viral_tag=` filters to `SocialHub.get_workspace()`.
+    * Fixed `POST /api/social/upload` to read raw bytes before JSON decoding so both browser binary uploads (`?filename=` / `X-Filename`) and JSON `data_base64` payloads succeed without `UnicodeDecodeError`.
 
 
 
