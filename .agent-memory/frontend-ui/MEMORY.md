@@ -17,4 +17,8 @@
 - [x] Expanded Showcase to all 15 Curated Products (`prod_01` through `prod_15`):
   - Added entries with ASINs, categories, viral stats, tags, whyEssential copy, and Amazon URLs.
   - Category pill filter counts compute dynamically based on catalog length.
+- [x] Amazon URL Resilience & ASIN Fixes (`site/index.html`):
+  - Corrected ASINs in `PRODUCTS`: `prod_04` (`B0B97BHS6M`), `prod_05` (`B00DU5SRIY` fixing 9-char typo `B0DU5SRIY`), `prod_12` (`B0892D1YV4`), `prod_14` (`B07H4DML5P`), and `prod_15` (`B0751V859T`).
+  - Added `searchFallbackUrl` (`https://www.amazon.com/s?k=...`) to all 15 products plus `AMAZON_AFFILIATE_CONFIG`, `isValidAsin()`, `applyAffiliateTracking()`, `buildAmazonSearchUrl()`, and `buildAmazonProductUrl()`.
+  - Added secondary `.btn-search-fallback` ("Unavailable? Search Amazon") link beneath `.card-actions` and wired `#amazonStorefrontLink` in the footer to `https://www.amazon.com` with `rel="nofollow noopener noreferrer"`.
 - [x] Verified 100% test pass rate via `verification-runner` (11/11 `./run_tests.sh`, 70/70 pytest suite).
