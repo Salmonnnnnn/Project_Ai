@@ -582,6 +582,20 @@
     * Verified Python compilation: `python3 -m py_compile engine/dashboard_generator.py` exited with 0 errors.
     * Extracted inline `<script>` tags from generated HTML and verified via `node --check` with 0 syntax errors.
 
+## November 29, 2026 — Amazon Viral Showcase & Social Hub Layout Redesign (`engine/dashboard_generator.py`)
+- **Branch**: `frontend/amazon-showcase-and-social-redesign` (commit `feat(ui): redesign social hub layout and add Amazon viral showcase to store studio`).
+- **Store Studio (`#page-store-studio` & `ONLINE_STORE` Showroom Modal)**:
+  - Added 10 curated `amazon_products` (`amz_viral_01`–`amz_viral_10`: `COSRX Snail Mucin`, `The Pink Stuff`, `Rain Cloud Diffuser`, `Spin Scrubber`, `Candle Warmer Lamp`, `Eudele Shower Caddies`, `Mini Desktop Vacuum`, `Fabric Shaver`, `resqme`, `LifeStraw`) inside `studio_deliverables["ONLINE_STORE"]`, with categories (`Beauty & Skincare`, `Cleaning Tech`, `Aesthetic Gadgets`, `Home & Organization`, `Car & Safety`), ASINs (`B00PBX3L7K`, `B00DU5SRIY`, `B0C1S3QLND`, `B09W2QLLM3`, `B0BRSJJW7J`, `B0BLSCY6PR`, `B07PWV84GP`, `B0CX7VJ6WD`, `B01G6C18EC`, `B006QF3TW4`), `why_it_sells`, and `https://www.amazon.com/dp/<ASIN>` links.
+  - Added `#amazonInfluencerShowcaseCard` in `#page-store-studio` with 4-step upload instructions for Amazon Creator Hub (`https://www.amazon.com/creatorhub`) and On-Amazon video specs (`No Price Mentions`, `No TikTok Watermarks`, `1-3 mins`).
+  - Added `#amazonViralShowroomCard` (`#amazonStoreFilterBar` + `#amazonStoreCatalogGrid`) rendered from `amazon_product_cards_html` (`.tdf-amazon-card`), plus `.tdf-keep-color` exceptions in `#page-store-studio` CSS so Amazon dark/amber badges remain crisp.
+  - Added `filterAmazonStoreCatalog(cat)`, `copyAsinCode(asin, name)`, `copyAllAmazonAsins()`, and `openSocialAffiliateWorkspace()`, and updated `switchDeliverableStudio('ONLINE_STORE', ...)` to showcase the 10 Amazon Trending & Viral items with ASIN copy chips and direct Amazon links inside the Showroom modal.
+- **Social Hub (`#socialHubPanel` in `#page-meme-studio`)**:
+  - Redesigned the 4 platform cards (YouTube, Instagram, Facebook, TikTok) with responsive CSS grid `.social-platforms-grid` (4 cols -> 2 cols <=1180px -> 1 col <=680px), equal-height `.social-plat-card`, balanced 3-col `.social-plat-metrics`, and `.social-profile-jump-btn` (`#socialProfileBtn_<plat>` linked dynamically by `loadSocialHubStats` when `p.profile_url` is present, defaulting to `@thedailyfindz`, `@thedailyfindz.ai`, `@thedailyfindz.studio`).
+  - Upgraded `.social-ws-tabs` navigation and **Tab 1 (`#socialWsTab_publisher`)** into `.social-publisher-grid` side-by-side workspace: Upload Dropzone, `#socialOutboxEmptyPreview`, `#socialOutboxPreviewWrapper` (`#socialOutboxVideoPlayer`), and Outbox list on the left; Title, Caption + `+ แนบสินค้า Amazon` quick-insert, 2x2 `.social-platform-checks-grid`, Privacy radios, On-Amazon Clean Master checklist bar, Dry-Run (`#btnSocialPreview`), and Post (`#btnSocialConfirm`) on the right.
+  - Upgraded **Tab 3 (`#socialWsTab_affiliate`)** with `#afAsinInput`, `#afCategorySelect`, `#afWhySellsInput`, `#socialAffiliateSearchInput`, Cards/Table switcher (`#btnAfView_cards`/`#btnAfView_table`, `setSocialAffiliateViewMode`), Category filter pills (`#socialAffiliateCategoryFilterBar`, `filterSocialAffiliateCategory`), `.social-affiliate-cards-grid`, and `#socialAffiliateTableWrap` (`#socialAffiliateTableBody`), displaying ASIN copy chip, Category pill, `why_it_sells`, `🛒 เปิดหน้า Amazon ↗`, `📋 คัดลอกลิงก์`, and `+ แนบเข้าโพสต์`. Added `renderSocialWorkspaceData()` and `loadSocialHubWorkspace()` aliases forwarding to `renderSocialWorkspaceUI()` and `loadSocialWorkspace()`.
+- **Verification Note**: Per `ORCHESTRATION_PROTOCOL.md`, `frontend-ui` did not run `./run_tests.sh`, pytest, linter, or the live server; verification awaits `verification-runner`.
+
+
 
 
 

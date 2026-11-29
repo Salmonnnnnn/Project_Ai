@@ -355,7 +355,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
         "ONLINE_STORE": {
             "title": "THE DAILY FINDS — Curated Home, Gadget & Style",
             "brand_name": "THE DAILY FINDS",
-            "tagline": "ร้านค้าคัดสรรสินค้าแฟชั่น ของแต่งบ้าน และแกดเจ็ตมินิมอล (Shopee Affiliate & Dropshipping) โดย Nova Vance",
+            "tagline": "ร้านค้าคัดสรรสินค้าไวรัล Amazon Influencer & Shopee Affiliate (Curated Viral Finds & Dropshipping) โดย Nova Vance",
             "aesthetic": {
                 "name": "Cream Beige Aesthetic",
                 "bg_primary": "#FBF9F5",
@@ -364,13 +364,145 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                 "text_main": "#3D352E",
                 "border": "#E6DEC8",
             },
-            "concept": "Curated Shopee Affiliate -> Dropshipping Scaling",
+            "concept": "Amazon Viral & Influencer Showcase + Curated Shopee Affiliate -> Dropshipping Scaling",
             "total_revenue": 1042.0,
             "margin_pct": 98.2,
             "affiliate_clicks": 1420,
             "affiliate_orders": 48,
             "affiliate_commission_rate": "8% - 15%",
             "affiliate_earnings_usd": 355.0,
+            "amazon_products": [
+                {
+                    "id": "amz_viral_01",
+                    "icon": "🐌",
+                    "name": "COSRX Snail Mucin 96% Power Repairing Essence",
+                    "thai_name": "เซรั่มเมือกหอยทากเกาหลี 96% กู้ผิวฉ่ำโกลว์",
+                    "category": "Beauty & Skincare",
+                    "asin": "B00PBX3L7K",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B00PBX3L7K",
+                    "commission": "8% - 10%",
+                    "viral_tag": "#TikTokMadeMeBuyIt",
+                    "why_it_sells": "ไวรัลสกินแคร์อันดับ 1 บน TikTok และ Amazon Beauty ที่สาย Glass Skin ซื้อซ้ำเพราะเห็นผลเรื่องความชุ่มชื้นและรอยสิวในงบจับต้องง่าย",
+                },
+                {
+                    "id": "amz_viral_02",
+                    "icon": "🩷",
+                    "name": "The Pink Stuff Miracle Cleaning Paste",
+                    "thai_name": "ครีมขัดมหัศจรรย์ขจัดคราบฝังแน่นอเนกประสงค์",
+                    "category": "Cleaning Tech",
+                    "asin": "B00DU5SRIY",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B00DU5SRIY",
+                    "commission": "4% - 8%",
+                    "viral_tag": "#CleanTok",
+                    "why_it_sells": "คลิปขัดคราบไหม้ก้นกระทะและเตาแก๊สให้เงาวับในไม่กี่วินาทีสร้างความสะใจให้คนดู จนกดสั่งตามทันทีในกระแส Sunday Reset",
+                },
+                {
+                    "id": "amz_viral_03",
+                    "icon": "🌧️",
+                    "name": "Rain Cloud Diffuser (Night Light Humidifier)",
+                    "thai_name": "โคมไฟก้อนเมฆฝนตกเพิ่มความชื้น & น้ำมันหอม",
+                    "category": "Aesthetic Gadgets",
+                    "asin": "B0C1S3QLND",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B0C1S3QLND",
+                    "commission": "4% - 10%",
+                    "viral_tag": "#TikTokMadeMeBuyIt",
+                    "why_it_sells": "ดีไซน์หยดน้ำฝนพร้อมแสงไฟ Ambient และเสียงฝน ASMR ชวนผ่อนคลาย เป็นแกดเจ็ตแต่งห้องที่หยุดนิ้วคนดูบนฟีดได้ตั้งแต่ 2 วินาทีแรก",
+                },
+                {
+                    "id": "amz_viral_04",
+                    "icon": "🧼",
+                    "name": "Cordless Electric Spin Scrubber",
+                    "thai_name": "แปรงขัดไฟฟ้าไร้สายด้ามยืดหดได้ 360°",
+                    "category": "Cleaning Tech",
+                    "asin": "B09W2QLLM3",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B09W2QLLM3",
+                    "commission": "4% - 8%",
+                    "viral_tag": "#AmazonFinds",
+                    "why_it_sells": "แก้ Pain Point คนปวดหลังตอนก้มขัดห้องน้ำและร่องยาแนว เห็นรีวิวทุ่นแรง Before/After แล้วคนทำงานบ้านตัดสินใจซื้อทันที",
+                },
+                {
+                    "id": "amz_viral_05",
+                    "icon": "🕯️",
+                    "name": "Candle Warmer Lamp with Timer & Dimmer",
+                    "thai_name": "โคมไฟอุ่นเทียนหอมตั้งเวลาและปรับหรี่ไฟได้",
+                    "category": "Aesthetic Gadgets",
+                    "asin": "B0BRSJJW7J",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B0BRSJJW7J",
+                    "commission": "4% - 8%",
+                    "viral_tag": "#ViralProduct",
+                    "why_it_sells": "ละลายเทียนหอมได้สม่ำเสมอโดยไม่ต้องจุดไฟ ปลอดภัยไร้ควันดำในคอนโด แถมเป็นโคมไฟแต่งห้องสุดมินิมอลที่ขายดีตลอดปี",
+                },
+                {
+                    "id": "amz_viral_06",
+                    "icon": "🚿",
+                    "name": "Eudele Shower Caddies 5-Pack (Adhesive)",
+                    "thai_name": "ชุดชั้นวางของห้องน้ำติดผนังไม่ต้องเจาะ 5 ชิ้น",
+                    "category": "Home & Organization",
+                    "asin": "B0BLSCY6PR",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B0BLSCY6PR",
+                    "commission": "4% - 8%",
+                    "viral_tag": "#AmazonFinds",
+                    "why_it_sells": "ตอบโจทย์คนอยู่คอนโด/หอพักที่เจาะผนังไม่ได้ รับน้ำหนักแน่น 40 ปอนด์ พร้อมรีวิวจริงหลักหมื่นดาวบน Amazon ที่ช่วยปิดการขายไว",
+                },
+                {
+                    "id": "amz_viral_07",
+                    "icon": "🧹",
+                    "name": "Mini Desktop Vacuum Cleaner (Cordless)",
+                    "thai_name": "เครื่องดูดฝุ่นจิ๋วไร้สายสำหรับโต๊ะทำงานและคีย์บอร์ด",
+                    "category": "Aesthetic Gadgets",
+                    "asin": "B07PWV84GP",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B07PWV84GP",
+                    "commission": "4% - 8%",
+                    "viral_tag": "#TikTokMadeMeBuyIt",
+                    "why_it_sells": "ไซส์มินิน่ารักราคาเข้าถึงง่าย ดูดเศษขนมและฝุ่นคีย์บอร์ดได้สะอาดกริบ เป็นสินค้า Impulse Buy ที่สายแต่งโต๊ะคอมกดสั่งตามบ่อยมาก",
+                },
+                {
+                    "id": "amz_viral_08",
+                    "icon": "🧶",
+                    "name": "Rechargeable Fabric Shaver & Lint Remover",
+                    "thai_name": "เครื่องตัดขุยผ้าชาร์จไฟได้ คืนชีพเสื้อผ้าเก่าให้เหมือนใหม่",
+                    "category": "Home & Organization",
+                    "asin": "B0CX7VJ6WD",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B0CX7VJ6WD",
+                    "commission": "4% - 8%",
+                    "viral_tag": "#ViralProduct",
+                    "why_it_sells": "โชว์ไถเสื้อไหมพรม-โซฟาที่เป็นขุยให้เรียบเนียนเหมือนซื้อใหม่ในคลิปเดียว คนเห็นความคุ้มค่าเทียบกับราคาเสื้อใหม่จึงตัดสินใจซื้อง่าย",
+                },
+                {
+                    "id": "amz_viral_09",
+                    "icon": "🚨",
+                    "name": "resqme Car Escape Tool & Window Breaker",
+                    "thai_name": "พวงกุญแจทุบกระจกและตัดเข็มขัดนิรภัยฉุกเฉินติดรถ",
+                    "category": "Car & Safety",
+                    "asin": "B01G6C18EC",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B01G6C18EC",
+                    "commission": "4% - 6%",
+                    "viral_tag": "#AmazonFinds",
+                    "why_it_sells": "คลิปจำลองเหตุการณ์ฉุกเฉินในรถกระตุ้นการตัดสินใจซื้อทันที ราคาไม่แพงและลูกค้ามักกดสั่งหลายชิ้นเพื่อแจกคนในครอบครัว",
+                },
+                {
+                    "id": "amz_viral_10",
+                    "icon": "💧",
+                    "name": "LifeStraw Personal Water Filter",
+                    "thai_name": "หลอดกรองน้ำฉุกเฉินพกพา กรองแบคทีเรียและปรสิต 99.9999%",
+                    "category": "Car & Safety",
+                    "asin": "B006QF3TW4",
+                    "platform": "Amazon",
+                    "amazon_url": "https://www.amazon.com/dp/B006QF3TW4",
+                    "commission": "4% - 8%",
+                    "viral_tag": "#AmazonFinds",
+                    "why_it_sells": "คอนเทนต์ทดลองดูดน้ำขุ่นให้ใสสะอาดดื่มได้จริงสร้างความว้าวสูงมาก ขายดีต่อเนื่องทั้งสายเดินป่า แคมป์ปิ้ง และชุดฉุกเฉิน",
+                },
+            ],
             "action_items_today": [
                 {
                     "task": "สร้าง Instagram (@thedailyfinds.th)",
@@ -960,6 +1092,62 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                         <a href="{p_link}" target="_blank" class="cozy-btn" style="background:#8c7a6b;color:#ffffff;font-size:0.76rem;padding:6px 12px;text-decoration:none;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:4px">🔗 ลิงก์ Shopee ตะกร้า</a>
                         <button class="cozy-btn" onclick="submitQuickStoreOrder('ONLINE_STORE', '{safe_p_name}', 25.0)" style="background:#ffffff;border:1px solid #d6cebf;color:#44403c;font-size:0.74rem;padding:5px 8px;border-radius:8px;font-weight:700" title="จำลองคำสั่งซื้อ Affiliate เข้าสู่ระบบบัญชี">🧪</button>
                     </div>
+                </div>
+            </div>
+        </div>
+        """
+
+    # Build Amazon Trending & Viral Items Showcase cards for #page-store-studio
+    amazon_products = studio_deliverables.get("ONLINE_STORE", {}).get("amazon_products", [])
+    amazon_product_cards_html = ""
+    for ap in amazon_products:
+        ap_name = html.escape(str(ap.get("name", "")))
+        ap_thai = html.escape(str(ap.get("thai_name", "")))
+        ap_cat = html.escape(str(ap.get("category", "General")))
+        ap_asin = html.escape(str(ap.get("asin", "")))
+        ap_url = html.escape(str(ap.get("amazon_url", f"https://www.amazon.com/dp/{ap.get('asin', '')}")))
+        ap_comm = html.escape(str(ap.get("commission", "4% - 8%")))
+        ap_tag = html.escape(str(ap.get("viral_tag", "#AmazonFinds")))
+        ap_why = html.escape(str(ap.get("why_it_sells", "")))
+        ap_icon = html.escape(str(ap.get("icon", "📦")))
+        safe_ap_name = str(ap.get("name", "")).replace("'", "\\'").replace('"', "&quot;")
+        safe_ap_asin = str(ap.get("asin", "")).replace("'", "\\'").replace('"', "&quot;")
+
+        amazon_product_cards_html += f"""
+        <div class="tdf-amazon-card" data-amz-cat="{ap_cat}" style="background:#ffffff;border:1.5px solid #f59e0b;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 10px rgba(245,158,11,0.08);transition:transform 0.15s ease,box-shadow 0.15s ease">
+            <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+                        <span class="tdf-keep-color" style="background:#232f3e;color:#ff9900;font-size:0.7rem;padding:3px 8px;border-radius:6px;font-weight:900;letter-spacing:0.2px">🛒 Amazon Viral</span>
+                        <span style="background:#f5f0e8;color:#44403c;border:1px solid #d6cebf;font-size:0.7rem;padding:2px 8px;border-radius:6px;font-weight:800">{ap_cat}</span>
+                    </div>
+                    <button type="button" onclick="copyAsinCode('{safe_ap_asin}', '{safe_ap_name}')" title="คลิกเพื่อคัดลอก ASIN สำหรับแท็กใน Amazon Creator Hub" style="background:#fef3c7;color:#78350f;border:1px solid #fcd34d;font-size:0.7rem;padding:2px 8px;border-radius:6px;font-weight:900;font-family:monospace;cursor:pointer">
+                        ASIN: {ap_asin} 📋
+                    </button>
+                </div>
+                <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
+                    <div style="width:44px;height:44px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;display:flex;align-items:center;justify-content:center;font-size:1.55rem;flex-shrink:0">{ap_icon}</div>
+                    <div style="flex:1;min-width:0">
+                        <strong style="font-size:0.92rem;color:#1c1917;display:block;line-height:1.3;word-break:break-word;font-weight:900">{ap_name}</strong>
+                        <div style="font-size:0.75rem;color:#57534e;margin-top:2px;line-height:1.35">{ap_thai}</div>
+                    </div>
+                </div>
+                <div style="background:#fffbeb;border:1px dashed #fcd34d;border-radius:10px;padding:9px 11px;margin-bottom:12px">
+                    <div style="font-size:0.71rem;font-weight:800;color:#92400e;margin-bottom:3px">💡 ทำไมขายดี (Why It Sells): <span style="background:#ffffff;border:1px solid #fde68a;padding:1px 6px;border-radius:99px;font-size:0.68rem">{ap_tag}</span></div>
+                    <div style="font-size:0.77rem;color:#44403c;line-height:1.45">{ap_why}</div>
+                </div>
+            </div>
+            <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:#57534e;background:#fbf9f5;border:1px solid #eadece;border-radius:8px;padding:7px 10px;margin-bottom:10px">
+                    <span>💰 ค่าคอม Amazon Associates / Onsite:</span>
+                    <strong class="price-green" style="color:#059669;font-size:0.84rem;font-weight:900">{ap_comm}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                    <a href="{ap_url}" target="_blank" rel="noopener" class="cozy-btn tdf-keep-color" style="flex:1;justify-content:center;background:#ff9900;color:#111827;border:1px solid #d97706;font-size:0.78rem;padding:7px 12px;text-decoration:none;border-radius:8px;font-weight:900;display:inline-flex;align-items:center;gap:5px">
+                        🛒 เปิดหน้า Amazon ↗
+                    </a>
+                    <button type="button" class="cozy-btn" onclick="openSocialAffiliateWorkspace()" style="background:#f5f0e8;border:1px solid #d6cebf;color:#1c1917;font-size:0.74rem;padding:7px 10px;border-radius:8px;font-weight:800" title="ส่งต่อไปยัง Social Hub Affiliate Manager เพื่อแนบลงโพสต์">📤 แนบโพสต์</button>
+                    <button type="button" class="cozy-btn" onclick="submitQuickStoreOrder('ONLINE_STORE', 'Amazon: {safe_ap_name} ({safe_ap_asin})', 24.0)" style="background:#ffffff;border:1px solid #d6cebf;color:#44403c;font-size:0.74rem;padding:7px 9px;border-radius:8px;font-weight:700" title="จำลองยอดคอมมิชชัน Amazon เข้าสู่บัญชีเทส">🧪</button>
                 </div>
             </div>
         </div>
@@ -2274,6 +2462,167 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
             border-color: #8c7a6b !important;
             box-shadow: 0 6px 20px rgba(140, 122, 107, 0.16) !important;
         }}
+        .tdf-amazon-card:hover {{
+            transform: translateY(-2px);
+            border-color: #d97706 !important;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.2) !important;
+        }}
+
+        /* ====================================================================== */
+        /* SOCIAL HUB & AMAZON CREATOR STUDIO RESPONSIVE LAYOUT (#socialHubPanel) */
+        /* ====================================================================== */
+        .social-platforms-grid {{
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }}
+        @media (max-width: 1180px) {{
+            .social-platforms-grid {{
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }}
+        }}
+        @media (max-width: 680px) {{
+            .social-platforms-grid {{
+                grid-template-columns: 1fr;
+            }}
+        }}
+        .social-plat-card {{
+            background: var(--bg-sub);
+            border: 1px solid var(--border-col);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+            height: 100%;
+            gap: 10px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }}
+        .social-plat-card:hover {{
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-card);
+        }}
+        .social-plat-metrics {{
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 9px 6px;
+            text-align: center;
+        }}
+        .social-plat-metrics > div {{
+            min-width: 0;
+        }}
+        .social-profile-jump-btn {{
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-col);
+            white-space: nowrap;
+            transition: border-color 0.15s ease, transform 0.12s ease;
+        }}
+        .social-profile-jump-btn:hover {{
+            border-color: #0284c7;
+            transform: translateY(-1px);
+        }}
+        .social-ws-tabs {{
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 6px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border-col);
+            border-radius: 14px;
+        }}
+        @media (max-width: 1060px) {{
+            .social-ws-tabs {{
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }}
+        }}
+        @media (max-width: 600px) {{
+            .social-ws-tabs {{
+                grid-template-columns: 1fr;
+            }}
+        }}
+        .social-publisher-grid {{
+            display: grid;
+            grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+            margin-bottom: 18px;
+        }}
+        @media (max-width: 980px) {{
+            .social-publisher-grid {{
+                grid-template-columns: 1fr;
+            }}
+        }}
+        .social-platform-checks-grid {{
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }}
+        @media (max-width: 540px) {{
+            .social-platform-checks-grid {{
+                grid-template-columns: 1fr;
+            }}
+        }}
+        .social-plat-check-tile {{
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border-col);
+            border-radius: 10px;
+            padding: 9px 10px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            color: var(--text-main);
+            min-width: 0;
+        }}
+        .social-affiliate-cards-grid {{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 14px;
+        }}
+        @media (max-width: 500px) {{
+            .social-affiliate-cards-grid {{
+                grid-template-columns: 1fr;
+            }}
+        }}
+        .social-affiliate-card {{
+            background: var(--bg-card);
+            border: 1px solid var(--border-col);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }}
+        .social-affiliate-card:hover {{
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-card);
+        }}
+        .social-filter-pills {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }}
 
         /* ====================================================================== */
         /* THE DAILY FINDS STORE STUDIO (#page-store-studio) THEME & CONTRAST     */
@@ -2293,20 +2642,20 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
         #page-store-studio h3,
         #page-store-studio h4,
         #page-store-studio .tdf-title,
-        #page-store-studio strong:not(.text-green):not(.text-amber):not(.price-green):not(.price-amber) {{
+        #page-store-studio strong:not(.text-green):not(.text-amber):not(.price-green):not(.price-amber):not(.tdf-keep-color) {{
             color: #1c1917 !important;
         }}
         /* Body Descriptions & Explanations: #44403c (Dark Rich Cocoa) */
-        #page-store-studio p,
+        #page-store-studio p:not(.tdf-keep-color),
         #page-store-studio .tdf-desc,
-        #page-store-studio label,
-        #page-store-studio li {{
+        #page-store-studio label:not(.tdf-keep-color),
+        #page-store-studio li:not(.tdf-keep-color) {{
             color: #44403c !important;
         }}
         /* Subtext & Labels: #57534e (High-contrast Medium Earth) */
-        #page-store-studio small,
+        #page-store-studio small:not(.tdf-keep-color),
         #page-store-studio .tdf-subtext,
-        #page-store-studio .lbl,
+        #page-store-studio .lbl:not(.tdf-keep-color),
         #page-store-studio .tdf-label {{
             color: #57534e !important;
         }}
@@ -2351,7 +2700,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
         }}
         #page-store-studio .tdf-badge-earth,
         #page-store-studio .badge-earth,
-        #page-store-studio .pill {{
+        #page-store-studio .pill:not(.tdf-keep-color) {{
             background: #f5f0e8 !important;
             color: #44403c !important;
             border: 1px solid #d6cebf !important;
@@ -3442,28 +3791,35 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
     <!-- ================================================================= -->
     <!-- 📡 SOCIAL HUB — หาทำไปเรื่อย | thedailyfindz.ai                   -->
     <!-- ================================================================= -->
-    <div class="white-card" id="socialHubPanel" style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:16px;padding:20px;margin-bottom:16px;color:var(--text-main);box-shadow:var(--shadow-card)">
+    <div class="white-card" id="socialHubPanel" style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:16px;padding:22px;margin-bottom:16px;color:var(--text-main);box-shadow:var(--shadow-card)">
         <!-- Header & Action Row -->
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;border-bottom:1px solid var(--border-soft);padding-bottom:12px">
-            <div style="max-width:760px">
-                <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.35);border-radius:99px;padding:3px 10px;color:#0284c7;font-size:0.75rem;font-weight:800;margin-bottom:6px">
-                    📡 OFFICIAL SOCIAL APIS • LIVE METRICS & PUBLISHER
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:18px;border-bottom:1px solid var(--border-soft);padding-bottom:14px">
+            <div style="max-width:780px">
+                <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(14,165,233,0.14);border:1px solid rgba(14,165,233,0.35);border-radius:99px;padding:3px 11px;color:#0284c7;font-size:0.74rem;font-weight:800;margin-bottom:8px">
+                    📡 OFFICIAL SOCIAL APIS • AMAZON CREATOR &amp; MULTI-PLATFORM HUB
                 </div>
-                <h2 style="font-size:1.35rem;font-weight:900;color:var(--text-main);margin:0 0 4px 0;letter-spacing:-0.3px;display:flex;align-items:center;gap:8px">
+                <h2 style="font-size:1.38rem;font-weight:900;color:var(--text-main);margin:0 0 6px 0;letter-spacing:-0.3px;display:flex;align-items:center;gap:8px;border:none;padding:0">
                     <span>📡</span> Social Hub — หาทำไปเรื่อย | thedailyfindz.ai
                 </h2>
-                <div style="font-size:0.82rem;color:var(--text-sub);line-height:1.4">
-                    ศูนย์ควบคุมโซเชียลมีเดียทางการ: ดึงยอดผู้ติดตาม/ยอดวิวแบบเรียลไทม์จาก YouTube Data API v3, Meta Graph API v21.0 (IG & FB) และ TikTok API v2 พร้อมระบบโพสต์คลิปอัตโนมัติ 2 ขั้นตอน (Safe 2-Step Gate)
+                <div style="font-size:0.82rem;color:var(--text-sub);line-height:1.5">
+                    ศูนย์ควบคุมโซเชียลมีเดียและตะกร้า Amazon Finds: ซิงค์ยอดสดจาก YouTube (@thedailyfindz), Instagram (@thedailyfindz.ai), Facebook (@thedailyfindz.studio) และ TikTok พร้อมระบบโพสต์ Safe 2-Step Gate
                 </div>
-                <div style="margin-top:6px">
-                    <a href="docs/SOCIAL_API_SETUP.md" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:800;color:#0284c7;text-decoration:none;background:var(--bg-sub);border:1px solid var(--border-col);padding:4px 10px;border-radius:6px">
-                        <span>📖 อ่านคู่มือวิธีเชื่อมต่อและขอคีย์ API ใน docs/SOCIAL_API_SETUP.md</span>
+                <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+                    <a href="docs/SOCIAL_API_SETUP.md" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:800;color:#0284c7;text-decoration:none;background:var(--bg-sub);border:1px solid var(--border-col);padding:5px 11px;border-radius:8px">
+                        <span>📖 คู่มือเชื่อมต่อ API (docs/SOCIAL_API_SETUP.md)</span>
                         <span>↗</span>
                     </a>
+                    <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:800;color:#d97706;text-decoration:none;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);padding:5px 11px;border-radius:8px">
+                        <span>🛒 Amazon Creator Hub (amazon.com/creatorhub)</span>
+                        <span>↗</span>
+                    </a>
+                    <button type="button" class="cozy-btn" onclick="switchPage('page-store-studio')" style="font-size:0.76rem;font-weight:800;padding:5px 11px;border-radius:8px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main)">
+                        🛍️ ดูโชว์รูมสินค้า Amazon &amp; Specs
+                    </button>
                 </div>
             </div>
-            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
-                <button type="button" id="btnRefreshSocialStats" class="cozy-btn" onclick="loadSocialHubStats(true)" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;border:none;font-weight:800;font-size:0.82rem;padding:8px 16px;border-radius:8px;box-shadow:0 3px 10px rgba(2,132,199,0.25);display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+                <button type="button" id="btnRefreshSocialStats" class="cozy-btn" onclick="loadSocialHubStats(true)" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;border:none;font-weight:800;font-size:0.82rem;padding:9px 18px;border-radius:10px;box-shadow:0 3px 10px rgba(2,132,199,0.25);display:inline-flex;align-items:center;gap:6px;cursor:pointer">
                     🔄 รีเฟรชยอดจริง
                 </button>
                 <div style="font-size:0.72rem;color:var(--text-sub)">
@@ -3472,130 +3828,150 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
             </div>
         </div>
 
-        <!-- 1. 4 Platform Stat Cards Grid -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px">
+        <!-- 1. Balanced 4-Platform Stat Cards Grid -->
+        <div class="social-platforms-grid">
             <!-- YouTube Stat Card -->
-            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #ef4444;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="social-plat-card" style="border-top:4px solid #ef4444">
                 <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                        <strong style="color:#ef4444;font-size:0.9rem;display:flex;align-items:center;gap:6px">🔴 YouTube</strong>
-                        <span class="pill" id="socialBadge_youtube" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px">
+                        <strong style="color:#ef4444;font-size:0.94rem;display:flex;align-items:center;gap:6px;white-space:nowrap">🔴 YouTube</strong>
+                        <span class="pill" id="socialBadge_youtube" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.68rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
                     </div>
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_youtube">@thedailyfindz</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:9px;padding:7px 10px;margin-bottom:10px">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0" id="socialHandle_youtube">@thedailyfindz</div>
+                        <a id="socialProfileBtn_youtube" href="https://www.youtube.com/@thedailyfindz" target="_blank" rel="noopener" class="social-profile-jump-btn">เปิดช่อง ↗</a>
+                    </div>
+                    <div class="social-plat-metrics">
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">ผู้ติดตาม</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">ผู้ติดตาม</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_youtube">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">ยอดวิวรวม</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">ยอดวิวรวม</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_youtube">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">วิดีโอ</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">วิดีโอ</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_youtube">-</div>
                         </div>
                     </div>
                 </div>
-                <div id="socialStatusNote_youtube" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
-                <div id="socialAudit_youtube" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
+                <div style="margin-top:auto">
+                    <div id="socialStatusNote_youtube" style="font-size:0.72rem;color:var(--text-sub);line-height:1.4">กำลังตรวจสถานะ API...</div>
+                    <div id="socialAudit_youtube" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.72rem;line-height:1.5"></div>
+                </div>
             </div>
 
             <!-- Instagram Stat Card -->
-            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #ec4899;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="social-plat-card" style="border-top:4px solid #ec4899">
                 <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                        <strong style="color:#ec4899;font-size:0.9rem;display:flex;align-items:center;gap:6px">📸 Instagram</strong>
-                        <span class="pill" id="socialBadge_instagram" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px">
+                        <strong style="color:#ec4899;font-size:0.94rem;display:flex;align-items:center;gap:6px;white-space:nowrap">📸 Instagram</strong>
+                        <span class="pill" id="socialBadge_instagram" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.68rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
                     </div>
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_instagram">@thedailyfindz.ai</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:9px;padding:7px 10px;margin-bottom:10px">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0" id="socialHandle_instagram">@thedailyfindz.ai</div>
+                        <a id="socialProfileBtn_instagram" href="https://www.instagram.com/thedailyfindz.ai/" target="_blank" rel="noopener" class="social-profile-jump-btn">เปิด IG ↗</a>
+                    </div>
+                    <div class="social-plat-metrics">
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">Followers</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_instagram">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Reach/Views</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">Reach/Views</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_instagram">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">โพสต์/Reels</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">โพสต์/Reels</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_instagram">-</div>
                         </div>
                     </div>
                 </div>
-                <div id="socialStatusNote_instagram" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
-                <div id="socialAudit_instagram" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
+                <div style="margin-top:auto">
+                    <div id="socialStatusNote_instagram" style="font-size:0.72rem;color:var(--text-sub);line-height:1.4">กำลังตรวจสถานะ API...</div>
+                    <div id="socialAudit_instagram" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.72rem;line-height:1.5"></div>
+                </div>
             </div>
 
             <!-- Facebook Stat Card -->
-            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #3b82f6;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="social-plat-card" style="border-top:4px solid #3b82f6">
                 <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                        <strong style="color:#3b82f6;font-size:0.9rem;display:flex;align-items:center;gap:6px">📘 Facebook Page</strong>
-                        <span class="pill" id="socialBadge_facebook" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px">
+                        <strong style="color:#3b82f6;font-size:0.94rem;display:flex;align-items:center;gap:6px;white-space:nowrap">📘 Facebook Page</strong>
+                        <span class="pill" id="socialBadge_facebook" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.68rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
                     </div>
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_facebook">Thedailyfindz (@thedailyfindz.studio)</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:9px;padding:7px 10px;margin-bottom:10px">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0" id="socialHandle_facebook">Thedailyfindz (@thedailyfindz.studio)</div>
+                        <a id="socialProfileBtn_facebook" href="https://www.facebook.com/thedailyfindz.studio" target="_blank" rel="noopener" class="social-profile-jump-btn">เปิดเพจ ↗</a>
+                    </div>
+                    <div class="social-plat-metrics">
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">Followers</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_facebook">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">ยอดวิวรวม</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">ยอดวิวรวม</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_facebook">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">โพสต์รวม</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">โพสต์รวม</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_facebook">-</div>
                         </div>
                     </div>
                 </div>
-                <div id="socialStatusNote_facebook" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
-                <div id="socialAudit_facebook" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
+                <div style="margin-top:auto">
+                    <div id="socialStatusNote_facebook" style="font-size:0.72rem;color:var(--text-sub);line-height:1.4">กำลังตรวจสถานะ API...</div>
+                    <div id="socialAudit_facebook" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.72rem;line-height:1.5"></div>
+                </div>
             </div>
 
             <!-- TikTok Stat Card -->
-            <div class="stat-metric-box" style="background:var(--bg-sub);border:1px solid var(--border-col);border-left:4px solid #14b8a6;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="social-plat-card" style="border-top:4px solid #14b8a6">
                 <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                        <strong style="color:#14b8a6;font-size:0.9rem;display:flex;align-items:center;gap:6px">🎵 TikTok</strong>
-                        <span class="pill" id="socialBadge_tiktok" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.7rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px">
+                        <strong style="color:#14b8a6;font-size:0.94rem;display:flex;align-items:center;gap:6px;white-space:nowrap">🎵 TikTok</strong>
+                        <span class="pill" id="socialBadge_tiktok" style="background:var(--pill-bg);color:var(--pill-txt);font-size:0.68rem;font-weight:800">⚪ ยังไม่เชื่อมต่อ</span>
                     </div>
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-main);margin-bottom:10px" id="socialHandle_tiktok">@thedailyfindz.ai</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:8px;padding:8px;text-align:center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:9px;padding:7px 10px;margin-bottom:10px">
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0" id="socialHandle_tiktok">@thedailyfindz.ai</div>
+                        <a id="socialProfileBtn_tiktok" href="https://www.tiktok.com/@thedailyfindz.ai" target="_blank" rel="noopener" class="social-profile-jump-btn">เปิด TikTok ↗</a>
+                    </div>
+                    <div class="social-plat-metrics">
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Followers</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">Followers</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialFollowers_tiktok">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">Likes สะสม</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">Likes สะสม</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialViews_tiktok">-</div>
                         </div>
                         <div>
-                            <div style="font-size:0.68rem;color:var(--text-sub);font-weight:700">วิดีโอ</div>
+                            <div style="font-size:0.67rem;color:var(--text-sub);font-weight:700">วิดีโอ</div>
                             <div style="font-size:1.05rem;font-weight:900;color:var(--text-main);margin-top:2px" id="socialPosts_tiktok">-</div>
                         </div>
                     </div>
                 </div>
-                <div id="socialStatusNote_tiktok" style="font-size:0.72rem;color:var(--text-sub);margin-top:10px;line-height:1.4">กำลังตรวจสถานะ API...</div>
-                <div id="socialAudit_tiktok" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.73rem;line-height:1.5"></div>
+                <div style="margin-top:auto">
+                    <div id="socialStatusNote_tiktok" style="font-size:0.72rem;color:var(--text-sub);line-height:1.4">กำลังตรวจสถานะ API...</div>
+                    <div id="socialAudit_tiktok" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-col);font-size:0.72rem;line-height:1.5"></div>
+                </div>
             </div>
         </div>
 
         <!-- Clean 4-Tab Workspace Navigation Bar inside #socialHubPanel -->
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:6px;background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px">
-            <button type="button" id="btnSocialWsTab_publisher" class="cozy-btn" onclick="switchSocialWorkspaceTab('publisher')" style="flex:1;min-width:210px;background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;border:none;font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
-                📤 1. อัปโหลดคลิป &amp; โพสต์ข้ามแพลตฟอร์ม (Video Publisher)
+        <div class="social-ws-tabs">
+            <button type="button" id="btnSocialWsTab_publisher" class="cozy-btn" onclick="switchSocialWorkspaceTab('publisher')" style="background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;border:none;font-weight:800;font-size:0.8rem;padding:10px 12px;border-radius:10px;cursor:pointer;justify-content:center">
+                📤 1. อัปโหลด &amp; โพสต์ (Video Publisher)
             </button>
-            <button type="button" id="btnSocialWsTab_queue" class="cozy-btn" onclick="switchSocialWorkspaceTab('queue')" style="flex:1;min-width:210px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
-                📝 2. คิวคอนเทนต์ &amp; สคริปต์ (Content Planner)
+            <button type="button" id="btnSocialWsTab_queue" class="cozy-btn" onclick="switchSocialWorkspaceTab('queue')" style="background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:10px 12px;border-radius:10px;cursor:pointer;justify-content:center">
+                📝 2. คิวคอนเทนต์ (Content Planner)
             </button>
-            <button type="button" id="btnSocialWsTab_affiliate" class="cozy-btn" onclick="switchSocialWorkspaceTab('affiliate')" style="flex:1;min-width:210px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
-                🛒 3. จัดการลิงก์สินค้า Affiliate (Affiliate Manager)
+            <button type="button" id="btnSocialWsTab_affiliate" class="cozy-btn" onclick="switchSocialWorkspaceTab('affiliate')" style="background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:10px 12px;border-radius:10px;cursor:pointer;justify-content:center">
+                🛒 3. สินค้า Affiliate &amp; Amazon (Manager)
             </button>
-            <button type="button" id="btnSocialWsTab_settings" class="cozy-btn" onclick="switchSocialWorkspaceTab('settings')" style="flex:1;min-width:210px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:9px 14px;border-radius:9px;cursor:pointer">
-                ⚙️ 4. ตั้งค่าโปรไฟล์, รูปปก &amp; Token (Profile &amp; Brand Settings)
+            <button type="button" id="btnSocialWsTab_settings" class="cozy-btn" onclick="switchSocialWorkspaceTab('settings')" style="background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:800;font-size:0.8rem;padding:10px 12px;border-radius:10px;cursor:pointer;justify-content:center">
+                ⚙️ 4. ตั้งค่าโปรไฟล์ &amp; Token (Settings)
             </button>
         </div>
 
@@ -3603,157 +3979,190 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
         <!-- TAB 1: VIDEO PUBLISHER (#socialWsTab_publisher)                 -->
         <!-- =============================================================== -->
         <div id="socialWsTab_publisher" style="display:block">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start;margin-bottom:16px">
-                <!-- Left Column: 📤 อัปโหลดไฟล์วิดีโอจากเครื่อง & จัดการคลัง Outbox -->
-                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--border-soft);padding-bottom:8px">
-                        <strong style="color:var(--text-main);font-size:0.92rem">📤 อัปโหลดไฟล์วิดีโอจากเครื่อง &amp; จัดการคลัง Outbox</strong>
-                        <button type="button" class="cozy-btn" onclick="loadSocialHubOutbox()" style="font-size:0.72rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col);color:var(--text-main)">
+            <div class="social-publisher-grid">
+                <!-- Left Column: Video Upload, Live 9:16 Preview Player & Outbox -->
+                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border-soft);padding-bottom:8px">
+                        <strong style="color:var(--text-main);font-size:0.92rem">🎬 พรีวิววิดีโอ &amp; คลัง Outbox</strong>
+                        <button type="button" class="cozy-btn" onclick="loadSocialHubOutbox()" style="font-size:0.72rem;padding:4px 10px;background:var(--bg-card);border:1px solid var(--border-col);color:var(--text-main)">
                             🔄 รีเฟรชคลังไฟล์
                         </button>
                     </div>
 
                     <!-- Upload Button / Dropzone -->
-                    <div style="background:var(--bg-card);border:2px dashed #0284c7;border-radius:10px;padding:14px;text-align:center;margin-bottom:12px">
+                    <div style="background:var(--bg-card);border:2px dashed #0284c7;border-radius:12px;padding:14px;text-align:center">
                         <input type="file" id="socialVideoUploadInput" accept="video/mp4,video/quicktime,.mp4,.mov" style="display:none" onchange="uploadRealVideoToOutbox(this)">
-                        <button type="button" class="cozy-btn" onclick="document.getElementById('socialVideoUploadInput').click()" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;border:none;font-weight:800;font-size:0.82rem;padding:9px 16px;border-radius:8px;cursor:pointer">
-                            📤 เลือกไฟล์วิดีโอจากเครื่อง (.MP4 / .MOV) อัปโหลดเข้าเว็บ
+                        <button type="button" class="cozy-btn" onclick="document.getElementById('socialVideoUploadInput').click()" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;border:none;font-weight:800;font-size:0.82rem;padding:9px 16px;border-radius:9px;cursor:pointer;width:100%;justify-content:center">
+                            📤 อัปโหลดไฟล์วิดีโอ (.MP4 / .MOV) เข้า Outbox
                         </button>
-                        <div style="font-size:0.72rem;color:var(--text-sub);margin-top:6px">
-                            รองรับไฟล์วิดีโอที่ตัดต่อเสร็จแล้ว (.mp4 หรือ .mov) เก็บเข้าโฟลเดอร์ <code>media/outbox/</code> โดยตรง
+                        <div style="font-size:0.71rem;color:var(--text-sub);margin-top:6px">
+                            เก็บลง <code>media/outbox/</code> พร้อมพรีวิว 9:16 และลง Amazon / Reels / Shorts / TikTok
                         </div>
                         <div id="socialUploadStatusMsg" style="font-size:0.76rem;font-weight:700;margin-top:6px"></div>
                     </div>
 
-                    <!-- Outbox File List -->
-                    <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);margin-bottom:6px">📂 รายการไฟล์วิดีโอใน Outbox พร้อมโพสต์:</div>
-                    <div id="socialOutboxListContainer" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
+                    <!-- Empty State Preview Frame -->
+                    <div id="socialOutboxEmptyPreview" style="background:var(--bg-card);border:1px dashed var(--border-col);border-radius:12px;padding:20px 14px;text-align:center">
+                        <div style="font-size:2rem;margin-bottom:6px">📱</div>
+                        <div style="font-size:0.82rem;font-weight:800;color:var(--text-main)">ตัวอย่างหน้าจอวิดีโอ 9:16 (Video Preview Player)</div>
+                        <div style="font-size:0.73rem;color:var(--text-sub);margin-top:4px;line-height:1.45">
+                            อัปโหลดหรือเลือกคลิปจาก Outbox ด้านล่างเพื่อแสดงตัวเล่นวิดีโอ 9:16 ตรวจสอบก่อนโพสต์
+                        </div>
+                    </div>
 
                     <!-- HTML5 Video Preview Player (Shown when a real video is selected) -->
                     <div id="socialOutboxPreviewWrapper" style="display:none;background:var(--bg-card);border:1px solid var(--border-col);border-radius:12px;padding:12px;text-align:center">
-                        <div style="font-size:0.76rem;font-weight:800;color:var(--text-main);margin-bottom:6px">
-                            👀 พรีวิวไฟล์วิดีโอที่เลือก (<span id="socialOutboxPreviewFilename" style="color:#0284c7">-</span>)
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+                            <span style="font-size:0.76rem;font-weight:800;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                                👀 พรีวิว: <span id="socialOutboxPreviewFilename" style="color:#0284c7">-</span>
+                            </span>
+                            <span class="pill" style="background:#dcfce7;color:#166534;font-size:0.66rem;font-weight:800">9:16 Ready</span>
                         </div>
                         <video id="socialOutboxVideoPlayer" controls playsinline preload="metadata" style="width:100%;max-width:230px;aspect-ratio:9/16;border-radius:10px;background:#000;border:2px solid #10b981;display:block;margin:0 auto"></video>
                         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px">
-                            <a id="socialOutboxDownloadLink" href="#" download style="font-size:0.74rem;font-weight:800;color:#0284c7;text-decoration:none">⬇️ ดาวน์โหลดไฟล์นี้</a>
+                            <a id="socialOutboxDownloadLink" href="#" download style="font-size:0.74rem;font-weight:800;color:#0284c7;text-decoration:none">⬇️ ดาวน์โหลดไฟล์ Clean Master</a>
                         </div>
+                    </div>
+
+                    <!-- Outbox File List -->
+                    <div>
+                        <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);margin-bottom:6px">📂 ไฟล์วิดีโอใน Outbox พร้อมโพสต์:</div>
+                        <div id="socialOutboxListContainer" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto"></div>
                     </div>
                 </div>
 
-                <!-- Right Column: 🚀 ฟอร์มตั้งค่าโพสต์จริง (Safe 2-Step Gate) -->
-                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
+                <!-- Right Column: Cross-Platform Composer & Safe 2-Step Gate -->
+                <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:14px;padding:16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border-soft);padding-bottom:10px">
                         <div>
-                            <strong style="color:var(--text-main);font-size:0.95rem;display:flex;align-items:center;gap:6px">
-                                🚀 ฟอร์มตั้งค่าโพสต์จริง (Autonomous Cross-Platform Video Publisher)
+                            <strong style="color:var(--text-main);font-size:0.96rem;display:flex;align-items:center;gap:6px">
+                                🚀 Cross-Platform Video Publisher (โพสต์พร้อมกัน 4 แพลตฟอร์ม)
                             </strong>
                             <div style="font-size:0.74rem;color:var(--text-sub);margin-top:2px">
-                                เลือกไฟล์วิดีโอจาก Outbox ตั้งชื่อและแคปชั่น แล้วตรวจสอบก่อนยิงโพสต์จริงด้วยระบบ Safe 2-Step Gate
+                                เลือกคลิป ใส่หัวข้อและแคปชั่น เลือกแพลตฟอร์มปลายทาง แล้วกด Dry-Run ก่อนยิงโพสต์จริง
                             </div>
                         </div>
-                        <span class="pill" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);font-weight:800;font-size:0.75rem">
+                        <span class="pill" style="background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);font-weight:800;font-size:0.74rem">
                             🔒 Safe 2-Step Gate
                         </span>
                     </div>
 
-                    <div style="display:grid;grid-template-columns:1fr;gap:12px">
-                        <div>
-                            <label for="socialHubVideoSelect" style="font-size:0.78rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:4px">
-                                🎬 ไฟล์วิดีโอที่จะโพสต์ (media/outbox/):
-                            </label>
-                            <select id="socialHubVideoSelect" class="input-clean" onchange="updateSocialOutboxVideoPreview()" style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem">
-                                <option value="">-- กำลังสแกนไฟล์ใน media/outbox/ --</option>
-                            </select>
-                        </div>
-
-                        <!-- Title Input Row with Char Counter -->
-                        <div>
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-                                <label for="socialHubTitleInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
-                                    📝 หัวข้อคลิป / Title:
+                    <div style="display:flex;flex-direction:column;gap:13px">
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+                            <div>
+                                <label for="socialHubVideoSelect" style="font-size:0.77rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:4px">
+                                    🎬 ไฟล์วิดีโอที่จะโพสต์ (media/outbox/):
                                 </label>
-                                <span style="font-size:0.72rem;color:var(--text-sub)">
-                                    <span id="socialHubTitleCharCount" style="font-weight:800;color:var(--text-main)">0</span>/100 ตัวอักษร
-                                </span>
+                                <select id="socialHubVideoSelect" class="input-clean" onchange="updateSocialOutboxVideoPreview()" style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem">
+                                    <option value="">-- กำลังสแกนไฟล์ใน media/outbox/ --</option>
+                                </select>
                             </div>
-                            <input type="text" id="socialHubTitleInput" maxlength="100" class="input-clean" placeholder="ระบุหัวข้อคลิปของคุณ..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.84rem" oninput="document.getElementById('socialHubTitleCharCount').textContent = this.value.length">
+
+                            <!-- Title Input Row with Char Counter -->
+                            <div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                                    <label for="socialHubTitleInput" style="font-size:0.77rem;font-weight:700;color:var(--text-main)">
+                                        📝 หัวข้อคลิป / Title:
+                                    </label>
+                                    <span style="font-size:0.71rem;color:var(--text-sub)">
+                                        <span id="socialHubTitleCharCount" style="font-weight:800;color:var(--text-main)">0</span>/100
+                                    </span>
+                                </div>
+                                <input type="text" id="socialHubTitleInput" maxlength="100" class="input-clean" placeholder="ระบุหัวข้อคลิปของคุณ..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem" oninput="document.getElementById('socialHubTitleCharCount').textContent = this.value.length">
+                            </div>
                         </div>
 
                         <!-- Description Input Row + Quick Insert Helpers -->
                         <div>
-                            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px">
-                                <label for="socialHubDescInput" style="font-size:0.78rem;font-weight:700;color:var(--text-main)">
-                                    📄 คำอธิบายคลิป &amp; แฮชแท็ก (Description &amp; Hashtags):
+                            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px">
+                                <label for="socialHubDescInput" style="font-size:0.77rem;font-weight:700;color:var(--text-main)">
+                                    📄 แคปชั่น, ลิงก์สินค้า &amp; แฮชแท็ก (Caption &amp; Hashtags):
                                 </label>
-                                <div style="display:flex;gap:4px;flex-wrap:wrap">
-                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('bio')" style="font-size:0.68rem;padding:2px 7px;background:var(--bg-card);border:1px solid var(--border-col)">+ แทรก Bio 3 บรรทัด</button>
-                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('link')" style="font-size:0.68rem;padding:2px 7px;background:var(--bg-card);border:1px solid var(--border-col)">+ แทรกลิงก์หน้าโปรไฟล์</button>
-                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('hashtags')" style="font-size:0.68rem;padding:2px 7px;background:var(--bg-card);border:1px solid var(--border-col)">+ แทรก Hashtags หลัก</button>
+                                <div style="display:flex;gap:5px;flex-wrap:wrap">
+                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('bio')" style="font-size:0.69rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col)">+ Bio 3 บรรทัด</button>
+                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('link')" style="font-size:0.69rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col)">+ Link in Bio</button>
+                                    <button type="button" class="cozy-btn" onclick="insertTextToSocialDesc('hashtags')" style="font-size:0.69rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col)">+ Hashtags หลัก</button>
+                                    <button type="button" class="cozy-btn" onclick="switchSocialWorkspaceTab('affiliate')" style="font-size:0.69rem;padding:3px 8px;background:rgba(245,158,11,0.14);color:#d97706;border:1px solid rgba(245,158,11,0.4);font-weight:800">+ แนบสินค้า Amazon</button>
                                 </div>
                             </div>
-                            <textarea id="socialHubDescInput" rows="4" class="input-clean" placeholder="คำอธิบายวิดีโอ แฮชแท็ก และพิกัดสินค้า..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:8px 12px;border-radius:8px;font-size:0.82rem"></textarea>
+                            <textarea id="socialHubDescInput" rows="5" class="input-clean" placeholder="เขียนแคปชั่น คำอธิบายสินค้า แฮชแท็ก #TikTokMadeMeBuyIt #AmazonFinds และพิกัดสินค้า..." style="width:100%;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);padding:9px 12px;border-radius:10px;font-size:0.82rem;line-height:1.5"></textarea>
                         </div>
 
-                        <!-- Platforms and Privacy Settings Row -->
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px">
+                        <!-- Target Platforms (2x2 Clean Tile Grid) & Privacy Selector -->
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:12px;padding:13px 14px">
                             <!-- Platform Checkboxes -->
                             <div>
-                                <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
-                                    🌐 เลือกแพลตฟอร์มปลายทาง (Platforms):
+                                <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);margin-bottom:8px">
+                                    🌐 แพลตฟอร์มปลายทาง (Target Platforms):
                                 </div>
-                                <div style="display:flex;flex-direction:column;gap:6px">
-                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_youtube">
-                                        <input type="checkbox" id="socialPlat_youtube" value="youtube" disabled>
-                                        <span>🔴 YouTube (Shorts/Video)</span>
-                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_youtube"></span>
+                                <div class="social-platform-checks-grid">
+                                    <label class="social-plat-check-tile" id="socialPlatLabel_youtube" style="border-left:3px solid #ef4444">
+                                        <input type="checkbox" id="socialPlat_youtube" value="youtube" disabled style="margin-top:2px">
+                                        <div style="min-width:0">
+                                            <div style="font-weight:800;color:var(--text-main)">🔴 YouTube Shorts</div>
+                                            <div style="font-size:0.68rem;color:var(--text-sub)" id="socialPlatHint_youtube"></div>
+                                        </div>
                                     </label>
-                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_instagram">
-                                        <input type="checkbox" id="socialPlat_instagram" value="instagram" disabled>
-                                        <span>📸 Instagram Reels</span>
-                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_instagram"></span>
+                                    <label class="social-plat-check-tile" id="socialPlatLabel_instagram" style="border-left:3px solid #ec4899">
+                                        <input type="checkbox" id="socialPlat_instagram" value="instagram" disabled style="margin-top:2px">
+                                        <div style="min-width:0">
+                                            <div style="font-weight:800;color:var(--text-main)">📸 IG Reels</div>
+                                            <div style="font-size:0.68rem;color:var(--text-sub)" id="socialPlatHint_instagram"></div>
+                                        </div>
                                     </label>
-                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_facebook">
-                                        <input type="checkbox" id="socialPlat_facebook" value="facebook" disabled>
-                                        <span>📘 Facebook Page / Reels</span>
-                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_facebook"></span>
+                                    <label class="social-plat-check-tile" id="socialPlatLabel_facebook" style="border-left:3px solid #3b82f6">
+                                        <input type="checkbox" id="socialPlat_facebook" value="facebook" disabled style="margin-top:2px">
+                                        <div style="min-width:0">
+                                            <div style="font-weight:800;color:var(--text-main)">📘 FB Page Reels</div>
+                                            <div style="font-size:0.68rem;color:var(--text-sub)" id="socialPlatHint_facebook"></div>
+                                        </div>
                                     </label>
-                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer" id="socialPlatLabel_tiktok">
-                                        <input type="checkbox" id="socialPlat_tiktok" value="tiktok" disabled>
-                                        <span>🎵 TikTok</span>
-                                        <span style="font-size:0.7rem;color:var(--text-sub)" id="socialPlatHint_tiktok"></span>
+                                    <label class="social-plat-check-tile" id="socialPlatLabel_tiktok" style="border-left:3px solid #14b8a6">
+                                        <input type="checkbox" id="socialPlat_tiktok" value="tiktok" disabled style="margin-top:2px">
+                                        <div style="min-width:0">
+                                            <div style="font-weight:800;color:var(--text-main)">🎵 TikTok</div>
+                                            <div style="font-size:0.68rem;color:var(--text-sub)" id="socialPlatHint_tiktok"></div>
+                                        </div>
                                     </label>
                                 </div>
                             </div>
 
                             <!-- Privacy Radios -->
-                            <div>
-                                <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);margin-bottom:8px">
-                                    🔒 ระดับการมองเห็น (Privacy):
+                            <div style="display:flex;flex-direction:column;justify-content:space-between">
+                                <div>
+                                    <div style="font-size:0.78rem;font-weight:800;color:var(--text-main);margin-bottom:8px">
+                                        🔒 ระดับการมองเห็น (Visibility / Privacy):
+                                    </div>
+                                    <div style="display:flex;flex-direction:column;gap:8px">
+                                        <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-main);cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);padding:8px 10px;border-radius:9px">
+                                            <input type="radio" name="socialPrivacy" value="private" id="socialPrivacyPrivate" checked>
+                                            <span>🔒 ส่วนตัว (Private / Self-only — แนะนำสำหรับทดสอบ)</span>
+                                        </label>
+                                        <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-main);cursor:pointer;background:var(--bg-sub);border:1px solid var(--border-col);padding:8px 10px;border-radius:9px">
+                                            <input type="radio" name="socialPrivacy" value="public" id="socialPrivacyPublic">
+                                            <span>🌍 สาธารณะ (Public — เผยแพร่ให้ทุกคนเห็นทันที)</span>
+                                        </label>
+                                    </div>
                                 </div>
-                                <div style="display:flex;flex-direction:column;gap:8px">
-                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
-                                        <input type="radio" name="socialPrivacy" value="private" id="socialPrivacyPrivate" checked>
-                                        <span>🔒 ส่วนตัว (Private / Self-only — ปลอดภัยสำหรับทดสอบ)</span>
-                                    </label>
-                                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-main);cursor:pointer">
-                                        <input type="radio" name="socialPrivacy" value="public" id="socialPrivacyPublic">
-                                        <span>🌍 สาธารณะ (Public — ผู้ชมทุกคนเห็นได้ทันที)</span>
-                                    </label>
-                                </div>
-                                <div style="font-size:0.7rem;color:var(--text-sub);margin-top:10px;line-height:1.4">
-                                    ⚠️ <strong>ข้อจำกัด:</strong> IG Reels รองรับเฉพาะโหมดสาธารณะ • TikTok ที่ยังไม่ผ่าน audit โพสต์ได้เฉพาะส่วนตัว (Self-only)
+                                <div style="font-size:0.7rem;color:var(--text-sub);margin-top:8px;line-height:1.4">
+                                    ⚠️ IG Reels รองรับเฉพาะโหมดสาธารณะ • TikTok ที่ยังไม่ผ่าน audit โพสต์ได้เฉพาะส่วนตัว
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Action Buttons Row -->
-                        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px">
-                            <button type="button" id="btnSocialPreview" class="cozy-btn gold" onclick="previewSocialPost()" style="font-size:0.86rem;font-weight:800;padding:8px 18px;display:inline-flex;align-items:center;gap:6px">
-                                👀 ตรวจสอบก่อนโพสต์
+                        <!-- On-Amazon Reminder Bar -->
+                        <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.75rem">
+                            <span style="color:var(--text-main)">🛒 <strong>อัปโหลดขึ้น Amazon ด้วย?</strong> ใช้ไฟล์ Clean Master (<strong>No Price Mentions</strong> • <strong>No TikTok Watermarks</strong> • <strong>1–3 mins</strong>) ที่ Amazon Creator Hub</span>
+                            <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" style="color:#d97706;font-weight:900;text-decoration:underline;white-space:nowrap">เปิด amazon.com/creatorhub ↗</a>
+                        </div>
+
+                        <!-- Action Buttons Row (Dry-Run & Post) -->
+                        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+                            <button type="button" id="btnSocialPreview" class="cozy-btn gold" onclick="previewSocialPost()" style="font-size:0.86rem;font-weight:800;padding:10px 20px;display:inline-flex;align-items:center;gap:6px">
+                                👀 1. ตรวจสอบก่อนโพสต์ (Dry-Run)
                             </button>
-                            <button type="button" id="btnSocialConfirm" class="cozy-btn green" onclick="confirmSocialPost()" disabled style="font-size:0.86rem;font-weight:800;padding:8px 18px;opacity:0.4;cursor:not-allowed;display:inline-flex;align-items:center;gap:6px">
-                                🚀 ยืนยันโพสต์จริง
+                            <button type="button" id="btnSocialConfirm" class="cozy-btn green" onclick="confirmSocialPost()" disabled style="font-size:0.86rem;font-weight:800;padding:10px 20px;opacity:0.4;cursor:not-allowed;display:inline-flex;align-items:center;gap:6px">
+                                🚀 2. ยืนยันโพสต์จริง
                             </button>
                             <span id="socialPostStatusMsg" style="font-size:0.8rem;color:var(--text-sub);font-weight:600"></span>
                         </div>
@@ -3818,7 +4227,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                         </div>
                         <div>
                             <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">สินค้า Affiliate ที่ผูกในคลิป:</label>
-                            <input type="text" id="cqAffiliateInput" class="input-clean" placeholder="เช่น วิทยุฉุกเฉินโซลาร์เซลล์ / LifeStraw..." style="width:100%;background:var(--bg-card)">
+                            <input type="text" id="cqAffiliateInput" class="input-clean" placeholder="เช่น COSRX Snail Mucin / resqme / LifeStraw..." style="width:100%;background:var(--bg-card)">
                         </div>
                         <div>
                             <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">สคริปต์บทพูด / แคปชั่นเตรียมโพสต์:</label>
@@ -3826,7 +4235,7 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
                         </div>
                         <div>
                             <label style="font-size:0.75rem;font-weight:700;color:var(--text-main);display:block;margin-bottom:3px">แฮชแท็ก (Hashtags):</label>
-                            <input type="text" id="cqHashtagsInput" class="input-clean" placeholder="#หาทำไปเรื่อย #thedailyfindz #รีวิวของใช้" style="width:100%;background:var(--bg-card)">
+                            <input type="text" id="cqHashtagsInput" class="input-clean" placeholder="#หาทำไปเรื่อย #thedailyfindz #AmazonFinds" style="width:100%;background:var(--bg-card)">
                         </div>
                         <div style="display:flex;gap:8px">
                             <button type="button" class="cozy-btn green" onclick="saveContentQueueItem()" style="flex:1;font-weight:800;padding:8px 12px">💾 บันทึกลงคิวคอนเทนต์</button>
@@ -3849,49 +4258,102 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
         <!-- TAB 3: AFFILIATE MANAGER (#socialWsTab_affiliate)               -->
         <!-- =============================================================== -->
         <div id="socialWsTab_affiliate" style="display:none">
-            <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px;margin-bottom:14px">
-                <strong style="font-size:0.92rem;color:var(--text-main);display:block;margin-bottom:10px">🛒 เพิ่ม / แก้ไขลิงก์สินค้า Affiliate ทำเงิน</strong>
+            <!-- Add / Edit Affiliate Item Form -->
+            <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:14px;padding:16px;margin-bottom:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+                    <strong style="font-size:0.94rem;color:var(--text-main)">🛒 เพิ่ม / แก้ไขสินค้าตะกร้า Amazon &amp; Affiliate ทำเงิน</strong>
+                    <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" style="font-size:0.75rem;font-weight:800;color:#d97706;text-decoration:none">🎬 อัปโหลดคลิปแท็ก ASIN บน Amazon Creator Hub ↗</a>
+                </div>
                 <input type="hidden" id="afIdInput" value="">
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end">
                     <div>
-                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">ชื่อสินค้า Affiliate:</label>
-                        <input type="text" id="afNameInput" class="input-clean" placeholder="เช่น วิทยุฉุกเฉินโซลาร์เซลล์ 5-in-1" style="width:100%;background:var(--bg-card)">
+                        <label style="font-size:0.73rem;font-weight:700;display:block;margin-bottom:3px">ชื่อสินค้า Affiliate:</label>
+                        <input type="text" id="afNameInput" class="input-clean" placeholder="เช่น COSRX Snail Mucin..." style="width:100%;background:var(--bg-card)">
                     </div>
                     <div>
-                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">แพลตฟอร์ม:</label>
+                        <label style="font-size:0.73rem;font-weight:700;display:block;margin-bottom:3px">แพลตฟอร์ม:</label>
                         <select id="afPlatformSelect" class="input-clean" style="width:100%;background:var(--bg-card)">
+                            <option value="Amazon">Amazon</option>
                             <option value="Shopee">Shopee</option>
                             <option value="Lazada">Lazada</option>
                             <option value="TikTok Shop">TikTok Shop</option>
-                            <option value="Amazon">Amazon</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">ลิงก์ Affiliate จริง (URL):</label>
-                        <input type="text" id="afUrlInput" class="input-clean" placeholder="วางลิงก์ Affiliate จริง เช่น https://s.shopee.co.th/..." style="width:100%;background:var(--bg-card)">
+                        <label style="font-size:0.73rem;font-weight:700;display:block;margin-bottom:3px">ASIN (สำหรับ Amazon):</label>
+                        <input type="text" id="afAsinInput" class="input-clean" placeholder="เช่น B00PBX3L7K" style="width:100%;background:var(--bg-card);font-family:monospace">
                     </div>
                     <div>
-                        <label style="font-size:0.74rem;font-weight:700;display:block;margin-bottom:3px">ค่าคอมมิชชั่น:</label>
-                        <input type="text" id="afCommissionInput" class="input-clean" placeholder="เช่น 12% - 18%" style="width:100%;background:var(--bg-card)">
+                        <label style="font-size:0.73rem;font-weight:700;display:block;margin-bottom:3px">หมวดหมู่ (Category):</label>
+                        <select id="afCategorySelect" class="input-clean" style="width:100%;background:var(--bg-card)">
+                            <option value="Beauty & Skincare">Beauty &amp; Skincare</option>
+                            <option value="Cleaning Tech">Cleaning Tech</option>
+                            <option value="Aesthetic Gadgets">Aesthetic Gadgets</option>
+                            <option value="Home & Organization">Home &amp; Organization</option>
+                            <option value="Car & Safety">Car &amp; Safety</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:0.73rem;font-weight:700;display:block;margin-bottom:3px">ลิงก์สินค้า / Affiliate URL:</label>
+                        <input type="text" id="afUrlInput" class="input-clean" placeholder="https://www.amazon.com/dp/..." style="width:100%;background:var(--bg-card)">
+                    </div>
+                    <div>
+                        <label style="font-size:0.73rem;font-weight:700;display:block;margin-bottom:3px">ค่าคอมมิชชัน:</label>
+                        <input type="text" id="afCommissionInput" class="input-clean" placeholder="เช่น 8% - 10%" style="width:100%;background:var(--bg-card)">
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-top:10px">
+                    <div>
+                        <label style="font-size:0.73rem;font-weight:700;display:block;margin-bottom:3px">💡 จุดขาย / ทำไมถึงไวรัล (Why It Sells Hook):</label>
+                        <input type="text" id="afWhySellsInput" class="input-clean" placeholder="อธิบายเหตุผลที่คนหยุดดูและกดสั่งซื้อ..." style="width:100%;background:var(--bg-card)">
                     </div>
                     <div style="display:flex;gap:6px">
-                        <button type="button" class="cozy-btn green" onclick="saveAffiliateProductItem()" style="flex:1;font-weight:800;padding:8px 12px">💾 บันทึกสินค้า Affiliate</button>
+                        <button type="button" class="cozy-btn green" onclick="saveAffiliateProductItem()" style="font-weight:800;padding:8px 14px">💾 บันทึกสินค้า</button>
                         <button type="button" class="cozy-btn" onclick="resetAffiliateProductForm()" style="padding:8px 10px;background:var(--bg-card);border:1px solid var(--border-col)">ล้าง</button>
                     </div>
                 </div>
             </div>
 
-            <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:12px;padding:16px">
-                <strong style="font-size:0.9rem;color:var(--text-main);display:block;margin-bottom:10px">📦 ตารางตะกร้าสินค้า Affiliate (กดคัดลอกลิงก์ หรือแนบเข้าแคปชั่นโพสต์ในคลิกเดียว)</strong>
-                <div class="table-wrap">
+            <!-- Affiliate Showcase Controls: Category Pills + Search + View Mode -->
+            <div style="background:var(--bg-sub);border:1px solid var(--border-col);border-radius:14px;padding:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+                    <div>
+                        <strong style="font-size:0.94rem;color:var(--text-main)">📦 ตะกร้าสินค้า Affiliate &amp; Amazon Viral Basket</strong>
+                        <div style="font-size:0.74rem;color:var(--text-sub);margin-top:2px">ดู ASIN, จุดขาย Why It Sells, เปิดหน้า Amazon ในคลิกเดียว หรือแนบลิงก์เข้าแคปชั่นโพสต์</div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <input type="text" id="socialAffiliateSearchInput" class="input-clean" placeholder="🔍 ค้นหาชื่อ, ASIN, #tag..." oninput="renderSocialWorkspaceUI()" style="padding:6px 10px;font-size:0.76rem;background:var(--bg-card);min-width:190px">
+                        <div style="display:inline-flex;background:var(--bg-card);border:1px solid var(--border-col);border-radius:9px;padding:2px">
+                            <button type="button" id="btnAfView_cards" class="cozy-btn" onclick="setSocialAffiliateViewMode('cards')" style="font-size:0.72rem;padding:4px 9px;border-radius:7px;background:#0284c7;color:#ffffff;border:none;font-weight:800">🃏 การ์ด</button>
+                            <button type="button" id="btnAfView_table" class="cozy-btn" onclick="setSocialAffiliateViewMode('table')" style="font-size:0.72rem;padding:4px 9px;border-radius:7px;background:transparent;color:var(--text-main);border:none;font-weight:700">📋 ตาราง</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pill Buttons -->
+                <div class="social-filter-pills" id="socialAffiliateCategoryFilterBar" style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-soft)">
+                    <button type="button" class="cozy-btn active" data-af-cat="All" onclick="filterSocialAffiliateCategory('All')" id="afCatBtn_All" style="font-size:0.75rem;padding:5px 12px;border-radius:99px;background:#0284c7;color:#ffffff;border:none;font-weight:800">🌟 All</button>
+                    <button type="button" class="cozy-btn" data-af-cat="Beauty & Skincare" onclick="filterSocialAffiliateCategory('Beauty & Skincare')" id="afCatBtn_Beauty_Skincare" style="font-size:0.75rem;padding:5px 12px;border-radius:99px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:700">✨ Beauty &amp; Skincare</button>
+                    <button type="button" class="cozy-btn" data-af-cat="Cleaning Tech" onclick="filterSocialAffiliateCategory('Cleaning Tech')" id="afCatBtn_Cleaning_Tech" style="font-size:0.75rem;padding:5px 12px;border-radius:99px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:700">🧽 Cleaning Tech</button>
+                    <button type="button" class="cozy-btn" data-af-cat="Aesthetic Gadgets" onclick="filterSocialAffiliateCategory('Aesthetic Gadgets')" id="afCatBtn_Aesthetic_Gadgets" style="font-size:0.75rem;padding:5px 12px;border-radius:99px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:700">💡 Aesthetic Gadgets</button>
+                    <button type="button" class="cozy-btn" data-af-cat="Home & Organization" onclick="filterSocialAffiliateCategory('Home & Organization')" id="afCatBtn_Home_Organization" style="font-size:0.75rem;padding:5px 12px;border-radius:99px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:700">🏠 Home &amp; Organization</button>
+                    <button type="button" class="cozy-btn" data-af-cat="Car & Safety" onclick="filterSocialAffiliateCategory('Car & Safety')" id="afCatBtn_Car_Safety" style="font-size:0.75rem;padding:5px 12px;border-radius:99px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-col);font-weight:700">🚗 Car &amp; Safety</button>
+                </div>
+
+                <!-- Card Grid View (Default) -->
+                <div id="socialAffiliateCardsGrid" class="social-affiliate-cards-grid"></div>
+
+                <!-- Table View (Toggleable) -->
+                <div class="table-wrap" id="socialAffiliateTableWrap" style="display:none">
                     <table style="width:100%;font-size:0.8rem">
                         <thead>
                             <tr>
-                                <th>ชื่อสินค้า</th>
-                                <th>แพลตฟอร์ม</th>
-                                <th>ลิงก์ Affiliate จริง</th>
-                                <th>คอมมิชชั่น</th>
-                                <th style="text-align:right">จัดการ / ดึงเข้าโพสต์</th>
+                                <th>สินค้า &amp; ASIN</th>
+                                <th>หมวดหมู่ / แพลตฟอร์ม</th>
+                                <th>Why It Sells (จุดขาย)</th>
+                                <th>คอมมิชชัน</th>
+                                <th style="text-align:right">จัดการ / เปิด Amazon</th>
                             </tr>
                         </thead>
                         <tbody id="socialAffiliateTableBody"></tbody>
@@ -4458,40 +4920,136 @@ def generate_html_dashboard(report: dict, filepath: str) -> str:
 
     <!-- 1. Brand Hero Banner -->
     <div class="tdf-hero-banner" style="background:linear-gradient(135deg,#ffffff 0%,#fbf9f5 100%);border:1px solid #eadece;border-radius:16px;padding:24px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:18px;box-shadow:0 2px 10px rgba(140,122,107,0.06)">
-        <div style="max-width:700px">
+        <div style="max-width:720px">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
                 <span style="font-size:2rem;line-height:1">🛍️</span>
                 <div>
-                    <h1 style="font-size:1.45rem;font-weight:900;color:#1c1917;margin:0;letter-spacing:-0.4px">THE DAILY FINDS — Curated Home, Gadget & Style</h1>
-                    <div style="font-size:0.84rem;font-weight:800;color:#57534e;margin-top:2px">Shopee Affiliate ➔ Dropshipping Hub โดย Nova Vance</div>
+                    <h1 style="font-size:1.45rem;font-weight:900;color:#1c1917;margin:0;letter-spacing:-0.4px">THE DAILY FINDS — Curated Home, Gadget &amp; Style</h1>
+                    <div style="font-size:0.84rem;font-weight:800;color:#57534e;margin-top:2px">Amazon Influencer (On-Amazon Showcase) &amp; Shopee Affiliate Hub โดย Nova Vance</div>
                 </div>
             </div>
             <p style="font-size:0.88rem;color:#44403c;margin:10px 0 16px 0;line-height:1.55">
-                ร้านค้าคัดสรรสินค้าแฟชั่น ของแต่งบ้าน และแกดเจ็ตมินิมอลเกาหลี-ญี่ปุ่น คุมโทนอุ่น คอนเทนต์ภาพคอลลาจและคลิปสั้น ไม่ต้องออกหน้ากล้อง แปะตะกร้า Shopee Affiliate รับค่าคอมมิชชั่น 10–15% ต่อชิ้น เมื่อเจอ Winning Items ต่อยอดสู่ Dropshipping เต็มรูปแบบ เชื่อมต่อระบบบัญชี SQLite อัตโนมัติ
+                ศูนย์รวมสินค้าไวรัลทำเงินทั้งฝั่ง <strong>Amazon Influencer (On-Amazon + ASIN Showcase 10 รายการไวรัล)</strong> และ <strong>Shopee Affiliate 30 รายการ</strong> คอนเทนต์รีวิวไม่ต้องออกหน้ากล้อง ยิงลง YouTube (@thedailyfindz), IG (@thedailyfindz.ai), FB (@thedailyfindz.studio) และ Amazon Creator Hub เชื่อมต่อบัญชี SQLite อัตโนมัติ
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="cozy-btn" onclick="openStudioDeliverablesModal('ONLINE_STORE')" style="background:#8c7a6b;color:#ffffff;font-size:0.8rem;padding:7px 15px;border-radius:10px;font-weight:800;box-shadow:0 2px 6px rgba(140,122,107,0.25)">✨ เปิดโชว์รูม 30 สินค้าคัดสรร & แผนงานด่วน</button>
+                <button class="cozy-btn" onclick="openStudioDeliverablesModal('ONLINE_STORE')" style="background:#8c7a6b;color:#ffffff;font-size:0.8rem;padding:7px 15px;border-radius:10px;font-weight:800;box-shadow:0 2px 6px rgba(140,122,107,0.25)">✨ เปิดโชว์รูม Amazon &amp; Shopee 30+10 รายการ</button>
+                <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" class="cozy-btn tdf-keep-color" style="background:#232f3e;color:#ff9900;border:1px solid #f59e0b;font-size:0.8rem;padding:7px 15px;border-radius:10px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:5px">🛒 Amazon Creator Hub ↗</a>
+                <button class="cozy-btn" onclick="openSocialAffiliateWorkspace()" style="background:#fffbeb;border:1px solid #f59e0b;color:#92400e;font-size:0.8rem;padding:7px 15px;border-radius:10px;font-weight:800">📡 จัดการตะกร้า Amazon ใน Social Hub</button>
                 <button class="cozy-btn" onclick="submitQuickStoreOrder('ONLINE_STORE', 'THE DAILY FINDS Curated Order (TDF-HOME-01)', 27.86)" style="background:#ffffff;border:1px solid #8c7a6b;color:#44403c;font-size:0.8rem;padding:7px 15px;border-radius:10px;font-weight:800">🧪 จำลองออเดอร์ Affiliate เข้าบัญชีเทส (+$27.86)</button>
                 <button class="cozy-btn" onclick="openLiveIntegrationsModal()" style="background:#f5f0e8;border:1px solid #d6cebf;color:#1c1917;font-size:0.8rem;padding:7px 15px;border-radius:10px;font-weight:700">🔌 ตั้งค่าเชื่อม Payment / API จริง</button>
             </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:265px">
             <div style="background:#ffffff;border:1px solid #eadece;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
                 <span style="font-size:0.78rem;color:#57534e;font-weight:700">💵 ยอดขายสะสม (Test Store):</span>
                 <strong style="color:#1c1917;font-size:1.1rem;font-weight:900" id="storePageTestRevVal">${v_store:+,.2f}</strong>
             </div>
             <div style="background:#ffffff;border:1px solid #eadece;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:0.78rem;color:#57534e;font-weight:700">📈 ค่าคอมมิชชั่นเฉลี่ย:</span>
-                <strong style="color:#b45309;font-size:0.95rem;font-weight:800">10% – 15% / ชิ้น</strong>
+                <span style="font-size:0.78rem;color:#57534e;font-weight:700">🛒 คลัง Amazon Trending:</span>
+                <strong class="text-amber tdf-keep-color" style="color:#d97706;font-size:0.95rem;font-weight:900">10 Viral ASINs พร้อมแท็ก</strong>
             </div>
             <div style="background:#ffffff;border:1px solid #eadece;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
-                <span style="font-size:0.78rem;color:#57534e;font-weight:700">📦 คลังสินค้าคัดสรร:</span>
-                <strong style="color:#1c1917;font-size:0.95rem;font-weight:800">30 Winning Items</strong>
+                <span style="font-size:0.78rem;color:#57534e;font-weight:700">📦 คลัง Shopee Winning:</span>
+                <strong style="color:#1c1917;font-size:0.95rem;font-weight:800">30 Winning Items (10–15%)</strong>
             </div>
             <div style="background:#ffffff;border:1px solid #eadece;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
                 <span style="font-size:0.78rem;color:#57534e;font-weight:700">💎 อัตรากำไรขั้นต้น (Margin):</span>
                 <strong style="color:#059669;font-size:0.95rem;font-weight:800">94.8% (Lean Model)</strong>
             </div>
+        </div>
+    </div>
+
+    <!-- 1.5 Dedicated Amazon Influencer & On-Amazon Showcase Card -->
+    <div class="tdf-card" id="amazonInfluencerShowcaseCard" style="background:#ffffff;border:2px solid #f59e0b;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 4px 16px rgba(245,158,11,0.12)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #fde68a">
+            <div>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px">
+                    <span class="tdf-keep-color" style="background:#232f3e;color:#ff9900;font-size:0.72rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:0.3px">ON-AMAZON INFLUENCER SHOWCASE</span>
+                    <h3 style="font-size:1.15rem;font-weight:900;color:#1c1917;margin:0">🛒 Amazon Influencer &amp; On-Amazon Video Upload Guide</h3>
+                </div>
+                <p style="font-size:0.82rem;color:#44403c;margin:3px 0 0 0">เอาคลิปวิดีโอรีวิวสินค้าลงหน้า Amazon Product Page โดยตรงผ่าน <strong>amazon.com/creatorhub</strong> เพื่อรับค่าคอมมิชชันจากผู้ซื้อที่กดดูคลิปบน Amazon</p>
+            </div>
+            <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" class="cozy-btn tdf-keep-color" style="background:#ff9900;color:#111827;border:1px solid #d97706;font-size:0.82rem;padding:9px 16px;border-radius:10px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(245,158,11,0.28)">
+                🚀 เปิด Amazon Creator Hub (amazon.com/creatorhub) ↗
+            </a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;align-items:stretch">
+            <!-- Upload Instructions for amazon.com/creatorhub -->
+            <div style="background:#fbf9f5;border:1px solid #eadece;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+                <div>
+                    <div style="font-size:0.9rem;font-weight:900;color:#1c1917;margin-bottom:10px">📤 ขั้นตอนอัปโหลดขึ้น Amazon Creator Hub (amazon.com/creatorhub):</div>
+                    <div style="display:flex;flex-direction:column;gap:8px;font-size:0.79rem;color:#44403c">
+                        <div style="background:#ffffff;border:1px solid #eadece;border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:flex-start">
+                            <span class="tdf-keep-color" style="background:#232f3e;color:#ff9900;font-weight:900;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.74rem;flex-shrink:0">1</span>
+                            <div><strong>เตรียมไฟล์ Clean Master (.MP4):</strong> ดาวน์โหลดคลิปสะอาดไร้ลายน้ำจาก Social Hub (9:16 หรือ 16:9 ความละเอียด 1080p)</div>
+                        </div>
+                        <div style="background:#ffffff;border:1px solid #eadece;border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:flex-start">
+                            <span class="tdf-keep-color" style="background:#232f3e;color:#ff9900;font-weight:900;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.74rem;flex-shrink:0">2</span>
+                            <div><strong>ล็อกอินเข้า <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" style="color:#b45309;font-weight:900;text-decoration:underline">amazon.com/creatorhub</a>:</strong> เลือกเมนู <em>Manage Content ➔ Upload Video</em> จากแดชบอร์ด Influencer</div>
+                        </div>
+                        <div style="background:#ffffff;border:1px solid #eadece;border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:flex-start">
+                            <span class="tdf-keep-color" style="background:#232f3e;color:#ff9900;font-weight:900;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.74rem;flex-shrink:0">3</span>
+                            <div><strong>แท็ก ASIN สินค้า (Tag Products):</strong> คัดลอกรหัส <strong>ASIN</strong> จากการ์ดสินค้าด้านล่างไปค้นหาและแนบเข้าคลิป</div>
+                        </div>
+                        <div style="background:#ffffff;border:1px solid #eadece;border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:flex-start">
+                            <span class="tdf-keep-color" style="background:#232f3e;color:#ff9900;font-weight:900;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.74rem;flex-shrink:0">4</span>
+                            <div><strong>ส่งตรวจขึ้นหน้าสินค้าจริง (On-Amazon):</strong> Amazon ตรวจ 1–3 วัน ก่อนนำคลิปไปแสดงในส่วน <em>Videos for this product</em></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strict On-Amazon Video Specs -->
+            <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+                <div>
+                    <div style="font-size:0.9rem;font-weight:900;color:#92400e;margin-bottom:10px">📏 สเปกวิดีโอบังคับสำหรับ On-Amazon Showcase (Video Specs):</div>
+                    <div style="display:flex;flex-direction:column;gap:8px">
+                        <div style="background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #dc2626;border-radius:10px;padding:10px 12px">
+                            <div style="font-size:0.84rem;font-weight:900;color:#991b1b">🚫 No Price Mentions (ห้ามพูดหรือขึ้นราคา)</div>
+                            <div style="font-size:0.76rem;color:#44403c;margin-top:2px;line-height:1.4">ห้ามระบุราคา ตัวเลขส่วนลด หรือคำว่า "ถูก/ลด %" ในเสียงหรือตัวอักษร เพราะราคา Amazon เปลี่ยนตลอดและจะถูก Reject ทันที</div>
+                        </div>
+                        <div style="background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ea580c;border-radius:10px;padding:10px 12px">
+                            <div style="font-size:0.84rem;font-weight:900;color:#9a3412">🚫 No TikTok Watermarks (ห้ามมีลายน้ำทุกแอป)</div>
+                            <div style="font-size:0.76rem;color:#44403c;margin-top:2px;line-height:1.4">ห้ามนำไฟล์ที่มีโลโก้ TikTok, IG Reels, หรือ CapCut ท้ายคลิปมาอัปโหลดเด็ดขาด ต้องใช้ไฟล์ Clean Master เท่านั้น</div>
+                        </div>
+                        <div style="background:#ffffff;border:1px solid #86efac;border-left:4px solid #059669;border-radius:10px;padding:10px 12px">
+                            <div style="font-size:0.84rem;font-weight:900;color:#065f46">⏱️ 1-3 mins (ความยาวแนะนำ 1–3 นาที โชว์ใช้จริง)</div>
+                            <div style="font-size:0.76rem;color:#44403c;margin-top:2px;line-height:1.4">คลิปแนว Review/Demo ความยาว <strong>1-3 mins</strong> แสดงสินค้าให้เห็นชัดตั้งแต่วินาทีแรก พูดตามจริง ไม่อ้างสรรพคุณเกินจริง</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="cozy-btn" onclick="copyAllAmazonAsins()" style="flex:1;justify-content:center;background:#ffffff;border:1px solid #d97706;color:#92400e;font-size:0.77rem;padding:8px 12px;border-radius:9px;font-weight:800">📋 คัดลอก ASIN ทั้ง 10 รายการ</button>
+                    <button type="button" class="cozy-btn" onclick="openSocialAffiliateWorkspace()" style="flex:1;justify-content:center;background:#8c7a6b;color:#ffffff;border:none;font-size:0.77rem;padding:8px 12px;border-radius:9px;font-weight:800">📡 ไปหน้า Social Affiliate Manager</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1.6 Amazon Trending & Viral Items Showcase Grid -->
+    <div class="tdf-card" id="amazonViralShowroomCard" style="background:#ffffff;border:1.5px solid #f59e0b;border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 2px 10px rgba(245,158,11,0.08)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #fde68a">
+            <div>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+                    <span style="font-size:1.3rem">🔥</span>
+                    <h3 style="font-size:1.15rem;font-weight:900;color:#1c1917;margin:0">Amazon Trending &amp; Viral Items Showcase (10 Winning ASINs)</h3>
+                </div>
+                <p style="font-size:0.8rem;color:#44403c;margin:3px 0 0 0">รวมสินค้าไวรัล Amazon พร้อมป้าย <strong>Amazon Viral</strong>, ชิปคัดลอก <strong>ASIN</strong>, เหตุผล <em>Why It Sells</em> และปุ่มลิงก์ตรงไปหน้า <code>amazon.com/dp/&lt;ASIN&gt;</code> ในคลิกเดียว</p>
+            </div>
+            <!-- Amazon Category Filter Pills -->
+            <div style="display:flex;gap:6px;flex-wrap:wrap" id="amazonStoreFilterBar">
+                <button type="button" class="cozy-btn tdf-keep-color" data-amz-cat="All" onclick="filterAmazonStoreCatalog('All')" style="font-size:0.75rem;padding:6px 12px;background:#232f3e;color:#ff9900;border:1px solid #232f3e;border-radius:99px;font-weight:900">🌟 ทั้งหมด (10)</button>
+                <button type="button" class="cozy-btn" data-amz-cat="Beauty & Skincare" onclick="filterAmazonStoreCatalog('Beauty & Skincare')" style="font-size:0.75rem;padding:6px 12px;background:#f5f0e8;color:#44403c;border:1px solid #d6cebf;border-radius:99px;font-weight:700">✨ Beauty &amp; Skincare (1)</button>
+                <button type="button" class="cozy-btn" data-amz-cat="Cleaning Tech" onclick="filterAmazonStoreCatalog('Cleaning Tech')" style="font-size:0.75rem;padding:6px 12px;background:#f5f0e8;color:#44403c;border:1px solid #d6cebf;border-radius:99px;font-weight:700">🧽 Cleaning Tech (2)</button>
+                <button type="button" class="cozy-btn" data-amz-cat="Aesthetic Gadgets" onclick="filterAmazonStoreCatalog('Aesthetic Gadgets')" style="font-size:0.75rem;padding:6px 12px;background:#f5f0e8;color:#44403c;border:1px solid #d6cebf;border-radius:99px;font-weight:700">💡 Aesthetic Gadgets (3)</button>
+                <button type="button" class="cozy-btn" data-amz-cat="Home & Organization" onclick="filterAmazonStoreCatalog('Home & Organization')" style="font-size:0.75rem;padding:6px 12px;background:#f5f0e8;color:#44403c;border:1px solid #d6cebf;border-radius:99px;font-weight:700">🏠 Home &amp; Organization (2)</button>
+                <button type="button" class="cozy-btn" data-amz-cat="Car & Safety" onclick="filterAmazonStoreCatalog('Car & Safety')" style="font-size:0.75rem;padding:6px 12px;background:#f5f0e8;color:#44403c;border:1px solid #d6cebf;border-radius:99px;font-weight:700">🚗 Car &amp; Safety (2)</button>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:14px" id="amazonStoreCatalogGrid">
+            {amazon_product_cards_html}
         </div>
     </div>
 
@@ -10086,6 +10644,74 @@ function filterDailyFindsPageCatalog(cat) {{
     }});
 }}
 
+function filterAmazonStoreCatalog(cat) {{
+    const cards = document.querySelectorAll('#amazonStoreCatalogGrid .tdf-amazon-card');
+    cards.forEach(c => {{
+        if (cat === 'All' || c.getAttribute('data-amz-cat') === cat) {{
+            c.style.display = 'flex';
+        }} else {{
+            c.style.display = 'none';
+        }}
+    }});
+    const bar = document.getElementById('amazonStoreFilterBar');
+    if (bar) {{
+        bar.querySelectorAll('button[data-amz-cat]').forEach(btn => {{
+            const bCat = btn.getAttribute('data-amz-cat');
+            if (bCat === cat) {{
+                btn.style.background = '#232f3e';
+                btn.style.color = '#ff9900';
+                btn.style.borderColor = '#232f3e';
+                btn.style.fontWeight = '900';
+                btn.classList.add('tdf-keep-color');
+            }} else {{
+                btn.style.background = '#f5f0e8';
+                btn.style.color = '#44403c';
+                btn.style.borderColor = '#d6cebf';
+                btn.style.fontWeight = '700';
+                btn.classList.remove('tdf-keep-color');
+            }}
+        }});
+    }}
+}}
+
+function copyAsinCode(asin, name) {{
+    const cleanAsin = String(asin || '').trim();
+    if (!cleanAsin) return;
+    const msg = `📋 คัดลอก ASIN "${{cleanAsin}}"${{name ? ' (' + name + ')' : ''}} สำหรับแท็กใน Amazon Creator Hub เรียบร้อย!`;
+    if (navigator.clipboard && window.isSecureContext) {{
+        navigator.clipboard.writeText(cleanAsin).then(() => {{
+            if (typeof showGlobalToast === 'function') showGlobalToast(msg);
+            else alert(msg);
+        }}).catch(() => copyTextToClipboard(cleanAsin, msg));
+    }} else {{
+        copyTextToClipboard(cleanAsin, msg);
+    }}
+}}
+
+function copyAllAmazonAsins() {{
+    const items = (APP.studio_deliverables && APP.studio_deliverables.ONLINE_STORE && APP.studio_deliverables.ONLINE_STORE.amazon_products) || [];
+    const text = items.map(item => `${{item.asin}} | ${{item.name}} | https://www.amazon.com/dp/${{item.asin}}`).join('\\n');
+    if (!text) return;
+    const msg = '📋 คัดลอกรายการ ASIN & ลิงก์ตรง Amazon ทั้ง 10 ชิ้นเรียบร้อยแล้ว!';
+    if (navigator.clipboard && window.isSecureContext) {{
+        navigator.clipboard.writeText(text).then(() => {{
+            if (typeof showGlobalToast === 'function') showGlobalToast(msg);
+            else alert(msg);
+        }}).catch(() => copyTextToClipboard(text, msg));
+    }} else {{
+        copyTextToClipboard(text, msg);
+    }}
+}}
+
+function openSocialAffiliateWorkspace() {{
+    switchPage('page-meme-studio');
+    switchSocialWorkspaceTab('affiliate');
+    setTimeout(() => {{
+        const panel = document.getElementById('socialHubPanel');
+        if (panel) panel.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }}, 80);
+}}
+
 function switchDeliverableStudio(studioId) {{
     currentDeliverableStudio = studioId;
     const d = APP.studio_deliverables?.[studioId] || {{}};
@@ -10376,6 +11002,34 @@ function switchDeliverableStudio(studioId) {{
         const milestone = d.milestone_first_10_posts || {{ completed: 0, target: 10, label: "เป้าหมายแรก: โพสต์ 10 ชิ้น & เริ่มมีคนคลิกลิงก์" }};
         const msPct = Math.min(100, Math.round(((milestone.completed || 0) / (milestone.target || 10)) * 100));
 
+        const amazonProds = (d.amazon_products || []).map(ap => {{
+            const asinSafe = htmlEscape(ap.asin || '');
+            const urlSafe = htmlEscape(ap.amazon_url || ('https://www.amazon.com/dp/' + (ap.asin || '')));
+            const safeAsinArg = String(ap.asin || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeNameArg = String(ap.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            return `
+            <div class="store-card" style="background:#ffffff;border:1.5px solid #f59e0b;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+                        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+                            <span style="background:#232f3e;color:#ff9900;font-size:0.68rem;padding:2px 7px;border-radius:6px;font-weight:900">🛒 Amazon Viral</span>
+                            <span style="background:#f5f0e8;color:#44403c;border:1px solid #d6cebf;font-size:0.68rem;padding:2px 7px;border-radius:6px;font-weight:800">${{htmlEscape(ap.category || '')}}</span>
+                        </div>
+                        <button type="button" onclick="copyAsinCode('${{safeAsinArg}}', '${{safeNameArg}}')" style="background:#fef3c7;color:#78350f;border:1px solid #fcd34d;font-size:0.68rem;padding:2px 7px;border-radius:6px;font-weight:900;font-family:monospace;cursor:pointer">ASIN: ${{asinSafe}} 📋</button>
+                    </div>
+                    <strong style="font-size:0.88rem;color:#1c1917;display:block;margin-bottom:3px;line-height:1.3">${{ap.icon ? htmlEscape(ap.icon) + ' ' : ''}}${{htmlEscape(ap.name || '')}}</strong>
+                    <div style="font-size:0.74rem;color:#57534e;margin-bottom:8px">${{htmlEscape(ap.thai_name || '')}}</div>
+                    <div style="background:#fffbeb;border:1px dashed #fcd34d;border-radius:8px;padding:7px 9px;font-size:0.73rem;color:#44403c;line-height:1.4;margin-bottom:10px">
+                        <strong style="color:#92400e">💡 Why It Sells (${{htmlEscape(ap.viral_tag || '#AmazonFinds')}}):</strong> ${{htmlEscape(ap.why_it_sells || '')}}
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #fde68a">
+                    <span style="font-size:0.74rem;font-weight:800;color:#059669">💰 ${{htmlEscape(ap.commission || '4% - 8%')}}</span>
+                    <a href="${{urlSafe}}" target="_blank" rel="noopener" class="cozy-btn" style="background:#ff9900;color:#111827;border:1px solid #d97706;font-size:0.74rem;padding:5px 11px;text-decoration:none;border-radius:8px;font-weight:900">🛒 เปิดหน้า Amazon ↗</a>
+                </div>
+            </div>`;
+        }}).join('');
+
         const prods = (d.products || []).map((p, idx) => `
             <div class="store-card tdf-prod-card" data-cat="${{p.category}}" style="background:#ffffff;border:1px solid #e6dec8;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 0.15s ease,box-shadow 0.15s ease">
                 <div>
@@ -10415,10 +11069,10 @@ function switchDeliverableStudio(studioId) {{
             <!-- Brand Banner -->
             <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e6dec8">
                 <div>
-                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
                         <span style="font-size:1.4rem">✨</span>
                         <h3 style="font-size:1.25rem;font-weight:900;color:#3d352e;margin:0">${{d.brand_name || 'THE DAILY FINDS'}}</h3>
-                        <span style="background:#f5f0e8;color:#8c7a6b;font-size:0.72rem;font-weight:800;padding:2px 8px;border-radius:99px;border:1px solid #e6dec8">Shopee Affiliate & Dropshipping</span>
+                        <span style="background:#232f3e;color:#ff9900;font-size:0.72rem;font-weight:900;padding:2px 9px;border-radius:99px">Amazon Influencer &amp; Shopee Affiliate</span>
                     </div>
                     <p style="font-size:0.8rem;color:#8c7a6b;margin:0">${{d.tagline}}</p>
                 </div>
@@ -10429,6 +11083,21 @@ function switchDeliverableStudio(studioId) {{
                     <span class="top-pill" style="border-color:#0284c7;background:#ffffff"><span>📦 คำสั่งซื้อ:</span> <strong style="color:#0284c7">${{d.affiliate_orders}}</strong></span>
                     <span class="top-pill" style="border-color:#10b981;background:#ffffff"><span>💰 ค่าคอมมิชชั่นสะสม:</span> <strong style="color:#10b981">$${{d.affiliate_earnings_usd?.toLocaleString()}}</strong></span>
                 </div>
+            </div>
+
+            <!-- Amazon Influencer & On-Amazon Creator Hub Strip -->
+            <div style="background:#ffffff;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-bottom:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+                    <div>
+                        <strong style="color:#1c1917;font-size:0.94rem">🛒 Amazon Trending &amp; Viral Items + On-Amazon Creator Hub Showcase (${{(d.amazon_products || []).length}} ASINs)</strong>
+                        <div style="font-size:0.75rem;color:#44403c;margin-top:2px">อัปโหลดคลิป Clean Master ที่ <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" style="color:#b45309;font-weight:900;text-decoration:underline">amazon.com/creatorhub</a> • <strong>🚫 No price mentions</strong> • <strong>🚫 No TikTok watermarks</strong> • <strong>⏱️ 1-3 mins</strong></div>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <a href="https://www.amazon.com/creatorhub" target="_blank" rel="noopener" class="cozy-btn" style="background:#ff9900;color:#111827;border:1px solid #d97706;font-size:0.74rem;padding:6px 12px;text-decoration:none;border-radius:8px;font-weight:900">🚀 เปิด amazon.com/creatorhub ↗</a>
+                        <button type="button" class="cozy-btn" onclick="copyAllAmazonAsins()" style="background:#f5f0e8;color:#3d352e;border:1px solid #d6cebf;font-size:0.74rem;padding:6px 10px;border-radius:8px;font-weight:800">📋 คัดลอก ASIN ทั้งหมด</button>
+                    </div>
+                </div>
+                <div class="store-grid">${{amazonProds}}</div>
             </div>
 
             <!-- Action Items & Milestone Card -->
@@ -10454,7 +11123,7 @@ function switchDeliverableStudio(studioId) {{
             <!-- Curated Products Catalog & Category Filter -->
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
                 <div>
-                    <h4 style="font-size:0.98rem;font-weight:900;color:#3d352e;margin:0">📦 แคตตาล็อกสินค้าคัดสรร 30 รายการ (30 Winning Curated Items):</h4>
+                    <h4 style="font-size:0.98rem;font-weight:900;color:#3d352e;margin:0">📦 แคตตาล็อกสินค้าคัดสรร Shopee 30 รายการ (30 Winning Curated Items):</h4>
                     <p style="font-size:0.76rem;color:#8c7a6b;margin:2px 0 0 0">คัดเฉพาะสินค้าสไตล์มินิมอล ยอดขายปัง และค่าคอมมิชชั่นสูง (${{d.affiliate_commission_rate || '8% - 15%'}})</p>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap" id="tdfCategoryFilterBar">
@@ -13174,6 +13843,7 @@ async function loadSocialHubStats(force = false) {{
             const p = (data.platforms && data.platforms[plat]) ? data.platforms[plat] : {{}};
             const badge = document.getElementById('socialBadge_' + plat);
             const handleEl = document.getElementById('socialHandle_' + plat);
+            const profBtnEl = document.getElementById('socialProfileBtn_' + plat);
             const followEl = document.getElementById('socialFollowers_' + plat);
             const viewsEl = document.getElementById('socialViews_' + plat);
             const postsEl = document.getElementById('socialPosts_' + plat);
@@ -13186,7 +13856,7 @@ async function loadSocialHubStats(force = false) {{
 
             if (badge) {{
                 if (p.connected) {{
-                    badge.textContent = p.can_post ? '🟢 เชื่อมต่อ API + พร้อมโพสต์' : '🟢 เชื่อมต่อโปรไฟล์จริงแล้ว';
+                    badge.textContent = p.can_post ? '🟢 API + พร้อมโพสต์' : '🟢 เชื่อมโปรไฟล์จริง';
                     badge.style.background = '#dcfce7';
                     badge.style.color = '#166534';
                 }} else {{
@@ -13201,11 +13871,13 @@ async function loadSocialHubStats(force = false) {{
                 : (p.handle || p.channel_name || '');
 
             if (handleEl && label) {{
-                if (p.profile_url) {{
-                    handleEl.innerHTML = `<a href="${{p.profile_url}}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${{label}} ↗</a>`;
-                }} else {{
-                    handleEl.textContent = label;
-                }}
+                handleEl.textContent = label;
+                handleEl.title = label;
+            }}
+
+            if (profBtnEl && p.profile_url) {{
+                profBtnEl.href = p.profile_url;
+                if (label) profBtnEl.title = 'เปิดหน้า ' + label;
             }}
 
             if (hqPillEl && label) {{
@@ -13329,6 +14001,7 @@ function switchSocialWorkspaceTab(tabName) {{
 function updateSocialOutboxVideoPreview() {{
     const sel = document.getElementById('socialHubVideoSelect');
     const wrapper = document.getElementById('socialOutboxPreviewWrapper');
+    const emptyBox = document.getElementById('socialOutboxEmptyPreview');
     const player = document.getElementById('socialOutboxVideoPlayer');
     const dlLink = document.getElementById('socialOutboxDownloadLink');
     const fnLabel = document.getElementById('socialOutboxPreviewFilename');
@@ -13336,6 +14009,7 @@ function updateSocialOutboxVideoPreview() {{
 
     if (!val) {{
         if (wrapper) wrapper.style.display = 'none';
+        if (emptyBox) emptyBox.style.display = 'block';
         if (player) {{
             player.removeAttribute('src');
             player.load();
@@ -13347,6 +14021,7 @@ function updateSocialOutboxVideoPreview() {{
     const parts = val.split('/');
     const fname = parts[parts.length - 1] || val;
 
+    if (emptyBox) emptyBox.style.display = 'none';
     if (wrapper) wrapper.style.display = 'block';
     if (fnLabel) fnLabel.textContent = fname;
     if (player) {{
@@ -13516,6 +14191,19 @@ function insertTextToSocialDesc(mode) {{
     descEl.focus();
 }}
 
+let _activeAffiliateCategory = 'All';
+let _affiliateViewMode = 'cards';
+
+function filterSocialAffiliateCategory(cat) {{
+    _activeAffiliateCategory = cat || 'All';
+    renderSocialWorkspaceUI();
+}}
+
+function setSocialAffiliateViewMode(mode) {{
+    _affiliateViewMode = (mode === 'table') ? 'table' : 'cards';
+    renderSocialWorkspaceUI();
+}}
+
 async function loadSocialWorkspace() {{
     try {{
         const res = await fetch('/api/social/workspace');
@@ -13526,6 +14214,14 @@ async function loadSocialWorkspace() {{
     }} catch (err) {{
         console.error('loadSocialWorkspace error:', err);
     }}
+}}
+
+function loadSocialHubWorkspace() {{
+    return loadSocialWorkspace();
+}}
+
+function renderSocialWorkspaceData() {{
+    return renderSocialWorkspaceUI();
 }}
 
 function renderSocialWorkspaceUI() {{
@@ -13565,12 +14261,12 @@ function renderSocialWorkspaceUI() {{
                 const safeId = String(item.id || '').replace(/'/g, "\\'");
                 return `<div style="background:var(--bg-card);border:1px solid var(--border-col);border-radius:10px;padding:12px">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-                        <strong style="font-size:0.86rem;color:var(--text-main)">${{item.title || '(ไม่มีชื่อหัวข้อ)'}}</strong>
+                        <strong style="font-size:0.86rem;color:var(--text-main)">${{htmlEscape(item.title || '(ไม่มีชื่อหัวข้อ)')}}</strong>
                         <span class="pill" style="background:${{st.bg}};color:${{st.col}};font-size:0.7rem;font-weight:800">${{st.label}}</span>
                     </div>
-                    ${{item.affiliate_product ? `<div style="font-size:0.75rem;color:#0284c7;font-weight:700;margin-bottom:6px">🛒 สินค้าที่ผูก: ${{item.affiliate_product}}</div>` : ''}}
-                    ${{item.caption ? `<div style="font-size:0.76rem;color:var(--text-main);background:var(--bg-sub);padding:8px 10px;border-radius:8px;white-space:pre-wrap;line-height:1.45;margin-bottom:6px">${{item.caption}}</div>` : ''}}
-                    ${{item.hashtags ? `<div style="font-size:0.73rem;color:var(--text-sub);margin-bottom:8px">${{item.hashtags}}</div>` : ''}}
+                    ${{item.affiliate_product ? `<div style="font-size:0.75rem;color:#0284c7;font-weight:700;margin-bottom:6px">🛒 สินค้าที่ผูก: ${{htmlEscape(item.affiliate_product)}}</div>` : ''}}
+                    ${{item.caption ? `<div style="font-size:0.76rem;color:var(--text-main);background:var(--bg-sub);padding:8px 10px;border-radius:8px;white-space:pre-wrap;line-height:1.45;margin-bottom:6px">${{htmlEscape(item.caption)}}</div>` : ''}}
+                    ${{item.hashtags ? `<div style="font-size:0.73rem;color:var(--text-sub);margin-bottom:8px">${{htmlEscape(item.hashtags)}}</div>` : ''}}
                     <div style="display:flex;gap:6px;flex-wrap:wrap">
                         <button type="button" class="cozy-btn green" onclick="useContentQueueItemInPublisher('${{safeId}}')" style="font-size:0.73rem;font-weight:800;padding:5px 10px">⚡ ดึงไปเตรียมโพสต์ในแท็บ 1</button>
                         <button type="button" class="cozy-btn" onclick="editContentQueueItem('${{safeId}}')" style="font-size:0.73rem;font-weight:800;padding:5px 10px;background:var(--bg-sub);border:1px solid var(--border-col)">✏️ แก้ไข</button>
@@ -13581,29 +14277,189 @@ function renderSocialWorkspaceUI() {{
         }}
     }}
 
-    // 3. Render Affiliate Products Table (Tab 3)
-    const afBody = document.getElementById('socialAffiliateTableBody');
+    // 3. Render Affiliate Products Showcase & Table (Tab 3)
     const products = Array.isArray(data.affiliate_products) ? data.affiliate_products : [];
-    if (afBody) {{
-        if (products.length === 0) {{
-            afBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-sub);padding:14px">ยังไม่มีรายการสินค้า Affiliate — เพิ่มสินค้าและลิงก์จริงจากฟอร์มด้านบนได้เลย</td></tr>';
+    const searchInput = document.getElementById('socialAffiliateSearchInput');
+    const query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+
+    // Update category filter pill styles & active state
+    const filterBar = document.getElementById('socialAffiliateCategoryFilterBar');
+    if (filterBar) {{
+        filterBar.querySelectorAll('button[data-af-cat]').forEach(btn => {{
+            const cat = btn.getAttribute('data-af-cat') || 'All';
+            if (cat === _activeAffiliateCategory) {{
+                btn.classList.add('active');
+                btn.style.background = '#0284c7';
+                btn.style.color = '#ffffff';
+                btn.style.border = 'none';
+                btn.style.fontWeight = '800';
+            }} else {{
+                btn.classList.remove('active');
+                btn.style.background = 'var(--bg-card)';
+                btn.style.color = 'var(--text-main)';
+                btn.style.border = '1px solid var(--border-col)';
+                btn.style.fontWeight = '700';
+            }}
+        }});
+    }}
+
+    // Update Cards vs Table view toggle
+    const cardsGrid = document.getElementById('socialAffiliateCardsGrid');
+    const tableWrap = document.getElementById('socialAffiliateTableWrap');
+    const btnCards = document.getElementById('btnAfView_cards');
+    const btnTable = document.getElementById('btnAfView_table');
+    if (cardsGrid && tableWrap) {{
+        if (_affiliateViewMode === 'table') {{
+            cardsGrid.style.display = 'none';
+            tableWrap.style.display = 'block';
         }} else {{
-            afBody.innerHTML = products.map(p => {{
+            cardsGrid.style.display = 'grid';
+            tableWrap.style.display = 'none';
+        }}
+    }}
+    if (btnCards && btnTable) {{
+        if (_affiliateViewMode === 'table') {{
+            btnTable.style.background = '#0284c7';
+            btnTable.style.color = '#ffffff';
+            btnCards.style.background = 'transparent';
+            btnCards.style.color = 'var(--text-main)';
+        }} else {{
+            btnCards.style.background = '#0284c7';
+            btnCards.style.color = '#ffffff';
+            btnTable.style.background = 'transparent';
+            btnTable.style.color = 'var(--text-main)';
+        }}
+    }}
+
+    const filteredProducts = products.filter(p => {{
+        const pCat = (p.category || 'General').trim();
+        if (_activeAffiliateCategory !== 'All' && pCat !== _activeAffiliateCategory) {{
+            return false;
+        }}
+        if (query) {{
+            const hay = [p.name, p.asin, p.category, p.platform, p.viral_tag, p.why_it_sells].map(x => String(x || '').toLowerCase()).join(' ');
+            if (!hay.includes(query)) return false;
+        }}
+        return true;
+    }});
+
+    const resolveProdOpenUrl = (p) => {{
+        const amz = String(p.amazon_url || '').trim();
+        if (amz) return amz;
+        const u = String(p.url || '').trim();
+        if (u) return u;
+        const asin = String(p.asin || '').trim();
+        return asin ? ('https://www.amazon.com/dp/' + asin) : '';
+    }};
+
+    if (cardsGrid) {{
+        if (filteredProducts.length === 0) {{
+            cardsGrid.innerHTML = `<div style="grid-column:1 / -1;padding:18px;background:var(--bg-card);border:1px dashed var(--border-col);border-radius:12px;text-align:center;color:var(--text-sub);font-size:0.82rem">
+                ไม่พบสินค้า Affiliate ในหมวดหมู่/คำค้นหานี้ — ลองเลือกหมวด "All" หรือเพิ่มสินค้าใหม่ด้านบนได้เลย
+            </div>`;
+        }} else {{
+            cardsGrid.innerHTML = filteredProducts.map(p => {{
                 const safeId = String(p.id || '').replace(/'/g, "\\'");
-                const hasUrl = Boolean(p.url && p.url.trim());
-                const urlHtml = hasUrl
-                    ? `<a href="${{p.url}}" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;text-decoration:underline;word-break:break-all">${{p.url}} ↗</a>`
-                    : `<span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.7rem;font-weight:800">⚠️ ยังไม่ใส่ลิงก์จริง</span>`;
+                const platName = String(p.platform || 'Shopee').trim();
+                const asinVal = String(p.asin || '').trim();
+                const isAmazon = platName.toLowerCase() === 'amazon' || Boolean(asinVal) || Boolean(p.amazon_url);
+                const catVal = String(p.category || 'General').trim();
+                const openUrl = resolveProdOpenUrl(p);
+                const hasUrl = Boolean(openUrl);
+                const safeAsinArg = asinVal.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const safeNameArg = String(p.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+                const platBadge = isAmazon
+                    ? `<span style="background:#232f3e;color:#ff9900;font-size:0.69rem;padding:3px 8px;border-radius:6px;font-weight:900">🛒 ${{htmlEscape(platName)}}</span>`
+                    : `<span class="pill" style="background:var(--bg-sub);border:1px solid var(--border-col);font-size:0.69rem;font-weight:800">${{htmlEscape(platName)}}</span>`;
+                const catBadge = `<span style="background:rgba(14,165,233,0.12);color:#0284c7;border:1px solid rgba(14,165,233,0.3);font-size:0.69rem;padding:2px 8px;border-radius:6px;font-weight:800">${{htmlEscape(catVal)}}</span>`;
+                const asinChip = asinVal
+                    ? `<button type="button" onclick="copyAsinCode('${{safeAsinArg}}', '${{safeNameArg}}')" title="คลิกเพื่อคัดลอก ASIN" style="background:#fef3c7;color:#78350f;border:1px solid #fcd34d;font-size:0.7rem;padding:2px 8px;border-radius:6px;font-weight:900;font-family:monospace;cursor:pointer">ASIN: ${{htmlEscape(asinVal)}} 📋</button>`
+                    : '';
+                const viralPill = p.viral_tag
+                    ? `<span style="background:rgba(245,158,11,0.14);color:#d97706;font-size:0.68rem;padding:2px 7px;border-radius:99px;font-weight:800">${{htmlEscape(p.viral_tag)}}</span>`
+                    : '';
+                const whyBox = p.why_it_sells
+                    ? `<div style="background:var(--bg-sub);border:1px dashed var(--border-col);border-radius:9px;padding:8px 10px;font-size:0.75rem;color:var(--text-main);line-height:1.45">
+                        <strong style="color:#d97706">💡 Why It Sells:</strong> ${{htmlEscape(p.why_it_sells)}}
+                    </div>`
+                    : '';
+                const openBtnHtml = hasUrl
+                    ? `<a href="${{htmlEscape(openUrl)}}" target="_blank" rel="noopener" class="cozy-btn" style="background:${{isAmazon ? '#ff9900' : '#0284c7'}};color:${{isAmazon ? '#111827' : '#ffffff'}};border:1px solid ${{isAmazon ? '#d97706' : '#0284c7'}};font-size:0.74rem;padding:6px 11px;text-decoration:none;border-radius:8px;font-weight:900;display:inline-flex;align-items:center;gap:4px">${{isAmazon ? '🛒 เปิดหน้า Amazon ↗' : '🔗 เปิดหน้าสินค้า ↗'}}</a>`
+                    : `<span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.7rem;font-weight:800">⚠️ ยังไม่มีลิงก์</span>`;
+
+                return `<div class="social-affiliate-card" style="${{isAmazon ? 'border-top:3px solid #ff9900' : ''}}">
+                    <div style="display:flex;flex-direction:column;gap:8px">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:5px">
+                                ${{platBadge}}
+                                ${{catBadge}}
+                            </div>
+                            ${{asinChip}}
+                        </div>
+                        <div>
+                            <div style="font-size:0.93rem;font-weight:900;color:var(--text-main);line-height:1.35">${{htmlEscape(p.name || '-')}}</div>
+                            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:0.74rem">
+                                <span style="font-weight:800;color:#10b981">💰 ค่าคอม: ${{htmlEscape(p.commission || '-')}}</span>
+                                ${{viralPill}}
+                            </div>
+                        </div>
+                        ${{whyBox}}
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--border-soft)">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                            ${{openBtnHtml}}
+                            <button type="button" class="cozy-btn" onclick="copyAffiliateUrl('${{safeId}}')" style="font-size:0.72rem;padding:5px 9px;background:var(--bg-sub);border:1px solid var(--border-col);color:var(--text-main);font-weight:700">📋 คัดลอกลิงก์</button>
+                            <button type="button" class="cozy-btn green" onclick="appendAffiliateToSocialDesc('${{safeId}}')" style="font-size:0.72rem;padding:5px 9px;font-weight:800">+ แนบเข้าโพสต์</button>
+                        </div>
+                        <div style="display:flex;gap:4px">
+                            <button type="button" class="cozy-btn" onclick="editAffiliateProductItem('${{safeId}}')" title="แก้ไขสินค้า" style="font-size:0.72rem;padding:5px 8px;background:var(--bg-sub);border:1px solid var(--border-col)">✏️</button>
+                            <button type="button" class="cozy-btn" onclick="deleteAffiliateProductItem('${{safeId}}')" title="ลบสินค้า" style="font-size:0.72rem;padding:5px 8px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5">🗑️</button>
+                        </div>
+                    </div>
+                </div>`;
+            }}).join('');
+        }}
+    }}
+
+    const afBody = document.getElementById('socialAffiliateTableBody');
+    if (afBody) {{
+        if (filteredProducts.length === 0) {{
+            afBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-sub);padding:14px">ไม่พบรายการสินค้า Affiliate ในหมวดหมู่/คำค้นหานี้</td></tr>';
+        }} else {{
+            afBody.innerHTML = filteredProducts.map(p => {{
+                const safeId = String(p.id || '').replace(/'/g, "\\'");
+                const platName = String(p.platform || 'Shopee').trim();
+                const asinVal = String(p.asin || '').trim();
+                const isAmazon = platName.toLowerCase() === 'amazon' || Boolean(asinVal) || Boolean(p.amazon_url);
+                const openUrl = resolveProdOpenUrl(p);
+                const hasUrl = Boolean(openUrl);
+                const safeAsinArg = asinVal.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const safeNameArg = String(p.name || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const openBtn = hasUrl
+                    ? `<a href="${{htmlEscape(openUrl)}}" target="_blank" rel="noopener" class="cozy-btn" style="font-size:0.7rem;padding:4px 9px;background:${{isAmazon ? '#ff9900' : '#0284c7'}};color:${{isAmazon ? '#111827' : '#ffffff'}};border:1px solid ${{isAmazon ? '#d97706' : '#0284c7'}};text-decoration:none;font-weight:900;display:inline-flex;align-items:center;gap:3px">${{isAmazon ? '🛒 เปิดหน้า Amazon' : '🔗 เปิดลิงก์'}}</a>`
+                    : `<span class="pill" style="background:#fef3c7;color:#92400e;font-size:0.68rem;font-weight:800">⚠️ ไม่มีลิงก์</span>`;
                 return `<tr>
-                    <td><strong>${{p.name || '-'}}</strong></td>
-                    <td><span class="pill" style="background:var(--bg-card);border:1px solid var(--border-col);font-size:0.72rem;font-weight:800">${{p.platform || 'Shopee'}}</span></td>
-                    <td>${{urlHtml}}</td>
-                    <td style="font-weight:800;color:#10b981">${{p.commission || '-'}}</td>
+                    <td>
+                        <strong style="display:block;color:var(--text-main)">${{htmlEscape(p.name || '-')}}</strong>
+                        ${{asinVal ? `<button type="button" onclick="copyAsinCode('${{safeAsinArg}}', '${{safeNameArg}}')" style="margin-top:3px;background:#fef3c7;color:#78350f;border:1px solid #fcd34d;font-size:0.68rem;padding:1px 6px;border-radius:5px;font-weight:900;font-family:monospace;cursor:pointer">ASIN: ${{htmlEscape(asinVal)}} 📋</button>` : ''}}
+                    </td>
+                    <td>
+                        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+                            <span class="pill" style="background:${{isAmazon ? '#232f3e' : 'var(--bg-card)'}};color:${{isAmazon ? '#ff9900' : 'var(--text-main)'}};border:1px solid var(--border-col);font-size:0.7rem;font-weight:800">${{htmlEscape(platName)}}</span>
+                            <span class="pill" style="background:rgba(14,165,233,0.12);color:#0284c7;font-size:0.69rem;font-weight:800">${{htmlEscape(p.category || 'General')}}</span>
+                        </div>
+                    </td>
+                    <td style="max-width:300px;font-size:0.74rem;line-height:1.4;color:var(--text-sub)">${{htmlEscape(p.why_it_sells || '-')}}</td>
+                    <td style="font-weight:800;color:#10b981;white-space:nowrap">${{htmlEscape(p.commission || '-')}}</td>
                     <td style="text-align:right;white-space:nowrap">
-                        <button type="button" class="cozy-btn" onclick="copyAffiliateUrl('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col)">📋 คัดลอกลิงก์</button>
-                        <button type="button" class="cozy-btn green" onclick="appendAffiliateToSocialDesc('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;font-weight:800">+ แนบพิกัดนี้เข้าแคปชั่นโพสต์</button>
-                        <button type="button" class="cozy-btn" onclick="editAffiliateProductItem('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;background:var(--bg-card);border:1px solid var(--border-col)">✏️ แก้ไข</button>
-                        <button type="button" class="cozy-btn" onclick="deleteAffiliateProductItem('${{safeId}}')" style="font-size:0.7rem;padding:3px 8px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5">🗑️ ลบ</button>
+                        <div style="display:inline-flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+                            ${{openBtn}}
+                            <button type="button" class="cozy-btn" onclick="copyAffiliateUrl('${{safeId}}')" style="font-size:0.7rem;padding:4px 8px;background:var(--bg-card);border:1px solid var(--border-col)">📋 คัดลอกลิงก์</button>
+                            <button type="button" class="cozy-btn green" onclick="appendAffiliateToSocialDesc('${{safeId}}')" style="font-size:0.7rem;padding:4px 8px;font-weight:800">+ แนบเข้าโพสต์</button>
+                            <button type="button" class="cozy-btn" onclick="editAffiliateProductItem('${{safeId}}')" style="font-size:0.7rem;padding:4px 7px;background:var(--bg-card);border:1px solid var(--border-col)">✏️</button>
+                            <button type="button" class="cozy-btn" onclick="deleteAffiliateProductItem('${{safeId}}')" style="font-size:0.7rem;padding:4px 7px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5">🗑️</button>
+                        </div>
                     </td>
                 </tr>`;
             }}).join('');
@@ -13760,25 +14616,56 @@ function resetAffiliateProductForm() {{
     const idEl = document.getElementById('afIdInput');
     const nameEl = document.getElementById('afNameInput');
     const platEl = document.getElementById('afPlatformSelect');
+    const asinEl = document.getElementById('afAsinInput');
+    const catEl = document.getElementById('afCategorySelect');
     const urlEl = document.getElementById('afUrlInput');
     const commEl = document.getElementById('afCommissionInput');
+    const whyEl = document.getElementById('afWhySellsInput');
     if (idEl) idEl.value = '';
     if (nameEl) nameEl.value = '';
-    if (platEl) platEl.value = 'Shopee';
+    if (platEl) platEl.value = 'Amazon';
+    if (asinEl) asinEl.value = '';
+    if (catEl) catEl.value = 'Beauty & Skincare';
     if (urlEl) urlEl.value = '';
     if (commEl) commEl.value = '';
+    if (whyEl) whyEl.value = '';
 }}
 
 async function saveAffiliateProductItem() {{
     const idVal = document.getElementById('afIdInput')?.value || '';
     const nameVal = (document.getElementById('afNameInput')?.value || '').trim();
-    const platVal = document.getElementById('afPlatformSelect')?.value || 'Shopee';
-    const urlVal = (document.getElementById('afUrlInput')?.value || '').trim();
+    const platVal = document.getElementById('afPlatformSelect')?.value || 'Amazon';
+    const asinVal = (document.getElementById('afAsinInput')?.value || '').trim().toUpperCase();
+    const catVal = document.getElementById('afCategorySelect')?.value || 'General';
+    let urlVal = (document.getElementById('afUrlInput')?.value || '').trim();
     const commVal = (document.getElementById('afCommissionInput')?.value || '').trim();
+    const whyVal = (document.getElementById('afWhySellsInput')?.value || '').trim();
 
     if (!nameVal) {{
         alert('กรุณาระบุชื่อสินค้า Affiliate');
         return;
+    }}
+    if (!urlVal && platVal.toLowerCase() === 'amazon' && asinVal) {{
+        urlVal = 'https://www.amazon.com/dp/' + asinVal;
+    }}
+
+    const existingList = Array.isArray(_socialWorkspaceCache.affiliate_products) ? _socialWorkspaceCache.affiliate_products : [];
+    const existingItem = idVal ? existingList.find(x => String(x.id) === String(idVal)) : null;
+    const itemPayload = {{
+        id: idVal || undefined,
+        name: nameVal,
+        platform: platVal,
+        asin: asinVal,
+        category: catVal,
+        url: urlVal,
+        commission: commVal,
+        why_it_sells: whyVal
+    }};
+    if (platVal.toLowerCase() === 'amazon' && (urlVal || asinVal)) {{
+        itemPayload.amazon_url = urlVal || ('https://www.amazon.com/dp/' + asinVal);
+    }}
+    if (existingItem && existingItem.viral_tag) {{
+        itemPayload.viral_tag = existingItem.viral_tag;
     }}
 
     try {{
@@ -13787,13 +14674,7 @@ async function saveAffiliateProductItem() {{
             headers: {{ 'Content-Type': 'application/json' }},
             body: JSON.stringify({{
                 action: 'upsert_affiliate',
-                item: {{
-                    id: idVal || undefined,
-                    name: nameVal,
-                    platform: platVal,
-                    url: urlVal,
-                    commission: commVal
-                }}
+                item: itemPayload
             }})
         }});
         const data = await res.json();
@@ -13815,14 +14696,23 @@ function editAffiliateProductItem(itemId) {{
     const idEl = document.getElementById('afIdInput');
     const nameEl = document.getElementById('afNameInput');
     const platEl = document.getElementById('afPlatformSelect');
+    const asinEl = document.getElementById('afAsinInput');
+    const catEl = document.getElementById('afCategorySelect');
     const urlEl = document.getElementById('afUrlInput');
     const commEl = document.getElementById('afCommissionInput');
+    const whyEl = document.getElementById('afWhySellsInput');
     if (idEl) idEl.value = item.id || '';
     if (nameEl) nameEl.value = item.name || '';
     if (platEl) platEl.value = item.platform || 'Shopee';
-    if (urlEl) urlEl.value = item.url || '';
+    if (asinEl) asinEl.value = item.asin || '';
+    if (catEl) catEl.value = item.category || 'General';
+    if (urlEl) urlEl.value = item.amazon_url || item.url || '';
     if (commEl) commEl.value = item.commission || '';
-    if (nameEl) nameEl.focus();
+    if (whyEl) whyEl.value = item.why_it_sells || '';
+    if (nameEl) {{
+        nameEl.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+        nameEl.focus();
+    }}
 }}
 
 async function deleteAffiliateProductItem(itemId) {{
@@ -13846,17 +14736,18 @@ async function deleteAffiliateProductItem(itemId) {{
 function copyAffiliateUrl(itemId) {{
     const products = Array.isArray(_socialWorkspaceCache.affiliate_products) ? _socialWorkspaceCache.affiliate_products : [];
     const item = products.find(x => String(x.id) === String(itemId));
-    if (!item || !item.url) {{
-        alert('⚠️ รายการนี้ยังไม่ได้ใส่ลิงก์ Affiliate จริง กดปุ่ม "✏️ แก้ไข" เพื่อวางลิงก์ได้เลย');
+    const targetUrl = item ? (item.url || item.amazon_url || (item.asin ? 'https://www.amazon.com/dp/' + item.asin : '') || '').trim() : '';
+    if (!item || !targetUrl) {{
+        alert('⚠️ รายการนี้ยังไม่ได้ใส่ลิงก์ Affiliate จริง กดปุ่ม "✏️" เพื่อวางลิงก์ได้เลย');
         return;
     }}
-    if (navigator.clipboard) {{
-        navigator.clipboard.writeText(item.url).then(() => {{
+    if (navigator.clipboard && window.isSecureContext) {{
+        navigator.clipboard.writeText(targetUrl).then(() => {{
             if (typeof showGlobalToast === 'function') showGlobalToast(`📋 คัดลอกลิงก์ ${{item.name}} เรียบร้อยแล้ว!`);
-            else alert(`📋 คัดลอกลิงก์เรียบร้อย: ${{item.url}}`);
-        }}).catch(() => alert(item.url));
+            else alert(`📋 คัดลอกลิงก์เรียบร้อย: ${{targetUrl}}`);
+        }}).catch(() => copyTextToClipboard(targetUrl, `📋 คัดลอกลิงก์เรียบร้อย: ${{targetUrl}}`));
     }} else {{
-        alert(item.url);
+        copyTextToClipboard(targetUrl, `📋 คัดลอกลิงก์เรียบร้อย: ${{targetUrl}}`);
     }}
 }}
 
@@ -13866,7 +14757,9 @@ function appendAffiliateToSocialDesc(itemId) {{
     if (!item) return;
     const descEl = document.getElementById('socialHubDescInput');
     if (!descEl) return;
-    const line = item.url ? `🛒 พิกัด ${{item.name}}: ${{item.url}}` : `🛒 พิกัด ${{item.name}}: (ดูที่ลิงก์หน้าโปรไฟล์)`;
+    const targetUrl = (item.url || item.amazon_url || (item.asin ? 'https://www.amazon.com/dp/' + item.asin : '') || '').trim();
+    const asinPart = item.asin ? ` (ASIN: ${{item.asin}})` : '';
+    const line = targetUrl ? `🛒 พิกัด ${{item.name}}${{asinPart}}: ${{targetUrl}}` : `🛒 พิกัด ${{item.name}}${{asinPart}}: (ดูที่ลิงก์หน้าโปรไฟล์)`;
     const cur = descEl.value.trim();
     descEl.value = cur ? (cur + '\\n' + line) : line;
     switchSocialWorkspaceTab('publisher');
