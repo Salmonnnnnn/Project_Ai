@@ -248,11 +248,27 @@ class V7RequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         room, report = ensure_state()
-        if self.path in ("/", "/index.html", "/latest_dashboard.html"):
+        path = self.path.split("?")[0]
+        if self.path in ("/", "/index.html", "/latest_dashboard.html") or path in ("/", "/index.html", "/latest_dashboard.html"):
             dash_path = os.path.join(os.getcwd(), "reports", "latest_dashboard.html")
             if not os.path.exists(dash_path):
                 generate_html_dashboard(report, dash_path)
             with open(dash_path, "rb") as f:
+                content = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
+        if path in ("/showcase", "/showcase/", "/store", "/store/"):
+            showcase_path = os.path.join(os.getcwd(), "site", "index.html")
+            if not os.path.exists(showcase_path):
+                showcase_path = os.path.join(os.getcwd(), "reports", "latest_dashboard.html")
+                if not os.path.exists(showcase_path):
+                    generate_html_dashboard(report, showcase_path)
+            with open(showcase_path, "rb") as f:
                 content = f.read()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -334,7 +350,11 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             return
 
         path = self.path.split("?")[0]
-        if path.startswith("/media/branding/") or path.startswith("/media/outbox/"):
+        if (
+            path.startswith("/media/branding/")
+            or path.startswith("/media/outbox/")
+            or path.startswith("/media/affordable_aesthetic/")
+        ):
             media_root = (Path(os.getcwd()) / "media").resolve()
             rel_part = path[len("/media/"):]
             candidate = (media_root / rel_part).resolve()

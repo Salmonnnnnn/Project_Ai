@@ -411,6 +411,10 @@
   - `server.py`:
     * Updated `GET /api/social/workspace` to pass optional `?category=`, `?q=`/`?query=`, `?viral_tag=` filters to `SocialHub.get_workspace()`.
     * Fixed `POST /api/social/upload` to read raw bytes before JSON decoding so both browser binary uploads (`?filename=` / `X-Filename`) and JSON `data_base64` payloads succeed without `UnicodeDecodeError`.
+- Added Showcase & Store HTML Routes and Affordable Aesthetic Media Serving:
+  - `server.py`:
+    * Added `/showcase`, `/showcase/`, `/store`, and `/store/` routes in `do_GET`: serves `site/index.html` with status 200 and `Content-Type: text/html; charset=utf-8` if present; falls back to `reports/latest_dashboard.html` (generating if missing).
+    * Updated static media routing condition: `if path.startswith("/media/branding/") or path.startswith("/media/outbox/") or path.startswith("/media/affordable_aesthetic/"):` to serve affordable aesthetic product pins and media with proper MIME types (`image/jpeg`, `image/png`, `image/webp`, etc.).
 
 
 
