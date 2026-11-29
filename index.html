@@ -395,6 +395,7 @@
       transition: opacity 0.3s ease;
     }
     .card-media.is-loaded::before {
+      display: none;
       opacity: 0;
       animation: none;
     }
@@ -409,8 +410,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0;
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
+      opacity: 1;
+      transition: transform 0.4s ease;
       display: block;
     }
     .card-img.loaded {
@@ -1260,6 +1261,10 @@
           if (img.src !== ghUrl) {
             img.dataset.errStage = "1";
             img.src = ghUrl;
+            img.classList.add("loaded");
+            if (img.parentElement) {
+              img.parentElement.classList.add("is-loaded");
+            }
             return;
           }
         }
@@ -1268,6 +1273,10 @@
         if (stage < 2 && fallbackUrl && img.src !== fallbackUrl) {
           img.dataset.errStage = "2";
           img.src = fallbackUrl;
+          img.classList.add("loaded");
+          if (img.parentElement) {
+            img.parentElement.classList.add("is-loaded");
+          }
           return;
         }
 
@@ -1471,7 +1480,7 @@
       },
       {
         id: "prod_02",
-        asin: "B0BRSJJW7J",
+        asin: "B0BZ53N7RL",
         title: "Candle Warmer Lamp with Timer & Dimmer",
         subtitle: "Aesthetic Ambient Nightstand Light",
         price: "$28.99",
@@ -1482,8 +1491,8 @@
         image: "media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Zero open flames or smoke to trigger apartment alarms. Melts wax evenly to double the lifespan of expensive candles while casting a warm amber glow.",
-        amazonUrl: "https://www.amazon.com/dp/B0BRSJJW7J",
-        searchFallbackUrl: "https://www.amazon.com/s?k=Candle%20Warmer%20Lamp%20with%20Timer%20Dimmer"
+        amazonUrl: "https://www.amazon.com/dp/B0BZ53N7RL",
+        searchFallbackUrl: "https://www.amazon.com/s?k=GEEZO+Candle+Warmer+Lamp+Dimmable+with+Timer"
       },
       {
         id: "prod_03",
@@ -1615,7 +1624,7 @@
       },
       {
         id: "prod_11",
-        asin: "B09M88D1Z8",
+        asin: "B01CKL8HT2",
         title: "Floating Acrylic Entryway Key & Mail Organizer",
         subtitle: "Crystal-Clear Rental-Safe Wall Storage",
         price: "$24.99",
@@ -1626,12 +1635,12 @@
         image: "media/affordable_aesthetic/pins/pin_11_entryway_organization.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Never lose your keys or apartment FOB again. Mounts with damage-free adhesive strips, providing an invisible, elegant landing pad for small foyers.",
-        amazonUrl: "https://www.amazon.com/dp/B09M88D1Z8",
-        searchFallbackUrl: "https://www.amazon.com/s?k=Floating%20Acrylic%20Entryway%20Key%20Mail%20Organizer"
+        amazonUrl: "https://www.amazon.com/dp/B01CKL8HT2",
+        searchFallbackUrl: "https://www.amazon.com/s?k=mDesign+Plastic+Wall+Mount+Mail+and+Key+Holder"
       },
       {
         id: "prod_12",
-        asin: "B0892D1YV4",
+        asin: "B09WHDWPN5",
         title: "Stackable Clear Drop-Front Shoe Storage Boxes (6-Pack)",
         subtitle: "Modular Dust-Free Sneaker & Heel Display",
         price: "$45.99",
@@ -1642,8 +1651,8 @@
         image: "media/affordable_aesthetic/pins/pin_12_clear_shoe_boxes.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Transforms messy entryway shoe clutter into a luxury boutique closet. Magnetic drop-front doors make grabbing shoes effortless while protecting them from dust.",
-        amazonUrl: "https://www.amazon.com/dp/B0892D1YV4",
-        searchFallbackUrl: "https://www.amazon.com/s?k=clear%20stackable%20drop%20front%20shoe%20storage%20boxes%20magnetic%20door"
+        amazonUrl: "https://www.amazon.com/dp/B09WHDWPN5",
+        searchFallbackUrl: "https://www.amazon.com/s?k=INSTY+Large+Shoe+Storage+Boxes+Clear+Stackable"
       },
       {
         id: "prod_13",
@@ -1663,7 +1672,7 @@
       },
       {
         id: "prod_14",
-        asin: "B07H4DML5P",
+        asin: "B09QWC568X",
         title: "Solid Walnut & Aluminum Monitor Stand Riser",
         subtitle: "Ergonomic Desk Platform with Keyboard Stash",
         price: "$58.00",
@@ -1674,12 +1683,12 @@
         image: "media/affordable_aesthetic/pins/pin_14_ergonomic_desk_setup.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Raises your monitor to eye level to eliminate neck strain while creating 200 sq inches of clean storage beneath for your mechanical keyboard and notebook.",
-        amazonUrl: "https://www.amazon.com/dp/B07H4DML5P",
-        searchFallbackUrl: "https://www.amazon.com/s?k=Walnut%20Monitor%20Stand%20Riser"
+        amazonUrl: "https://www.amazon.com/dp/B09QWC568X",
+        searchFallbackUrl: "https://www.amazon.com/s?k=WESTREE+Dual+Monitor+Stand+Riser+Wood"
       },
       {
         id: "prod_15",
-        asin: "B0751V859T",
+        asin: "B073XR4X72",
         title: "First Apartment Move-In Aesthetic Essentials Kit",
         subtitle: "Curated Damage-Free Hooks, Bins & Cable Tracks",
         price: "$89.00",
@@ -1690,8 +1699,8 @@
         image: "media/affordable_aesthetic/pins/pin_15_first_apartment_kit.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
         whyEssential: "The complete move-in starter bundle designed specifically for renters. Combines damage-free brass wall hooks, clear pantry organizers, and sleek cable raceway covers.",
-        amazonUrl: "https://www.amazon.com/dp/B0751V859T",
-        searchFallbackUrl: "https://www.amazon.com/s?k=Command%20Large%20Picture%20Hanging%20Strips%20Damage-Free"
+        amazonUrl: "https://www.amazon.com/dp/B073XR4X72",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Command+Large+Picture+Hanging+Strips+Damage+Free"
       }
     ];
 
@@ -1913,9 +1922,9 @@
                   target="_blank" 
                   rel="nofollow noopener noreferrer" 
                   class="btn-search-fallback" 
-                  title="Search this item on Amazon if listing is unavailable"
+                  title="Search this item on Amazon if listing is unavailable in your region"
                 >
-                  <span>🔎 Unavailable? Search Amazon</span>
+                  <span>🔎 If unavailable in your country, Search on Amazon</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
