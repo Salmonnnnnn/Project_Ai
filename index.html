@@ -551,12 +551,38 @@
     }
 
     /* Action Buttons */
-    .card-actions {
-      display: flex;
-      gap: 8px;
+    .card-footer-actions {
       margin-top: auto;
       padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .card-fallback-links {
+      display: flex;
+      justify-content: center;
+    }
+    .btn-search-fallback {
+      color: var(--text-subtle);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-search-fallback:hover {
+      color: var(--text-main);
+      background: #F4EFEA;
+      text-decoration: underline;
     }
     .btn-amazon {
       flex: 1;
@@ -926,7 +952,7 @@
 
       <div class="footer-links">
         <a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to Top ↑</a>
-        <a href="https://www.amazon.com" target="_blank" rel="noopener">Amazon Storefront</a>
+        <a id="amazonStorefrontLink" href="https://www.amazon.com" target="_blank" rel="nofollow noopener noreferrer">Amazon Storefront</a>
         <a href="mailto:curated@affordableaesthetic.live">Contact Curators</a>
       </div>
 
@@ -943,6 +969,13 @@
 
   <!-- Inline JavaScript: Completely Standalone with 15 Embedded Curated Items -->
   <script>
+    // Central Amazon Affiliate & Link Resilience Configuration
+    const AMAZON_AFFILIATE_CONFIG = {
+      marketplaceHost: "https://www.amazon.com",
+      associateTag: "", // Configure Amazon Associates tag (e.g. "yourtag-20") when active
+      storefrontUrl: "https://www.amazon.com"
+    };
+
     // 15 Curated Viral Items Dataset (Embedded for Zero-Backend Cloudflare Pages / Vercel Deployments)
     const PRODUCTS = [
       {
@@ -958,7 +991,8 @@
         image: "media/affordable_aesthetic/pins/pin_01_rental_bathroom.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Holds up to 40 lbs with damage-free waterproof adhesive. Zero drilling into rental tiles, peels off clean with a hairdryer on move-out day.",
-        amazonUrl: "https://www.amazon.com/dp/B0BLSCY6PR"
+        amazonUrl: "https://www.amazon.com/dp/B0BLSCY6PR",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Eudele%20Adhesive%20Shower%20Caddies%205-Pack"
       },
       {
         id: "prod_02",
@@ -973,7 +1007,8 @@
         image: "media/affordable_aesthetic/pins/pin_02_candle_warmer_bedroom.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Zero open flames or smoke to trigger apartment alarms. Melts wax evenly to double the lifespan of expensive candles while casting a warm amber glow.",
-        amazonUrl: "https://www.amazon.com/dp/B0BRSJJW7J"
+        amazonUrl: "https://www.amazon.com/dp/B0BRSJJW7J",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Candle%20Warmer%20Lamp%20with%20Timer%20Dimmer"
       },
       {
         id: "prod_03",
@@ -988,11 +1023,12 @@
         image: "media/affordable_aesthetic/pins/pin_03_desk_rain_cloud.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Gentle rain dripping sounds act as natural white noise for deep focus or sleep, while keeping dry AC room air comfortably humidified.",
-        amazonUrl: "https://www.amazon.com/dp/B0C1S3QLND"
+        amazonUrl: "https://www.amazon.com/dp/B0C1S3QLND",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Rain%20Cloud%20Water%20Drip%20Night%20Light%20Humidifier"
       },
       {
         id: "prod_04",
-        asin: "B09W2QLLM3",
+        asin: "B0B97BHS6M",
         title: "Cordless Electric Spin Scrubber (360°)",
         subtitle: "Deep Cleaning Power Brush with Extendable Arm",
         price: "$39.99",
@@ -1003,11 +1039,12 @@
         image: "media/affordable_aesthetic/pins/pin_04_spin_scrubber.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Save your back and your rental deposit: cleans discolored shower grout and tub grime in 5 minutes without kneeling on cold tile floors.",
-        amazonUrl: "https://www.amazon.com/dp/B09W2QLLM3"
+        amazonUrl: "https://www.amazon.com/dp/B0B97BHS6M",
+        searchFallbackUrl: "https://www.amazon.com/s?k=electric%20spin%20scrubber%20cordless%20bathroom"
       },
       {
         id: "prod_05",
-        asin: "B0DU5SRIY",
+        asin: "B00DU5SRIY",
         title: "The Pink Stuff Miracle Cleaning Paste",
         subtitle: "All-Natural Multi-Surface Scuff Eraser",
         price: "$5.97",
@@ -1018,7 +1055,8 @@
         image: "media/affordable_aesthetic/pins/pin_05_the_pink_stuff.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=800&q=80",
         whyEssential: "The ultimate rental inspection lifesaver. Gently erases mysterious wall scuffs, stovetop burn marks, and hard water spots without harsh toxic smells.",
-        amazonUrl: "https://www.amazon.com/dp/B0DU5SRIY"
+        amazonUrl: "https://www.amazon.com/dp/B00DU5SRIY",
+        searchFallbackUrl: "https://www.amazon.com/s?k=The%20Pink%20Stuff%20Miracle%20Cleaning%20Paste%20500g"
       },
       {
         id: "prod_06",
@@ -1033,7 +1071,8 @@
         image: "media/affordable_aesthetic/pins/pin_06_desktop_vacuum.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Takes up zero desk real estate in tiny apartment study nooks. Sucks up keyboard crumbs, eraser shavings, and cat hair in seconds.",
-        amazonUrl: "https://www.amazon.com/dp/B07PWV84GP"
+        amazonUrl: "https://www.amazon.com/dp/B07PWV84GP",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Mini%20Cordless%20Desktop%20Vacuum%20Cleaner"
       },
       {
         id: "prod_07",
@@ -1048,7 +1087,8 @@
         image: "media/affordable_aesthetic/pins/pin_07_cosrx_essence.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Declutters cramped apartment vanity mirrors: one potent multi-tasking bottle replaces 3 heavy toners and moisturizers for glowy, hydrated skin.",
-        amazonUrl: "https://www.amazon.com/dp/B00PBX3L7K"
+        amazonUrl: "https://www.amazon.com/dp/B00PBX3L7K",
+        searchFallbackUrl: "https://www.amazon.com/s?k=COSRX%20Snail%20Mucin%2096%25%20Power%20Essence"
       },
       {
         id: "prod_08",
@@ -1063,7 +1103,8 @@
         image: "media/affordable_aesthetic/pins/pin_08_fabric_shaver.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Revives thrifted apartment furniture, pill-covered sofa cushions, and cozy winter throws to look brand-new without buying replacements.",
-        amazonUrl: "https://www.amazon.com/dp/B0CX7VJ6WD"
+        amazonUrl: "https://www.amazon.com/dp/B0CX7VJ6WD",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Rechargeable%20Fabric%20Shaver%20Lint%20Remover"
       },
       {
         id: "prod_09",
@@ -1078,7 +1119,8 @@
         image: "media/affordable_aesthetic/pins/pin_09_resqme_safety.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Lightweight peace of mind: fits directly onto your apartment key ring so you and your loved ones are always protected on rideshares and road trips.",
-        amazonUrl: "https://www.amazon.com/dp/B01G6C18EC"
+        amazonUrl: "https://www.amazon.com/dp/B01G6C18EC",
+        searchFallbackUrl: "https://www.amazon.com/s?k=resqme%20Compact%20Keychain%20Car%20Escape%20Tool"
       },
       {
         id: "prod_10",
@@ -1093,7 +1135,8 @@
         image: "media/affordable_aesthetic/pins/pin_10_lifestraw_purifier.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Essential apartment disaster emergency prep: compact enough to store in any kitchen drawer or bug-out backpack without taking up pantry shelf space.",
-        amazonUrl: "https://www.amazon.com/dp/B006QF3TW4"
+        amazonUrl: "https://www.amazon.com/dp/B006QF3TW4",
+        searchFallbackUrl: "https://www.amazon.com/s?k=LifeStraw%20Personal%20Water%20Filter"
       },
       {
         id: "prod_11",
@@ -1108,11 +1151,12 @@
         image: "media/affordable_aesthetic/pins/pin_11_entryway_organization.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Never lose your keys or apartment FOB again. Mounts with damage-free adhesive strips, providing an invisible, elegant landing pad for small foyers.",
-        amazonUrl: "https://www.amazon.com/dp/B09M88D1Z8"
+        amazonUrl: "https://www.amazon.com/dp/B09M88D1Z8",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Floating%20Acrylic%20Entryway%20Key%20Mail%20Organizer"
       },
       {
         id: "prod_12",
-        asin: "B08H734Y9N",
+        asin: "B0892D1YV4",
         title: "Stackable Clear Drop-Front Shoe Storage Boxes (6-Pack)",
         subtitle: "Modular Dust-Free Sneaker & Heel Display",
         price: "$45.99",
@@ -1123,7 +1167,8 @@
         image: "media/affordable_aesthetic/pins/pin_12_clear_shoe_boxes.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Transforms messy entryway shoe clutter into a luxury boutique closet. Magnetic drop-front doors make grabbing shoes effortless while protecting them from dust.",
-        amazonUrl: "https://www.amazon.com/dp/B08H734Y9N"
+        amazonUrl: "https://www.amazon.com/dp/B0892D1YV4",
+        searchFallbackUrl: "https://www.amazon.com/s?k=clear%20stackable%20drop%20front%20shoe%20storage%20boxes%20magnetic%20door"
       },
       {
         id: "prod_13",
@@ -1138,11 +1183,12 @@
         image: "media/affordable_aesthetic/pins/pin_13_fabric_shaver_couch.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Breathes new life into apartment sofas, boucle armchairs, and knit throw blankets. Removes stubborn lint balls and pilling in minutes without snagging fabric.",
-        amazonUrl: "https://www.amazon.com/dp/B008I25368"
+        amazonUrl: "https://www.amazon.com/dp/B008I25368",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Upholstery%20Lint%20Fabric%20Shaver%20Couch"
       },
       {
         id: "prod_14",
-        asin: "B07N94J938",
+        asin: "B07H4DML5P",
         title: "Solid Walnut & Aluminum Monitor Stand Riser",
         subtitle: "Ergonomic Desk Platform with Keyboard Stash",
         price: "$58.00",
@@ -1153,11 +1199,12 @@
         image: "media/affordable_aesthetic/pins/pin_14_ergonomic_desk_setup.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Raises your monitor to eye level to eliminate neck strain while creating 200 sq inches of clean storage beneath for your mechanical keyboard and notebook.",
-        amazonUrl: "https://www.amazon.com/dp/B07N94J938"
+        amazonUrl: "https://www.amazon.com/dp/B07H4DML5P",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Walnut%20Monitor%20Stand%20Riser"
       },
       {
         id: "prod_15",
-        asin: "B0988APT01",
+        asin: "B0751V859T",
         title: "First Apartment Move-In Aesthetic Essentials Kit",
         subtitle: "Curated Damage-Free Hooks, Bins & Cable Tracks",
         price: "$89.00",
@@ -1168,7 +1215,8 @@
         image: "media/affordable_aesthetic/pins/pin_15_first_apartment_kit.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
         whyEssential: "The complete move-in starter bundle designed specifically for renters. Combines damage-free brass wall hooks, clear pantry organizers, and sleek cable raceway covers.",
-        amazonUrl: "https://www.amazon.com/dp/B0988APT01"
+        amazonUrl: "https://www.amazon.com/dp/B0751V859T",
+        searchFallbackUrl: "https://www.amazon.com/s?k=Command%20Large%20Picture%20Hanging%20Strips%20Damage-Free"
       }
     ];
 
@@ -1258,6 +1306,42 @@
         .replace(/>/g, "&gt;");
     }
 
+    function isValidAsin(asin) {
+      return /^[A-Z0-9]{10}$/i.test(String(asin || "").trim());
+    }
+
+    function applyAffiliateTracking(rawUrl) {
+      if (!rawUrl) return AMAZON_AFFILIATE_CONFIG.storefrontUrl;
+      const tag = (AMAZON_AFFILIATE_CONFIG.associateTag || "").trim();
+      if (!tag) return rawUrl;
+      try {
+        const url = new URL(rawUrl, AMAZON_AFFILIATE_CONFIG.marketplaceHost);
+        url.searchParams.set("tag", tag);
+        return url.toString();
+      } catch (_err) {
+        return rawUrl;
+      }
+    }
+
+    function buildAmazonSearchUrl(product) {
+      const baseSearch = product && product.searchFallbackUrl
+        ? product.searchFallbackUrl
+        : `${AMAZON_AFFILIATE_CONFIG.marketplaceHost}/s?k=${encodeURIComponent((product && product.title) || "")}`;
+      return applyAffiliateTracking(baseSearch);
+    }
+
+    function buildAmazonProductUrl(product) {
+      if (!product) return applyAffiliateTracking(AMAZON_AFFILIATE_CONFIG.storefrontUrl);
+      const cleanAsin = String(product.asin || "").trim().toUpperCase();
+      if (isValidAsin(cleanAsin)) {
+        const directUrl = product.amazonUrl && product.amazonUrl.includes(`/dp/${cleanAsin}`)
+          ? product.amazonUrl
+          : `${AMAZON_AFFILIATE_CONFIG.marketplaceHost}/dp/${cleanAsin}`;
+        return applyAffiliateTracking(directUrl);
+      }
+      return buildAmazonSearchUrl(product);
+    }
+
     // Render Products Grid
     function renderProducts() {
       const items = getFilteredProducts();
@@ -1269,7 +1353,10 @@
       }
 
       emptyState.style.display = "none";
-      productGrid.innerHTML = items.map((p, idx) => `
+      productGrid.innerHTML = items.map((p, idx) => {
+        const productUrl = buildAmazonProductUrl(p);
+        const searchUrl = buildAmazonSearchUrl(p);
+        return `
         <article class="product-card" data-id="${p.id}" data-asin="${p.asin}">
           <div class="card-media">
             <div class="media-badges">
@@ -1314,29 +1401,46 @@
               </div>
             </div>
 
-            <div class="card-actions">
-              <a 
-                href="${p.amazonUrl}" 
-                target="_blank" 
-                rel="nofollow noopener noreferrer" 
-                class="btn-amazon" 
-                title="View on Amazon"
-              >
-                <span>View on Amazon</span>
-                <span class="icon">↗</span>
-              </a>
-              <button 
-                type="button" 
-                class="btn-copy-asin" 
-                onclick="copyAsin('${p.asin}', '${p.title.replace(/'/g, "\\'")}')" 
-                title="Copy ASIN code"
-              >
-                📋
-              </button>
+            <div class="card-footer-actions">
+              <div class="card-actions">
+                <a 
+                  href="${escapeAttr(productUrl)}" 
+                  data-fallback-url="${escapeAttr(searchUrl)}"
+                  data-asin="${escapeAttr(p.asin)}"
+                  target="_blank" 
+                  rel="nofollow noopener noreferrer" 
+                  class="btn-amazon" 
+                  title="View on Amazon"
+                >
+                  <span>View on Amazon</span>
+                  <span class="icon">↗</span>
+                </a>
+                <button 
+                  type="button" 
+                  class="btn-copy-asin" 
+                  onclick="copyAsin('${p.asin}', '${p.title.replace(/'/g, "\\'")}')" 
+                  title="Copy ASIN code"
+                >
+                  📋
+                </button>
+              </div>
+              <div class="card-fallback-links">
+                <a 
+                  href="${escapeAttr(searchUrl)}" 
+                  target="_blank" 
+                  rel="nofollow noopener noreferrer" 
+                  class="btn-search-fallback" 
+                  title="Search this item on Amazon if listing is unavailable"
+                >
+                  <span>🔎 Unavailable? Search Amazon</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
 
       // Guarantee cached images immediately fade in without remaining hidden
       productGrid.querySelectorAll("img.card-img").forEach((img) => {
@@ -1420,6 +1524,10 @@
     }
 
     // Initial load
+    const amazonStorefrontLink = document.getElementById("amazonStorefrontLink");
+    if (amazonStorefrontLink) {
+      amazonStorefrontLink.href = applyAffiliateTracking(AMAZON_AFFILIATE_CONFIG.storefrontUrl);
+    }
     renderPills();
     renderProducts();
   </script>
