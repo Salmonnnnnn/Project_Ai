@@ -39,4 +39,11 @@
     - `prod_15`: `B073XR4X72` (Command Large Picture Hanging Strips Damage-Free)
   - Updated fallback search URLs with keyword searches tailored to each live product.
   - Enhanced fallback button UX copy to: `🔎 If unavailable in your country, Search on Amazon ↗` with prominent hover styling for international visitors outside the US.
+- [x] Amazon Associates Tag Integration (`site/index.html`):
+  - Configured active Amazon Associates affiliate tag `salmonfinds02-20` in `AMAZON_AFFILIATE_CONFIG.associateTag`.
+  - Verified `applyAffiliateTracking()`, `buildAmazonProductUrl()`, and `buildAmazonSearchUrl()` automatically append `tag=salmonfinds02-20` across:
+    - Direct product URLs (e.g. `https://www.amazon.com/dp/B0BZ53N7RL?tag=salmonfinds02-20`).
+    - Search fallback URLs (e.g. `https://www.amazon.com/s?k=...&tag=salmonfinds02-20`).
+    - Footer Amazon Storefront link (`https://www.amazon.com/?tag=salmonfinds02-20`).
+    - Pinterest pin links (via product cards directing users to tagged affiliate destination pages).
 - [x] Verified 100% test pass rate via `verification-runner` (11/11 `./run_tests.sh`, 70/70 pytest suite).
