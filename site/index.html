@@ -729,6 +729,428 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
+
+    /* Pinterest 1-Click Publishing System Styles */
+    .btn-hero-pinterest {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #E60023;
+      border: 1px solid #E60023;
+      color: #FFFFFF;
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(230, 0, 35, 0.28);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-hero-pinterest:hover {
+      background: #B6001B;
+      border-color: #B6001B;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(230, 0, 35, 0.38);
+      color: #FFFFFF;
+    }
+    .btn-hero-pinterest:active {
+      transform: translateY(0);
+    }
+    .btn-hero-pinterest .badge-counter {
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+    }
+
+    /* Card Action Pin Button */
+    .btn-pin-action {
+      background: #FFF5F5;
+      border: 1px solid #F8D7DA;
+      color: #C82333;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-pin-action:hover {
+      background: #E60023;
+      border-color: #E60023;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(230, 0, 35, 0.25);
+    }
+    .btn-pin-action.is-pinned {
+      background: #F4EFEA;
+      border-color: var(--border-warm);
+      color: var(--brand-taupe);
+    }
+
+    /* Modal / Drawer Overlay & Container */
+    .pin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 40, 37, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .pin-modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .pin-modal {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pin-modal-overlay.open .pin-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .pin-modal-header {
+      padding: 20px 24px;
+      background: #FBF9F5;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pin-modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pin-modal-logo {
+      width: 38px;
+      height: 38px;
+      background: #E60023;
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pin-modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--text-main);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .pin-modal-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .btn-modal-close {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.15s ease;
+    }
+    .btn-modal-close:hover {
+      background: #F4EFEA;
+      color: var(--text-main);
+      border-color: var(--brand-taupe);
+    }
+
+    .pin-modal-toolbar {
+      padding: 12px 24px;
+      background: #FFFDF9;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+    .pin-stats-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .pin-stats-badge {
+      background: #E6DEC8;
+      color: #2D2825;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    .pin-filter-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-pin-pill-filter {
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-full);
+      padding: 4px 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-pin-pill-filter.active,
+    .btn-pin-pill-filter:hover {
+      background: var(--brand-taupe-light);
+      color: var(--text-main);
+      border-color: var(--brand-taupe);
+    }
+    .btn-reset-tracker {
+      background: transparent;
+      border: none;
+      color: var(--text-subtle);
+      font-size: 0.74rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .btn-reset-tracker:hover {
+      color: #C82333;
+    }
+
+    /* Modal List of Products */
+    .pin-items-list {
+      padding: 16px 24px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pin-item-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: all 0.15s ease;
+    }
+    .pin-item-row:hover {
+      border-color: var(--border-warm);
+      box-shadow: var(--shadow-sm);
+      background: #FAF7F2;
+    }
+    .pin-item-row.is-done {
+      background: #F8F7F4;
+      border-color: #E8E2D8;
+      opacity: 0.85;
+    }
+    .pin-thumb-wrapper {
+      width: 64px;
+      height: 85px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #EFE9DF;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .pin-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pin-item-info {
+      min-width: 0;
+    }
+    .pin-board-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F4EFEA;
+      color: var(--brand-taupe-dark);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      margin-bottom: 4px;
+      border: 1px solid var(--border-warm);
+    }
+    .pin-item-title {
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .pin-item-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pin-item-meta .price {
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+    .pin-item-meta .tags {
+      color: var(--text-subtle);
+      font-size: 0.7rem;
+    }
+
+    .pin-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-pin-direct {
+      background: #E60023;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-pin-direct:hover {
+      background: #B6001B;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(230, 0, 35, 0.3);
+      color: #FFFFFF;
+    }
+    .btn-pin-direct.published {
+      background: #2E7D32;
+    }
+    .btn-pin-direct.published:hover {
+      background: #1B5E20;
+    }
+    .status-badge-pin {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .status-badge-pin.ready {
+      background: #FFF3CD;
+      color: #856404;
+      border: 1px solid #FFEBAA;
+    }
+    .status-badge-pin.done {
+      background: #E8F5E9;
+      color: #2E7D32;
+      border: 1px solid #C8E6C9;
+    }
+    .btn-toggle-pin-status {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      color: var(--text-subtle);
+      cursor: pointer;
+      font-size: 0.74rem;
+      transition: all 0.15s ease;
+    }
+    .btn-toggle-pin-status:hover {
+      background: #F4EFEA;
+      color: var(--text-main);
+      border-color: var(--brand-taupe);
+    }
+
+    .pin-modal-footer {
+      padding: 14px 24px;
+      background: #FBF9F5;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .pin-modal-footer a {
+      color: #E60023;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .pin-modal-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .pin-item-row {
+        grid-template-columns: 52px 1fr;
+        gap: 10px;
+      }
+      .pin-thumb-wrapper {
+        width: 52px;
+        height: 70px;
+      }
+      .pin-item-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border-subtle);
+      }
+      .pin-modal-header {
+        padding: 16px 18px;
+      }
+      .pin-items-list {
+        padding: 12px 16px;
+      }
+    }
   </style>
 
   <!-- Relative Path Safety & Bulletproof Image Fallback Helpers (Pre-defined before any <img> executes) -->
@@ -895,7 +1317,7 @@
       <div class="trust-pill">🏷️ Budget Friendly &lt; $50</div>
     </div>
 
-    <!-- Share Showcase Action -->
+    <!-- Share Showcase & Pinterest Actions -->
     <div class="hero-actions">
       <button 
         type="button" 
@@ -906,6 +1328,17 @@
       >
         <span class="share-icon">🔗</span>
         <span>Share Showcase / Copy Link</span>
+      </button>
+
+      <button 
+        type="button" 
+        class="btn-hero-pinterest" 
+        id="btnOpenPinterestPublisher" 
+        onclick="openPinterestPublisherModal()" 
+        title="1-Click Pinterest Automation Batch Publisher"
+      >
+        <span>📌 ⚡ 1-Click Pinterest Publisher</span>
+        <span class="badge-counter" id="heroPinnedCount">0/15</span>
       </button>
     </div>
   </header>
@@ -961,6 +1394,48 @@
       </p>
     </div>
   </footer>
+
+  <!-- 6. 1-Click Pinterest Publisher Modal Drawer -->
+  <div class="pin-modal-overlay" id="pinModalOverlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" onclick="handlePinModalBackdropClick(event)">
+    <div class="pin-modal" id="pinModal">
+      <header class="pin-modal-header">
+        <div class="pin-modal-title-group">
+          <div class="pin-modal-logo">📌</div>
+          <div>
+            <h2 class="pin-modal-title" id="pinModalTitle">1-Click Pinterest Publisher</h2>
+            <p class="pin-modal-subtitle">Zero manual typing or downloading — pre-filled pins ready for 1-click publishing</p>
+          </div>
+        </div>
+        <button type="button" class="btn-modal-close" onclick="closePinterestPublisherModal()" aria-label="Close Pinterest Publisher modal">✕</button>
+      </header>
+
+      <div class="pin-modal-toolbar">
+        <div class="pin-stats-counter">
+          <span>Published Progress:</span>
+          <span class="pin-stats-badge" id="modalPublishedCounter">0 / 15 Pinned</span>
+        </div>
+        <div class="pin-filter-actions">
+          <button type="button" class="btn-pin-pill-filter active" id="btnFilterAllPins" onclick="filterModalPins('all')">All (15)</button>
+          <button type="button" class="btn-pin-pill-filter" id="btnFilterReadyPins" onclick="filterModalPins('ready')">Ready to Pin</button>
+          <button type="button" class="btn-pin-pill-filter" id="btnFilterDonePins" onclick="filterModalPins('done')">Pinned</button>
+          <button type="button" class="btn-reset-tracker" onclick="resetPinTracker()" title="Reset pinned status in local storage">Reset All</button>
+        </div>
+      </div>
+
+      <div class="pin-items-list" id="modalPinItemsList">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <footer class="pin-modal-footer">
+        <div>
+          <span>💡 <strong>Tip:</strong> Clicking "Publish Pin ↗" opens Pinterest with pre-filled destination URL, high-res vertical pin image, and SEO hashtags.</span>
+        </div>
+        <div>
+          <a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer">Open Pinterest ↗</a>
+        </div>
+      </footer>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="alert" aria-live="assertive">
@@ -1417,6 +1892,14 @@
                 </a>
                 <button 
                   type="button" 
+                  class="btn-pin-action ${isProductPinned(p.id) ? 'is-pinned' : ''}" 
+                  onclick="publishSinglePin('${p.id}')" 
+                  title="Pin directly to Pinterest"
+                >
+                  <span>📌 Pin</span>
+                </button>
+                <button 
+                  type="button" 
                   class="btn-copy-asin" 
                   onclick="copyAsin('${p.asin}', '${p.title.replace(/'/g, "\\'")}')" 
                   title="Copy ASIN code"
@@ -1523,11 +2006,270 @@
       }, 2600);
     }
 
+    // =========================================================================
+    // 📌 1-CLICK PINTEREST AUTOMATION PUBLISHER ENGINE
+    // =========================================================================
+    const PINTEREST_CONFIG = {
+      defaultCdnBase: "https://salmonnnnnn.github.io/Project_Ai/",
+      defaultDestinationBase: "https://salmonnnnnn.github.io/Project_Ai/",
+      storageKey: "affordable_aesthetic_pinned_items_v1",
+      defaultHashtags: "#RentalFriendly #AmazonFinds #AffordableAesthetic #SmallApartmentIdeas #HomeUpgrade"
+    };
+
+    let modalPinFilter = "all";
+
+    function getPinterestBoardSuggestion(product) {
+      if (!product) return "Affordable Aesthetic Living";
+      const cat = product.category || "";
+      if (cat.includes("Bedroom")) return "Cozy Bedroom Aesthetics & Glow";
+      if (cat.includes("Bathroom")) return "Rental Bathroom Organization";
+      if (cat.includes("Desk") || cat.includes("WFH")) return "Small Apartment Desk & WFH";
+      if (cat.includes("Problem")) return "Rental Deposit Savers & Hacks";
+      return "Small Apartment Organization & Finds";
+    }
+
+    function getAbsoluteMediaUrl(relPath) {
+      if (!relPath) return "";
+      if (/^https?:\/\//i.test(relPath)) return relPath;
+      const cleanRel = relPath.replace(/^\.\//, "").replace(/^\/+/, "");
+      return PINTEREST_CONFIG.defaultCdnBase + cleanRel;
+    }
+
+    function getDestinationUrl(productId) {
+      const origin = (typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null")
+        ? window.location.href.split("#")[0]
+        : PINTEREST_CONFIG.defaultDestinationBase;
+      return `${origin}#${productId}`;
+    }
+
+    function buildPinterestPublishUrl(product) {
+      if (!product) return "https://www.pinterest.com";
+      const destinationUrl = getDestinationUrl(product.id);
+      const cdnImageUrl = getAbsoluteMediaUrl(product.image);
+      const description = `${product.title} — ${product.subtitle}. ${product.whyEssential} ${PINTEREST_CONFIG.defaultHashtags}`;
+      
+      const pinUrl = new URL("https://www.pinterest.com/pin/create/button/");
+      pinUrl.searchParams.set("url", destinationUrl);
+      pinUrl.searchParams.set("media", cdnImageUrl);
+      pinUrl.searchParams.set("description", description);
+      return pinUrl.toString();
+    }
+
+    function getPinnedProductMap() {
+      try {
+        const raw = localStorage.getItem(PINTEREST_CONFIG.storageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_e) {
+        return {};
+      }
+    }
+
+    function isProductPinned(productId) {
+      const map = getPinnedProductMap();
+      return Boolean(map[productId]);
+    }
+
+    function markProductPinned(productId, status = true) {
+      try {
+        const map = getPinnedProductMap();
+        if (status) {
+          map[productId] = { pinnedAt: new Date().toISOString() };
+        } else {
+          delete map[productId];
+        }
+        localStorage.setItem(PINTEREST_CONFIG.storageKey, JSON.stringify(map));
+      } catch (_e) {
+        // Fallback gracefully if storage blocked
+      }
+      updatePinnedCounters();
+    }
+
+    function updatePinnedCounters() {
+      const map = getPinnedProductMap();
+      const pinnedCount = Object.keys(map).length;
+      const total = PRODUCTS.length;
+      
+      const heroCounter = document.getElementById("heroPinnedCount");
+      if (heroCounter) {
+        heroCounter.textContent = `${pinnedCount}/${total}`;
+      }
+      
+      const modalCounter = document.getElementById("modalPublishedCounter");
+      if (modalCounter) {
+        modalCounter.textContent = `${pinnedCount} / ${total} Pinned`;
+      }
+    }
+
+    window.publishSinglePin = function(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const publishUrl = buildPinterestPublishUrl(product);
+      markProductPinned(productId, true);
+
+      // Open Pinterest Pin composer in focused popup window
+      const width = 760;
+      const height = 640;
+      const left = Math.max(0, Math.round((window.innerWidth - width) / 2 + window.screenX));
+      const top = Math.max(0, Math.round((window.innerHeight - height) / 2 + window.screenY));
+      const popup = window.open(
+        publishUrl,
+        `pinterest_pin_${productId}`,
+        `width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes`
+      );
+
+      if (popup) {
+        popup.focus();
+      }
+
+      showToast(`📌 Opening Pinterest for "${product.title}"... Marked as Pinned!`);
+      renderProducts();
+      renderModalPinItems();
+    };
+
+    window.togglePinStatus = function(productId) {
+      const currentlyPinned = isProductPinned(productId);
+      markProductPinned(productId, !currentlyPinned);
+      showToast(currentlyPinned ? "Marked as Ready to Pin" : "Marked as Pinned ✅");
+      renderProducts();
+      renderModalPinItems();
+    };
+
+    window.resetPinTracker = function() {
+      if (confirm("Reset all 1-Click Pinterest published flags to 'Ready to Pin'?")) {
+        try {
+          localStorage.removeItem(PINTEREST_CONFIG.storageKey);
+        } catch (_e) {}
+        updatePinnedCounters();
+        renderProducts();
+        renderModalPinItems();
+        showToast("🔄 Pinned status tracker reset.");
+      }
+    };
+
+    window.filterModalPins = function(filter) {
+      modalPinFilter = filter;
+      document.querySelectorAll(".btn-pin-pill-filter").forEach(btn => btn.classList.remove("active"));
+      if (filter === "all") document.getElementById("btnFilterAllPins")?.classList.add("active");
+      if (filter === "ready") document.getElementById("btnFilterReadyPins")?.classList.add("active");
+      if (filter === "done") document.getElementById("btnFilterDonePins")?.classList.add("active");
+      renderModalPinItems();
+    };
+
+    function renderModalPinItems() {
+      const listEl = document.getElementById("modalPinItemsList");
+      if (!listEl) return;
+
+      const pinnedMap = getPinnedProductMap();
+      let items = PRODUCTS;
+
+      if (modalPinFilter === "ready") {
+        items = PRODUCTS.filter(p => !pinnedMap[p.id]);
+      } else if (modalPinFilter === "done") {
+        items = PRODUCTS.filter(p => Boolean(pinnedMap[p.id]));
+      }
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div style="text-align: center; padding: 40px 16px; color: var(--text-muted);">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🎉</div>
+            <p style="font-weight: 600;">No pins match the current filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((p) => {
+        const isDone = Boolean(pinnedMap[p.id]);
+        const board = getPinterestBoardSuggestion(p);
+        const publishUrl = buildPinterestPublishUrl(p);
+
+        return `
+          <div class="pin-item-row ${isDone ? 'is-done' : ''}">
+            <div class="pin-thumb-wrapper">
+              <img 
+                src="${resolveMediaPath(p.image)}" 
+                alt="${escapeAttr(p.title)}" 
+                class="pin-thumb-img"
+                onerror="handleImgError(this, '${p.fallbackImage}');"
+              >
+            </div>
+            
+            <div class="pin-item-info">
+              <span class="pin-board-badge">📂 Board: ${escapeAttr(board)}</span>
+              <div class="pin-item-title" title="${escapeAttr(p.title)}">${escapeAttr(p.title)}</div>
+              <div class="pin-item-meta">
+                <span class="price">${p.price}</span>
+                <span>•</span>
+                <span>${p.category}</span>
+                <span>•</span>
+                <span class="tags">${escapeAttr(p.tag)}</span>
+              </div>
+            </div>
+
+            <div class="pin-item-actions">
+              <span class="status-badge-pin ${isDone ? 'done' : 'ready'}">
+                ${isDone ? '✅ Pinned' : '⏳ Ready'}
+              </span>
+              <button 
+                type="button" 
+                class="btn-pin-direct ${isDone ? 'published' : ''}" 
+                onclick="publishSinglePin('${p.id}')"
+                title="1-Click Publish to Pinterest"
+              >
+                <span>📌 Publish Pin</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button 
+                type="button" 
+                class="btn-toggle-pin-status" 
+                onclick="togglePinStatus('${p.id}')" 
+                title="${isDone ? 'Mark as Ready to Pin' : 'Mark as Already Pinned'}"
+              >
+                ${isDone ? '↩ Undo' : '✔ Mark Done'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openPinterestPublisherModal = function() {
+      const overlay = document.getElementById("pinModalOverlay");
+      if (overlay) {
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderModalPinItems();
+        updatePinnedCounters();
+      }
+    };
+
+    window.closePinterestPublisherModal = function() {
+      const overlay = document.getElementById("pinModalOverlay");
+      if (overlay) {
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    };
+
+    window.handlePinModalBackdropClick = function(event) {
+      if (event.target && event.target.id === "pinModalOverlay") {
+        closePinterestPublisherModal();
+      }
+    };
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closePinterestPublisherModal();
+      }
+    });
+
     // Initial load
     const amazonStorefrontLink = document.getElementById("amazonStorefrontLink");
     if (amazonStorefrontLink) {
       amazonStorefrontLink.href = applyAffiliateTracking(AMAZON_AFFILIATE_CONFIG.storefrontUrl);
     }
+    updatePinnedCounters();
     renderPills();
     renderProducts();
   </script>
