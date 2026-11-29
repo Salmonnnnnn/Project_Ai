@@ -639,9 +639,10 @@
   - Added standard Open Graph (`og:image`, `og:image:alt`) and Twitter Card (`twitter:image`, `twitter:card`, `twitter:title`, `twitter:description`) tags with relative/flexible asset paths.
 - **Verification Note**: Per `ORCHESTRATION_PROTOCOL.md`, `frontend-ui` did not run `./run_tests.sh`, pytest, linter, or the live server; verification awaits `verification-runner`.
 
-
-
-
-
-
+## November 29, 2026 — Expand Standalone Showcase Catalog to 15 Products (`site/index.html`)
+- **Branch**: `frontend/expand-15-products`
+- **Catalog Expansion (`PRODUCTS` in `site/index.html`)**:
+  - Expanded `PRODUCTS` from 10 to 15 curated items by adding `prod_11` (`B09M88D1Z8`), `prod_12` (`B08H734Y9N`), `prod_13` (`B008I25368`), `prod_14` (`B07N94J938`), and `prod_15` (`B0988APT01`) mapped to `media/affordable_aesthetic/pins/pin_11_entryway_organization.jpg` through `pin_15_first_apartment_kit.jpg` with Unsplash fallbacks.
+  - Note: `site/index.html` has no `header-stats` or hardcoded `"10 Curated Finds"` banner; `All (${count})` and per-category pill counters dynamically derive from `PRODUCTS.length` via `getCategoryCounts()` (resulting in `All (15)`). Updated inline JS comments from `10` to `15`.
+- **Syntax Check**: Verified inline `<script>` passes `node --input-type=commonjs --check` (exit code 0). Did not run `./run_tests.sh` or pytest per `ORCHESTRATION_PROTOCOL.md`.
 
