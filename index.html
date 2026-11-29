@@ -370,24 +370,62 @@
       border-color: var(--border-warm);
     }
 
-    /* Card Image Container */
+    /* Card Image Container & Skeleton Shimmer */
     .card-media {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      background: #EDE6DC;
+      background: linear-gradient(135deg, #F3EDE3 0%, #E7DDD0 100%);
       overflow: hidden;
     }
+    .card-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        rgba(251, 249, 245, 0) 20%,
+        rgba(255, 255, 255, 0.58) 45%,
+        rgba(251, 249, 245, 0) 70%
+      );
+      background-size: 200% 100%;
+      animation: cardMediaShimmer 1.55s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .card-media.is-loaded::before {
+      opacity: 0;
+      animation: none;
+    }
+    @keyframes cardMediaShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
     .card-img {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
-      transition: transform 0.4s ease;
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
       display: block;
+    }
+    .card-img.loaded {
+      opacity: 1;
     }
     .product-card:hover .card-img {
       transform: scale(1.03);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-media::before {
+        animation: none;
+      }
+      .card-img {
+        transition: none;
+      }
     }
 
     /* Floating Badges over Media */
@@ -666,6 +704,139 @@
       opacity: 1;
     }
   </style>
+
+  <!-- Relative Path Safety & Bulletproof Image Fallback Helpers (Pre-defined before any <img> executes) -->
+  <script>
+    (function() {
+      var GH_PAGES_BASE = "https://salmonnnnnn.github.io/Project_Ai/";
+
+      function getShowcaseBasePrefix() {
+        if (typeof window === "undefined" || !window.location) return "";
+        if (window.location.protocol === "file:") return "";
+        var pathname = window.location.pathname || "/";
+        if (pathname.endsWith("/")) return pathname;
+        var lastSegment = pathname.split("/").pop() || "";
+        if (lastSegment.indexOf(".") !== -1) {
+          return pathname.slice(0, pathname.lastIndexOf("/") + 1);
+        }
+        return pathname + "/";
+      }
+
+      function resolveMediaPath(relPath) {
+        if (!relPath) return "";
+        var raw = String(relPath).trim();
+        if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+        var clean = raw.replace(/^\.\//, "").replace(/^\/+/, "");
+        var prefix = getShowcaseBasePrefix();
+        return prefix ? prefix + clean : clean;
+      }
+
+      function getTitleInitials(title) {
+        var cleaned = String(title || "Aesthetic Living")
+          .replace(/[^a-zA-Z0-9\s]/g, " ")
+          .trim();
+        var words = cleaned.split(/\s+/).filter(Boolean);
+        if (words.length >= 2) {
+          return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+        }
+        if (words.length === 1) {
+          return words[0].slice(0, 2).toUpperCase();
+        }
+        return "AL";
+      }
+
+      function escapeXml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function buildAestheticSvgPlaceholder(title) {
+        var initials = escapeXml(getTitleInitials(title));
+        var safeLabel = escapeXml(title || "Curated Aesthetic Find");
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="' + safeLabel + '">' +
+          '<defs>' +
+          '<linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#FBF7F0"/>' +
+          '<stop offset="52%" stop-color="#EDE4D5"/>' +
+          '<stop offset="100%" stop-color="#DFD2BE"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="glow" cx="50%" cy="42%" r="50%">' +
+          '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>' +
+          '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '</defs>' +
+          '<rect width="600" height="800" fill="url(#bg)"/>' +
+          '<rect width="600" height="800" fill="url(#glow)"/>' +
+          '<rect x="28" y="28" width="544" height="744" rx="18" fill="none" stroke="#D5C7B4" stroke-width="1.5" stroke-opacity="0.8"/>' +
+          '<circle cx="300" cy="365" r="88" fill="#FBF9F5" fill-opacity="0.88" stroke="#C89B53" stroke-width="2" stroke-opacity="0.65"/>' +
+          '<circle cx="300" cy="365" r="76" fill="none" stroke="#8C7A6B" stroke-width="1" stroke-dasharray="4 5" stroke-opacity="0.45"/>' +
+          '<text x="300" y="388" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="64" font-weight="700" letter-spacing="3" fill="#2D2825">' + initials + '</text>' +
+          '<text x="300" y="502" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#8C7A6B">AESTHETIC LIVING</text>' +
+          '<line x1="250" y1="522" x2="350" y2="522" stroke="#C89B53" stroke-width="2" stroke-linecap="round" stroke-opacity="0.75"/>' +
+          '</svg>';
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function extractRelativeMediaPath(img) {
+        var rel = (img.dataset && img.dataset.relSrc) ? img.dataset.relSrc : "";
+        if (!rel) {
+          var attrSrc = img.getAttribute("src") || "";
+          var mediaIdx = attrSrc.indexOf("media/");
+          if (mediaIdx !== -1) {
+            rel = attrSrc.slice(mediaIdx);
+          } else if (img.src && img.src.indexOf("media/") !== -1) {
+            rel = img.src.slice(img.src.indexOf("media/"));
+          }
+        }
+        return rel.replace(/^\.\//, "").replace(/^\/+/, "");
+      }
+
+      window.SHOWCASE_GITHUB_PAGES_BASE = GH_PAGES_BASE;
+      window.getShowcaseBasePrefix = getShowcaseBasePrefix;
+      window.resolveMediaPath = resolveMediaPath;
+      window.buildAestheticSvgPlaceholder = buildAestheticSvgPlaceholder;
+
+      window.handleImgError = function(img, fallbackUrl, productTitle) {
+        if (!img) return;
+        var stage = parseInt((img.dataset && img.dataset.errStage) || "0", 10);
+        var relPath = extractRelativeMediaPath(img);
+
+        // Stage 1: Retry relative media/... path against canonical GitHub Pages URL
+        if (stage < 1 && relPath && relPath.indexOf("media/") === 0) {
+          var ghUrl = GH_PAGES_BASE + relPath;
+          if (img.src !== ghUrl) {
+            img.dataset.errStage = "1";
+            img.src = ghUrl;
+            return;
+          }
+        }
+
+        // Stage 2: Retry verified Unsplash fallback URL
+        if (stage < 2 && fallbackUrl && img.src !== fallbackUrl) {
+          img.dataset.errStage = "2";
+          img.src = fallbackUrl;
+          return;
+        }
+
+        // Stage 3: Final guaranteed warm neutral SVG placeholder with product initials
+        if (stage < 3) {
+          img.dataset.errStage = "3";
+          img.onerror = null;
+          var title = productTitle || (img.dataset && img.dataset.title) || img.alt || "Aesthetic Living";
+          img.src = buildAestheticSvgPlaceholder(title);
+          img.classList.add("loaded");
+          if (img.parentElement) {
+            img.parentElement.classList.add("is-loaded");
+          }
+        }
+      };
+    })();
+  </script>
 </head>
 <body>
 
@@ -815,7 +986,7 @@
         tag: "#DeskAesthetic",
         viralStat: "⭐ 4.6 • ASMR Favorite",
         image: "media/affordable_aesthetic/pins/pin_03_desk_rain_cloud.jpg",
-        fallbackImage: "https://images.unsplash.com/photo-1517495306684-24558509b762?auto=format&fit=crop&w=800&q=80",
+        fallbackImage: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80",
         whyEssential: "Gentle rain dripping sounds act as natural white noise for deep focus or sleep, while keeping dry AC room air comfortably humidified.",
         amazonUrl: "https://www.amazon.com/dp/B0C1S3QLND"
       },
@@ -1078,6 +1249,15 @@
       });
     }
 
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
     // Render Products Grid
     function renderProducts() {
       const items = getFilteredProducts();
@@ -1089,7 +1269,7 @@
       }
 
       emptyState.style.display = "none";
-      productGrid.innerHTML = items.map(p => `
+      productGrid.innerHTML = items.map((p, idx) => `
         <article class="product-card" data-id="${p.id}" data-asin="${p.asin}">
           <div class="card-media">
             <div class="media-badges">
@@ -1097,10 +1277,13 @@
               <span class="price-tag">${p.price}</span>
             </div>
             <img 
-              src="${p.image}" 
-              alt="${p.title}" 
+              src="${resolveMediaPath(p.image)}" 
+              data-rel-src="${escapeAttr(p.image)}"
+              data-title="${escapeAttr(p.title)}"
+              alt="${escapeAttr(p.title)}" 
               class="card-img" 
-              loading="lazy"
+              loading="${idx < 3 ? "eager" : "lazy"}"
+              onload="this.classList.add('loaded'); if (this.parentElement) this.parentElement.classList.add('is-loaded');"
               onerror="handleImgError(this, '${p.fallbackImage}');"
             >
           </div>
@@ -1154,6 +1337,14 @@
           </div>
         </article>
       `).join("");
+
+      // Guarantee cached images immediately fade in without remaining hidden
+      productGrid.querySelectorAll("img.card-img").forEach((img) => {
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add("loaded");
+          if (img.parentElement) img.parentElement.classList.add("is-loaded");
+        }
+      });
     }
 
     // Search input debouncer
@@ -1162,15 +1353,7 @@
       renderProducts();
     });
 
-    // Image fallback handler: prevents looping and safely falls back
-    window.handleImgError = function(img, fallbackUrl) {
-      if (img.dataset.triedFallback) {
-        img.onerror = null;
-        return;
-      }
-      img.dataset.triedFallback = "true";
-      img.src = fallbackUrl;
-    };
+    // Note: handleImgError & resolveMediaPath are pre-defined in <head> before any <img> renders.
 
     // Copy ASIN utility with Toast
     let toastTimer = null;
