@@ -21,7 +21,12 @@
 4. **Memory Synchronization**: Update corresponding `MEMORY.md` in `.agent-memory/` upon task completion.
 
 ## 📌 Active Initiatives & Roadmap
-- [x] Initial portable migration & setup (V8).
+- [x] Trend Curation & Amazon Viral Basket, Confluence Trading, and Social Hub UI Overhaul (November 2026):
+  - Curated top 10 viral Amazon products (`amz_viral_01`..`amz_viral_10`: COSRX Snail Mucin, Pink Stuff, Rain Cloud Diffuser, Spin Scrubber, Candle Warmer Lamp, Shower Caddies, Mini Vacuum, Fabric Shaver, resqme, LifeStraw) into `data/social_workspace.json`.
+  - Upgraded Quant trading logic (`technical_agent.py`, `cio_agent.py`, `risk_agent.py`) with D1+H1 confluence scoring (|score| >= 22), Bollinger Squeeze, RSI regime, ATR buffer SL/TP (R:R >= 1.5 - 2.0), and CIO consensus gating.
+  - Upgraded Store Studio (`#page-store-studio`) with Amazon Influencer Showcase Card, On-Amazon Creator Hub upload instructions & video specs, 10-item viral ASIN catalog with category filter tabs, and 1-click `amazon.com/dp/<ASIN>` buttons.
+  - Reorganized Social Hub (`#socialHubPanel`) with 4-platform responsive metric cards (YouTube, Instagram, Facebook, TikTok) with direct profile jump buttons, Tab 1 Publisher split layout, and Tab 3 Affiliate Manager with category filtering.
+  - 100% green test suite (70/70 tests passing), verified by `verification-runner`, merged to `main` and pushed to GitHub.
 - [x] macOS / POSIX native execution environment (`setup_and_start.sh`, `venv`).
 - [x] Multi-Agent Memory & Git Worktree workspace integration.
 - [x] Adopted `docs/ORCHESTRATION_PROTOCOL.md` (2026-11-13) — agent defs in `.claude/agents/`.
