@@ -18,6 +18,9 @@
 - Do not introduce heavy dependencies outside `requirements.txt`.
 
 ## 📝 Recent Engine Updates
+- Added Showcase Deployment & Portability Engine and Relative Media Routing:
+  - `server.py`: Enhanced `do_GET` media handling to support relative media requests under `/showcase/media/*` and `/store/media/*` by normalizing the path prefix before verifying and streaming media assets (`branding/`, `outbox/`, `affordable_aesthetic/`), ensuring relative paths like `src="media/..."` inside `/showcase/` and `/store/` resolve cleanly without 404s.
+  - `scripts/deploy_showcase.sh`: Created executable automated zero-cost deployment tool that safely synthesizes and commits `site/` to the `gh-pages` branch locally without dirtying the working tree, supports `--push` to push to `origin/gh-pages` with automatic token handling, and prints detailed zero-cost deployment guides for GitHub Pages, Cloudflare Pages, and Vercel.
 - Verified python 3.14+ compatibility for `requirements.txt`.
 - Created native macOS launch daemon / shell scripts (`setup_and_start.sh`).
 - Added `bin/ask-codex` read-only advisor wrapper (`codex exec --sandbox read-only --ephemeral --cd <repo>`) and contract test in `tests/test_committee.py`.

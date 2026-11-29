@@ -350,65 +350,75 @@ class V7RequestHandler(BaseHTTPRequestHandler):
             return
 
         path = self.path.split("?")[0]
-        if (
-            path.startswith("/media/branding/")
-            or path.startswith("/media/outbox/")
-            or path.startswith("/media/affordable_aesthetic/")
-        ):
-            media_root = (Path(os.getcwd()) / "media").resolve()
-            rel_part = path[len("/media/"):]
-            candidate = (media_root / rel_part).resolve()
-            if media_root not in candidate.parents or not candidate.is_file():
-                self._send_json({"error": "Media file not found"}, status=404)
-                return
-            ext = candidate.suffix.lower()
-            ctype_map = {
-                ".jpg": "image/jpeg",
-                ".jpeg": "image/jpeg",
-                ".png": "image/png",
-                ".webp": "image/webp",
-                ".mp4": "video/mp4",
-                ".mov": "video/quicktime",
-            }
-            ctype = ctype_map.get(ext, "application/octet-stream")
-            data = candidate.read_bytes()
-            total_len = len(data)
-            query = self.path.split("?", 1)[1] if "?" in self.path else ""
-            is_download = any(p in ("download=1", "download=true") for p in query.split("&"))
-            range_hdr = (self.headers.get("Range") or self.headers.get("range") or "").strip()
-            if range_hdr.startswith("bytes=") and total_len > 0 and not is_download:
-                try:
-                    range_spec = range_hdr[len("bytes="):].split(",")[0].strip()
-                    start_s, end_s = (range_spec.split("-", 1) + [""])[:2]
-                    if start_s == "":
-                        suffix_len = int(end_s)
-                        start = max(0, total_len - suffix_len)
-                        end = total_len - 1
-                    else:
-                        start = int(start_s)
-                        end = int(end_s) if end_s else (total_len - 1)
-                    start = max(0, min(start, total_len - 1))
-                    end = max(start, min(end, total_len - 1))
-                    chunk = data[start: end + 1]
-                    self.send_response(206)
-                    self.send_header("Content-Type", ctype)
-                    self.send_header("Accept-Ranges", "bytes")
-                    self.send_header("Content-Range", f"bytes {start}-{end}/{total_len}")
-                    self.send_header("Content-Length", str(len(chunk)))
-                    self.end_headers()
-                    self.wfile.write(chunk)
+        # Normalize relative media paths when accessed under /showcase/media/ or /store/media/
+        media_prefix = None
+        if path.startswith("/showcase/media/"):
+            media_prefix = "/showcase/media/"
+        elif path.startswith("/store/media/"):
+            media_prefix = "/store/media/"
+        elif path.startswith("/media/"):
+            media_prefix = "/media/"
+
+        if media_prefix:
+            rel_part = path[len(media_prefix):]
+            if (
+                rel_part.startswith("branding/")
+                or rel_part.startswith("outbox/")
+                or rel_part.startswith("affordable_aesthetic/")
+            ):
+                media_root = (Path(os.getcwd()) / "media").resolve()
+                candidate = (media_root / rel_part).resolve()
+                if media_root not in candidate.parents or not candidate.is_file():
+                    self._send_json({"error": "Media file not found"}, status=404)
                     return
-                except Exception:
-                    pass
-            self.send_response(200)
-            self.send_header("Content-Type", ctype)
-            self.send_header("Accept-Ranges", "bytes")
-            if is_download:
-                self.send_header("Content-Disposition", f'attachment; filename="{candidate.name}"')
-            self.send_header("Content-Length", str(total_len))
-            self.end_headers()
-            self.wfile.write(data)
-            return
+                ext = candidate.suffix.lower()
+                ctype_map = {
+                    ".jpg": "image/jpeg",
+                    ".jpeg": "image/jpeg",
+                    ".png": "image/png",
+                    ".webp": "image/webp",
+                    ".mp4": "video/mp4",
+                    ".mov": "video/quicktime",
+                }
+                ctype = ctype_map.get(ext, "application/octet-stream")
+                data = candidate.read_bytes()
+                total_len = len(data)
+                query = self.path.split("?", 1)[1] if "?" in self.path else ""
+                is_download = any(p in ("download=1", "download=true") for p in query.split("&"))
+                range_hdr = (self.headers.get("Range") or self.headers.get("range") or "").strip()
+                if range_hdr.startswith("bytes=") and total_len > 0 and not is_download:
+                    try:
+                        range_spec = range_hdr[len("bytes="):].split(",")[0].strip()
+                        start_s, end_s = (range_spec.split("-", 1) + [""])[:2]
+                        if start_s == "":
+                            suffix_len = int(end_s)
+                            start = max(0, total_len - suffix_len)
+                            end = total_len - 1
+                        else:
+                            start = int(start_s)
+                            end = int(end_s) if end_s else (total_len - 1)
+                        start = max(0, min(start, total_len - 1))
+                        end = max(start, min(end, total_len - 1))
+                        chunk = data[start: end + 1]
+                        self.send_response(206)
+                        self.send_header("Content-Type", ctype)
+                        self.send_header("Accept-Ranges", "bytes")
+                        self.send_header("Content-Range", f"bytes {start}-{end}/{total_len}")
+                        self.send_header("Content-Length", str(len(chunk)))
+                        self.end_headers()
+                        self.wfile.write(chunk)
+                        return
+                    except Exception:
+                        pass
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Accept-Ranges", "bytes")
+                if is_download:
+                    self.send_header("Content-Disposition", f'attachment; filename="{candidate.name}"')
+                self.send_header("Content-Length", str(total_len))
+                self.end_headers()
+                self.wfile.write(data)
+                return
 
         if path in (
             "/api/social/stats",
