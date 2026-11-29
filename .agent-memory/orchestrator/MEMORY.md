@@ -21,6 +21,13 @@
 4. **Memory Synchronization**: Update corresponding `MEMORY.md` in `.agent-memory/` upon task completion.
 
 ## 📌 Active Initiatives & Roadmap
+- [x] Affordable Aesthetic Living — Amazon Affiliate Curated Brand & Public Showcase (November 2026):
+  - Validated business model: W-8BEN tax treaty (0% withholding for Thailand), Payoneer/Wise ACH setup, Amazon 180-day 3-sale rule, unit economics breakdown (45-140 clicks/day needed).
+  - Designed complete brand launch kit: palette (`#FBF9F5`, `#E6DEC8`, `#8C7A6B`, `#2D2825`), social handles, bios, and 15 starter content scripts.
+  - Generated 10 high-resolution lifestyle Pinterest pin images in `media/affordable_aesthetic/pins/`.
+  - Built standalone responsive mobile-first showcase web store (`site/index.html`) with category filters, instant search, ASIN copy, and FTC/Amazon disclosure, deployable 100% free on Cloudflare Pages / Vercel.
+  - Added `/showcase`, `/showcase/`, `/store`, `/store/` routes in `server.py` and linked in Store Studio (`engine/dashboard_generator.py`).
+  - 100% test pass rate (70/70 pytest tests passing), verified by `verification-runner`, merged to `main`.
 - [x] Trend Curation & Amazon Viral Basket, Confluence Trading, and Social Hub UI Overhaul (November 2026):
   - Curated top 10 viral Amazon products (`amz_viral_01`..`amz_viral_10`: COSRX Snail Mucin, Pink Stuff, Rain Cloud Diffuser, Spin Scrubber, Candle Warmer Lamp, Shower Caddies, Mini Vacuum, Fabric Shaver, resqme, LifeStraw) into `data/social_workspace.json`.
   - Upgraded Quant trading logic (`technical_agent.py`, `cio_agent.py`, `risk_agent.py`) with D1+H1 confluence scoring (|score| >= 22), Bollinger Squeeze, RSI regime, ATR buffer SL/TP (R:R >= 1.5 - 2.0), and CIO consensus gating.
