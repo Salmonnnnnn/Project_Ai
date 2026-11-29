@@ -26,4 +26,17 @@
   - Added "⚡ 1-Click Pinterest Publisher" modal drawer with progress tracker badge, 15-product checklist, live board suggestions, and direct 1-click popup window publisher.
   - Implemented persistent localStorage tracking (`affordable_aesthetic_pinned_items_v1`) with "Ready to Pin" vs "Pinned" visual badges, filter tabs (All / Ready / Pinned), and undo/reset functionality.
   - Zero dependencies, pure vanilla JS and CSS matching the warm oat & cream aesthetic palette.
+- [x] Zero Blank Images & Native Image Visibility (`site/index.html`):
+  - Changed `.card-img` default CSS opacity from `opacity: 0;` to `opacity: 1;` so images render immediately and natively across all browsers without waiting for JavaScript `onload`.
+  - Added `.card-media.is-loaded::before { display: none; }` to completely remove shimmer skeleton overlay once loaded.
+  - Enhanced `handleImgError` to immediately add `loaded` and `is-loaded` classes to the element and parent container upon switching to GitHub Pages URL or Unsplash fallback, preventing stuck loading states.
+- [x] 100% Live Verified Amazon ASIN Updates & Guaranteed Search Fallbacks (`site/index.html`):
+  - Updated all reported stale/discontinued Amazon listings with 100% verified active ASINs:
+    - `prod_02`: `B0BZ53N7RL` (Candle Warmer Lamp Dimmable with Timer)
+    - `prod_11`: `B01CKL8HT2` (mDesign Wall Mount Key & Mail Organizer)
+    - `prod_12`: `B09WHDWPN5` (INSTY Large Stackable Clear Shoe Boxes)
+    - `prod_14`: `B09QWC568X` (WESTREE Dual Monitor Stand Riser Wood)
+    - `prod_15`: `B073XR4X72` (Command Large Picture Hanging Strips Damage-Free)
+  - Updated fallback search URLs with keyword searches tailored to each live product.
+  - Enhanced fallback button UX copy to: `🔎 If unavailable in your country, Search on Amazon ↗` with prominent hover styling for international visitors outside the US.
 - [x] Verified 100% test pass rate via `verification-runner` (11/11 `./run_tests.sh`, 70/70 pytest suite).
