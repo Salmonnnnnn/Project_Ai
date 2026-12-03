@@ -8,11 +8,11 @@
   <!-- OpenGraph & Social Preview Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="🌼 Bloom &amp; Bite — เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก (ฉบับพิเศษ)" />
-  <meta property="og:description" content="สุ่มเมนูอร่อยทั่วโลกแบบไร้ครีม ไร้ชีส ไร้มายองเนส 100%! จัดเต็มทั้งเผ็ดเปรี้ยว หมาล่า มิ้นท์ช็อก บานอฟฟี่ไร้ครีม และผลไม้สดชื่น 💛🤍" />
+  <meta property="og:description" content="สุ่มเมนูอร่อยทั่วโลกแบบไร้ครีม ไร้ชีส ไร้มายองเนส 100%! จัดเต็มทั้งเส้น &amp; จานโปรด สเต๊กพริกไทยดำ ส้มตำ หมาล่า ของกรอบ กล้วย-มิ้นท์ช็อก-หวานฉ่ำ และวันเบาๆ กรีกโยเกิร์ตผลไม้ 💛🤍" />
   <meta property="og:locale" content="th_TH" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="🌼 Bloom &amp; Bite — เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก (ฉบับพิเศษ)" />
-  <meta name="twitter:description" content="สุ่มเมนูอร่อยทั่วโลกแบบไร้ครีม ไร้ชีส ไร้มายองเนส 100%! เผ็ดเปรี้ยว หมาล่า มิ้นท์ช็อก กล้วย &amp; ผลไม้สดชื่น 🌼" />
+  <meta name="twitter:description" content="สุ่มเมนูอร่อยทั่วโลกแบบไร้ครีม ไร้ชีส ไร้มายองเนส 100%! เส้นจานโปรด ส้มตำ หมาล่า ของกรอบ กล้วย มิ้นท์ช็อก &amp; กรีกโยเกิร์ตผลไม้ 🌼" />
   <meta name="theme-color" content="#FEF9C3" />
 
   <!-- Google Fonts -->
@@ -762,13 +762,14 @@
       margin-bottom: 14px;
     }
 
-    /* Browse All Safe Pool Accordion */
+    /* Browse by Category Section */
     .browse-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-warm);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      padding: 16px;
       margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
     }
 
     .browse-toggle-btn {
@@ -778,18 +779,112 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-charcoal);
       cursor: pointer;
+      text-align: left;
+    }
+
+    .browse-body {
+      margin-top: 14px;
+    }
+
+    .browse-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .browse-cat-tab {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .browse-cat-tab:hover {
+      background: var(--yellow-soft);
+      color: var(--text-charcoal);
+    }
+
+    .browse-cat-tab.active {
+      background: var(--yellow-buttercup);
+      border-color: var(--yellow-gold);
+      color: var(--text-charcoal);
+      font-weight: 700;
+    }
+
+    .browse-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .browse-cat-group {
+      background: var(--bg-ivory);
+      border: 1px solid rgba(202, 138, 4, 0.14);
+      border-radius: var(--radius-md);
+      padding: 12px 14px 14px;
+    }
+
+    .browse-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(202, 138, 4, 0.22);
+    }
+
+    .browse-cat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .browse-cat-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .browse-cat-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .browse-cat-sub {
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+
+    .browse-cat-count {
+      background: var(--yellow-soft);
+      border: 1px solid var(--yellow-petal);
+      color: var(--text-charcoal);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
     }
 
     .browse-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
       gap: 9px;
-      margin-top: 14px;
     }
 
     .mini-dish-btn {
@@ -797,7 +892,7 @@
       align-items: center;
       gap: 10px;
       text-align: left;
-      background: var(--bg-ivory);
+      background: var(--white-floral);
       border: 1px solid #F0EDE6;
       border-radius: 13px;
       padding: 9px 11px;
@@ -809,6 +904,13 @@
     .mini-dish-btn:hover {
       background: var(--yellow-soft);
       border-color: var(--yellow-buttercup);
+      transform: translateY(-1px);
+    }
+
+    .mini-dish-btn.active-dish {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-gold);
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.16);
     }
 
     .mini-dish-emoji {
@@ -1131,7 +1233,7 @@
       <div class="hero-subtitle-en">Global Picky-Eater Edition</div>
       <h1 class="hero-title">เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก 🌼</h1>
       <p class="hero-desc">
-        คัดมาเฉพาะเมนูที่ใช่ทั่วโลก — แซ่บ เผ็ดเปรี้ยว หมาล่า มิ้นท์ช็อก บานอฟฟี่ไร้ครีม และผลไม้สดชื่น ปลอดภัยไร้ครีม ชีส มายองเนส 100%
+        คัดมาเฉพาะเมนูที่ใช่ — เส้น &amp; จานโปรด สเต๊กพริกไทยดำ ส้มตำ หมาล่า ของกรอบ กล้วย-มิ้นท์ช็อก-หวานฉ่ำ และวันเบาๆ กรีกโยเกิร์ตผลไม้ ปลอดภัยไร้ครีม ชีส มายองเนส 100%
       </p>
     </section>
 
@@ -1169,7 +1271,7 @@
     <section class="filters-section" aria-label="เลือกโหมดความอยากกิน">
       <div class="filter-label-row">
         <span class="filter-label">✨ วันนี้อยากกินแนวไหน?</span>
-        <span class="pool-counter" id="poolCounter">พร้อมสุ่ม 37 เมนู</span>
+        <span class="pool-counter" id="poolCounter">พร้อมสุ่ม 58 เมนู</span>
       </div>
       <div class="category-chips" id="categoryChips"></div>
       <div class="region-row" id="regionPills">
@@ -1192,13 +1294,16 @@
     <!-- Dish Result Stage -->
     <section class="stage-card" id="stageCard" aria-live="polite"></section>
 
-    <!-- Browse All Matching Dishes -->
-    <section class="browse-card">
-      <button type="button" class="browse-toggle-btn" id="browseToggleBtn" aria-expanded="false">
-        <span id="browseTitleText">📋 ดูรายการอาหารทั้งหมดที่ผ่านเกณฑ์</span>
-        <span id="browseArrow">▼</span>
+    <!-- Browse All Matching Dishes by Category -->
+    <section class="browse-card" aria-label="ดูเมนูทั้งหมดแบ่งตามหมวดหมู่">
+      <button type="button" class="browse-toggle-btn" id="browseToggleBtn" aria-expanded="true">
+        <span id="browseTitleText">📂 ดูเมนูทั้งหมดแบ่งตามหมวดหมู่ (Browse by Category)</span>
+        <span id="browseArrow">▲</span>
       </button>
-      <div class="browse-grid" id="browseGrid" hidden></div>
+      <div class="browse-body" id="browseBody">
+        <div class="browse-cat-tabs" id="browseCatTabs" role="tablist" aria-label="กรองหมวดหมู่ในรายการ"></div>
+        <div class="browse-groups" id="browseGroups"></div>
+      </div>
     </section>
 
     <footer class="footer-note">
@@ -1234,20 +1339,20 @@
       };
 
       const CATEGORIES = [
-        { id: 'all', label: '🌍 สุ่มทั้งหมด' },
-        { id: 'spicy-sour', label: '🌶️ เผ็ดเปรี้ยว' },
-        { id: 'mala', label: '🔥 หมาล่า' },
-        { id: 'mint-choco', label: '🍫🌿 มิ้นท์ช็อก' },
-        { id: 'banana', label: '🍌 กล้วย & บานอฟฟี่' },
-        { id: 'fruit', label: '🍓 ผลไม้สดชื่น' }
+        { id: 'all', icon: '🌍', label: '🌍 สุ่มทั้งหมด (All)', title: 'สุ่มทั้งหมด', subtitle: 'รวมทุกเมนูอร่อย ไร้ครีม ชีส มายองเนส' },
+        { id: 'comfort', icon: '🍜', label: '🍜 เส้น & จานโปรด', title: 'เส้น & จานโปรด', subtitle: 'ก๋วยเตี๋ยว, ราเมง, สเต๊กพริกไทยดำ, ข้าวมันไก่, สุกี้, ราดหน้า, ขนมจีบ-ซาลาเปา' },
+        { id: 'spicy-mala', icon: '🌶️', label: '🌶️ เผ็ดเปรี้ยว & ส้มตำ & หมาล่า', title: 'เผ็ดเปรี้ยว, ส้มตำ & หมาล่า', subtitle: 'ส้มตำ, หมาล่า, เมนูเผ็ดเปรี้ยวทั่วโลก' },
+        { id: 'crispy-dough', icon: '🥨', label: '🥨 ของกรอบ & เมนูแป้ง', title: 'ของกรอบ & เมนูแป้ง', subtitle: 'ของกรอบทุกอย่าง + เมนูแป้ง' },
+        { id: 'sweet-banana-mint', icon: '🍌', label: '🍌 กล้วย, มิ้นท์ช็อก & หวานฉ่ำ', title: 'กล้วยทุกชนิด, มิ้นท์ช็อก & หวานฉ่ำ', subtitle: 'เมนูกล้วย, บานอฟฟี่ไร้ครีม, มิ้นท์ช็อก, ขนมหวานจัด' },
+        { id: 'light-fruit', icon: '🥣', label: '🥣 วันเบาๆ: กรีกโยเกิร์ต & ผลไม้', title: 'วันเบาๆ: กรีกโยเกิร์ต & ผลไม้', subtitle: 'กรีกโยเกิร์ต + กราโนล่า + กล้วย, ผลไม้สดชื่น' }
       ];
 
       const CATEGORY_LABELS = {
-        'spicy-sour': '🌶️ เผ็ดเปรี้ยว',
-        'mala': '🔥 หมาล่า',
-        'mint-choco': '🍫🌿 มิ้นท์ช็อก',
-        'banana': '🍌 กล้วย & บานอฟฟี่',
-        'fruit': '🍓 ผลไม้สดชื่น'
+        'comfort': '🍜 เส้น & จานโปรด',
+        'spicy-mala': '🌶️ เผ็ดเปรี้ยว & ส้มตำ & หมาล่า',
+        'crispy-dough': '🥨 ของกรอบ & เมนูแป้ง',
+        'sweet-banana-mint': '🍌 กล้วย, มิ้นท์ช็อก & หวานฉ่ำ',
+        'light-fruit': '🥣 วันเบาๆ: กรีกโยเกิร์ต & ผลไม้'
       };
 
       const REGION_LABELS = {
@@ -1256,9 +1361,547 @@
         europe: 'ยุโรป & เมดิเตอร์เรเนียน'
       };
 
-      // 37 Curated Global Dishes — strictly 100% Cream-Free, Mayo-Free, Cheese-Free
+      // 58 Curated Global Dishes — strictly 100% Heavy-Cream-Free, Mayo-Free, Cheese-Free
       const DISHES = [
-        // --- SPICY & SOUR (12) ---
+        // ==========================================
+        // 1. COMFORT & EVERYDAY FAVORITES ("เส้น & จานโปรด") — 15 dishes
+        // ==========================================
+        {
+          id: 'kuay-tiew-tomyum',
+          nameTh: 'ก๋วยเตี๋ยวต้มยำน้ำใส/น้ำข้นพริกเผา (ไร้ครีม)',
+          nameEn: 'Thai Tom Yum Noodles (Cream-Free)',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'comfort',
+          spice: 4,
+          sour: 5,
+          emoji: '🍜',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เปรี้ยวจี๊ดมะนาวแท้ หอมพริกเผาและถั่วลิสงคั่ว ไม่ใส่นมข้นจืดหรือครีม ซดคล่องคอสุดๆ',
+          ingredientsHighlight: ['เส้นเล็ก/บะหมี่', 'มะนาวสด', 'น้ำพริกเผา', 'หมูสับ & หมูเด้ง'],
+          hasCoriander: true,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'kuay-tiew-ruea',
+          nameTh: 'ก๋วยเตี๋ยวเรือรสจัด',
+          nameEn: 'Spicy Thai Boat Noodles',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'comfort',
+          spice: 4,
+          sour: 3,
+          emoji: '🥣',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FDE68A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'น้ำซุปเครื่องเทศเข้มข้น ปรุงพริกน้ำส้มและพริกป่นคั่วหอมจัดจ้าน กินคู่กากหมูเจียวกรอบฟินมาก',
+          ingredientsHighlight: ['น้ำซุปเครื่องเทศ', 'พริกน้ำส้ม', 'เนื้อ/หมูตุ๋น', 'ผักบุ้งไทย'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'yentafo-tomyum',
+          nameTh: 'เย็นตาโฟต้มยำเครื่องแน่น',
+          nameEn: 'Spicy Tom Yum Yentafo Noodles',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'comfort',
+          spice: 3,
+          sour: 4,
+          emoji: '🍥',
+          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซอสเต้าหู้ยี้สีชมพูปรุงรสต้มยำเปรี้ยวเผ็ดจัดจ้าน เครื่องลูกชิ้นปลา เกี๊ยวกรอบ และปลาหมึกกรอบแน่นชาม',
+          ingredientsHighlight: ['ซอสเย็นตาโฟ', 'มะนาว & พริกตำ', 'ลูกชิ้นปลา', 'เกี๊ยวกรอบ'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'kuay-tiew-kua-kai',
+          nameTh: 'ก๋วยเตี๋ยวคั่วไก่กรอบ',
+          nameEn: 'Crispy Wok-Fried Chicken Noodles',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'comfort',
+          spice: 2,
+          sour: 1,
+          emoji: '🍳',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FDE68A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เส้นใหญ่คั่วกระทะหอมกลิ่นไหม้นิดๆ กรอบนอกนุ่มใน เสิร์ฟกับซอสพริกศรีราชาเผ็ดเปรี้ยวเข้ากันมาก',
+          ingredientsHighlight: ['เส้นใหญ่คั่วกรอบ', 'ไก่หมักนุ่ม', 'ไข่ไก่', 'ซอสพริกศรีราชา'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'ramen-tomyum',
+          nameTh: 'ราเมงต้มยำ',
+          nameEn: 'Tom Yum Fusion Ramen',
+          country: 'ไทย-ญี่ปุ่น',
+          flag: '🇯🇵',
+          region: 'asia',
+          category: 'comfort',
+          spice: 4,
+          sour: 4,
+          emoji: '🍜',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เส้นราเมงเหนียวนุ่มในน้ำซุปต้มยำสมุนไพรหอมมะนาวพริกเผา (สูตรไม่ใส่นม/ครีม) อร่อยลงตัว',
+          ingredientsHighlight: ['เส้นราเมง', 'ซุปต้มยำน้ำใส', 'หมูชาชู', 'ไข่ต้มยางมะตูม'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'tantanmen-mala-ramen',
+          nameTh: 'ทันทันเมน / ราเมงหมาล่า (ไร้ชีส/ครีม)',
+          nameEn: 'Spicy Tantanmen & Mala Ramen',
+          country: 'ญี่ปุ่น',
+          flag: '🇯🇵',
+          region: 'asia',
+          category: 'comfort',
+          spice: 4,
+          sour: 1,
+          emoji: '🔥',
+          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซุปงาพริกน้ำมันหมาล่าหอมเผ็ดซ่าชาลิ้น โรยหมูสับผัดพริก ไม่มีส่วนผสมของครีมหรือชีสเลย',
+          ingredientsHighlight: ['เส้นราเมง', 'น้ำมันพริกหมาล่า', 'ซอสงาคั่ว', 'หมูสับผัดซอส'],
+          hasCoriander: false,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'shoyu-ramen',
+          nameTh: 'โชยุราเมง',
+          nameEn: 'Classic Japanese Shoyu Ramen',
+          country: 'ญี่ปุ่น',
+          flag: '🇯🇵',
+          region: 'asia',
+          category: 'comfort',
+          spice: 0,
+          sour: 0,
+          emoji: '🍥',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #E7E5E4 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซุปโชยุน้ำใสกลมกล่อม ซดง่ายสบายท้อง เสิร์ฟพร้อมหมูชาชู หน่อไม้ญี่ปุ่น และต้นหอมซอย',
+          ingredientsHighlight: ['ซุปโชยุใส', 'เส้นราเมง', 'หมูชาชู', 'สาหร่ายโนริ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'spicy-miso-ramen',
+          nameTh: 'สไปซี่มิโซะราเมง (ไร้ชีส/ครีม)',
+          nameEn: 'Spicy Miso Ramen (Dairy-Free)',
+          country: 'ญี่ปุ่น',
+          flag: '🇯🇵',
+          region: 'asia',
+          category: 'comfort',
+          spice: 3,
+          sour: 0,
+          emoji: '🍲',
+          accentGradient: 'linear-gradient(135deg, #FED7AA 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซุปมิโซะแดงเข้มข้นผัดพริกกระเทียมรสเผ็ดร้อน หอมกลมกล่อมแบบต้นตำรับ ไม่ใส่เนยหรือชีส',
+          ingredientsHighlight: ['มิโซะแดง', 'พริกน้ำมันงา', 'เส้นราเมง', 'หมูชาชู & ถั่วงอก'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'beef-steak-black-pepper',
+          nameTh: 'สเต๊กเนื้อพริกไทยดำ + เฟรนช์ฟรายส์กรอบ & สลัดน้ำใส',
+          nameEn: 'Black Pepper Beef Steak with Fries & Vinaigrette Salad',
+          country: 'นานาชาติ',
+          flag: '🥩',
+          region: 'europe',
+          category: 'comfort',
+          spice: 2,
+          sour: 1,
+          emoji: '🥩',
+          accentGradient: 'linear-gradient(135deg, #FDE68A 0%, #E7E5E4 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เนื้อย่างหอมพริกไทยดำรสเข้ม เสิร์ฟคู่เฟรนช์ฟรายส์ทอดกรอบและสลัดน้ำใส (ย้ำชัดว่าไม่มีซอสครีม/ชีส/มายองเนส)',
+          ingredientsHighlight: ['สเต๊กเนื้อพริกไทยดำ', 'เฟรนช์ฟรายส์กรอบ', 'สลัดผักน้ำใส', 'ซอสพริกไทยดำใส'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'pork-chicken-steak-black-pepper',
+          nameTh: 'สเต๊กหมู/ไก่พริกไทยดำ + เฟรนช์ฟรายส์กรอบ & สลัดน้ำใส',
+          nameEn: 'Black Pepper Pork/Chicken Steak with Fries & Vinaigrette',
+          country: 'นานาชาติ',
+          flag: '🍗',
+          region: 'europe',
+          category: 'comfort',
+          spice: 2,
+          sour: 1,
+          emoji: '🍗',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'หมูหรือไก่หมักพริกไทยดำย่างฉ่ำ คู่เฟรนช์ฟรายส์กรอบและสลัดน้ำใสไร้ครีม ไร้ชีส ไร้มายองเนส 100%',
+          ingredientsHighlight: ['สเต๊กหมู/ไก่พริกไทยดำ', 'เฟรนช์ฟรายส์กรอบ', 'สลัดน้ำใส', 'พริกไทยดำบดหยาบ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'khao-man-gai-boiled',
+          nameTh: 'ข้าวมันไก่ต้มน้ำจิ้มเต้าเจี้ยวพริกขิง',
+          nameEn: 'Hainanese Poached Chicken Rice',
+          country: 'ไทย-สิงคโปร์',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'comfort',
+          spice: 2,
+          sour: 1,
+          emoji: '🍗',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #ECFCCB 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ข้าวมันเรียงเม็ดสวย ไก่ต้มเนื้อนุ่มชุ่มฉ่ำ ราดน้ำจิ้มเต้าเจี้ยวพริกขิงซอยรสเด็ดและน้ำซุปฟักร้อนๆ',
+          ingredientsHighlight: ['ไก่ต้มนุ่ม', 'ข้าวมันหอมกระเทียม', 'น้ำจิ้มเต้าเจี้ยวพริกขิง', 'ซุปฟัก'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'suki-taohu-yee',
+          nameTh: 'สุกี้น้ำ/สุกี้แห้ง ซอสเต้าหู้ยี้เผ็ดเปรี้ยว',
+          nameEn: 'Thai Sukiyaki with Spicy Fermented Tofu Sauce',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'comfort',
+          spice: 3,
+          sour: 3,
+          emoji: '🥘',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #ECFCCB 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'วุ้นเส้นนุ่มๆ ผักกาดขาว ผักบุ้ง ไข่ และเนื้อสัตว์ คลุกน้ำจิ้มสุกี้เต้าหู้ยี้พริกกระเทียมมะนาวแซ่บๆ',
+          ingredientsHighlight: ['ซอสเต้าหู้ยี้เผ็ดเปรี้ยว', 'วุ้นเส้น', 'ผักกาดขาว & ผักบุ้ง', 'พริกกระเทียมมะนาว'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'rad-na-sen-yai',
+          nameTh: 'ราดหน้าหมูหมักเส้นใหญ่',
+          nameEn: 'Thai Gravy Stir-Fried Wide Noodles with Pork',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'comfort',
+          spice: 1,
+          sour: 1,
+          emoji: '🥢',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FDE68A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เส้นใหญ่ผัดซีอิ๊วหอมกระทะ ราดน้ำซุปเต้าเจี้ยวข้นกลมกล่อม หมูหมักนุ่มเด้ง ปรุงพริกน้ำส้มเพิ่มรสเปรี้ยวได้ใจ',
+          ingredientsHighlight: ['เส้นใหญ่ผัดกระทะ', 'หมูหมักนุ่ม', 'ยอดคะน้ากรอบ', 'พริกน้ำส้ม'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'kanom-jeeb',
+          nameTh: 'ขนมจีบกุ้ง/หมูเด้งน้ำจิ้มเปรี้ยวพริกน้ำส้ม',
+          nameEn: 'Steamed Shrimp & Pork Dumplings with Chili Vinegar',
+          country: 'ไทย-จีน',
+          flag: '🥟',
+          region: 'asia',
+          category: 'comfort',
+          spice: 1,
+          sour: 3,
+          emoji: '🥟',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ขนมจีบไส้แน่นเด้งเต็มคำ โรยกระเทียมเจียวกรอบ จิ้มซอสเปรี้ยวและพริกน้ำส้มตัดเลี่ยนอร่อยสุดๆ',
+          ingredientsHighlight: ['หมูเด้ง & กุ้งสับ', 'แผ่นเกี๊ยวบาง', 'กระเทียมเจียว', 'จิ๊กโฉ่ว & พริกน้ำส้ม'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'salapao-savory-sweet',
+          nameTh: 'ซาลาเปาหมูสับไข่เค็ม / หมูแดง / ถั่วแดง-เผือก (ไร้ครีม/ชีส)',
+          nameEn: 'Steamed Buns (Savory Pork, BBQ Pork, Red Bean/Taro)',
+          country: 'ไทย-จีน',
+          flag: '🥯',
+          region: 'asia',
+          category: 'comfort',
+          spice: 0,
+          sour: 0,
+          emoji: '🥟',
+          accentGradient: 'linear-gradient(135deg, #FFFEFA 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'แป้งนุ่มฟูอุ่นๆ เลือกได้ทั้งไส้หมูสับไข่เค็ม หมูแดงฉ่ำซอส หรือไส้หวานถั่วแดง-เผือกกวน (ไม่มีไส้ครีม/ชีส)',
+          ingredientsHighlight: ['แป้งซาลาเปานุ่ม', 'หมูสับไข่เค็ม / หมูแดง', 'ถั่วแดง / เผือกกวน', 'ไร้ไส้ครีมและชีส'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+
+        // ==========================================
+        // 2. SPICY, SOUR & MALA ("เผ็ดเปรี้ยว, ส้มตำ & หมาล่า") — 15 dishes
+        // ==========================================
+        {
+          id: 'som-tum-thai-dried-chili',
+          nameTh: 'ส้มตำไทยพริกแห้ง',
+          nameEn: 'Thai Som Tum with Roasted Dried Chili',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 5,
+          emoji: '🥗',
+          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เปรี้ยวหวานเค็มเผ็ดครบเครื่อง หอมพริกแห้งคั่วและน้ำมะนาวสด มะละกอเส้นกรอบสู้ฟัน',
+          ingredientsHighlight: ['มะละกอสับกรอบ', 'พริกแห้งคั่ว', 'มะนาว & น้ำตาลปี๊บ', 'ถั่วลิสงคั่ว'],
+          hasCoriander: false,
+          hasNuts: true,
+          hasSeafood: true
+        },
+        {
+          id: 'som-tum-pla-ra',
+          nameTh: 'ส้มตำปูปลาร้ารสแซ่บ',
+          nameEn: 'Spicy Som Tum Pu Pla Ra',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 5,
+          sour: 4,
+          emoji: '🌶️',
+          accentGradient: 'linear-gradient(135deg, #FECACA 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'นัวปลาร้าต้มสุกหอมๆ คลุกพริกแห้ง มะนาว และมะเขือเทศ แซ่บสะใจสายเผ็ดเปรี้ยวแบบคลีนๆ',
+          ingredientsHighlight: ['มะละกอสับ', 'น้ำปลาร้าต้มสุก', 'พริกแห้ง & พริกสด', 'มะนาว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'som-tum-corn',
+          nameTh: 'ตำข้าวโพดรสจัด',
+          nameEn: 'Spicy Thai Sweet Corn Salad',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 4,
+          emoji: '🌽',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ข้าวโพดหวานกรุบกรอบตัดรสน้ำยำพริกมะนาวเปรี้ยวเผ็ด เคี้ยวเพลินหวานฉ่ำแซ่บครบรส',
+          ingredientsHighlight: ['ข้าวโพดหวาน', 'พริกขี้หนู', 'น้ำมะนาว', 'ถั่วฝักยาว & มะเขือเทศ'],
+          hasCoriander: false,
+          hasNuts: true,
+          hasSeafood: true
+        },
+        {
+          id: 'som-tum-fruit-spicy',
+          nameTh: 'ตำผลไม้รวมรสจัด',
+          nameEn: 'Spicy Mixed Fruit Som Tum',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 5,
+          emoji: '🍏',
+          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FFE4E6 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'แอปเปิล ฝรั่ง ชมพู่ และสับปะรดกรอบฉ่ำ ตำคลุกน้ำปลาหวานมะนาวพริกสด สดชื่นจี๊ดจ๊าด',
+          ingredientsHighlight: ['แอปเปิลเขียว & ฝรั่ง', 'องุ่น & สับปะรด', 'พริกขี้หนูสวน', 'น้ำมะนาว'],
+          hasCoriander: false,
+          hasNuts: true,
+          hasSeafood: true
+        },
+        {
+          id: 'mala-xiang-guo',
+          nameTh: 'หมาล่าผัดแห้ง (Mala Xiang Guo)',
+          nameEn: 'Mala Xiang Guo Stir-Fry',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 5,
+          sour: 0,
+          emoji: '🌶️',
+          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เลือกท็อปปิ้งเองได้ตามใจ ผัดซอสพริกหมาล่าและเม็ดฮวาเจียวหอมชาลิ้น เผ็ดแห้งเข้มข้นถึงใจ',
+          ingredientsHighlight: ['พริกเสฉวน', 'เม็ดฮวาเจียว', 'รากบัว & เห็ด', 'หมูสไลด์ & ฟองเต้าหู้'],
+          hasCoriander: true,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'mala-tang-clear',
+          nameTh: 'หมาล่าทั่งน้ำใส/น้ำมันพริก',
+          nameEn: 'Mala Tang Spicy Hotpot Bowl',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 1,
+          emoji: '🍲',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FECACA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซุปหมาล่าแบบน้ำใสเผ็ดน้ำมันพริก (เลือกไม่ใส่น้ำซุปนม/ครีม) ซดร้อนๆ ชาลิ้นสบายท้อง',
+          ingredientsHighlight: ['ซุปพริกเสฉวนใส', 'เส้นมันเทศหนึบ', 'ผักและเห็ด', 'เนื้อสไลด์'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'chongqing-xiao-mian',
+          nameTh: 'บะหมี่ฉงชิ่งหมาล่า',
+          nameEn: 'Chongqing Xiao Mian',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 5,
+          sour: 2,
+          emoji: '🍜',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FECACA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'บะหมี่เส้นเหนียวในซอสน้ำมันพริกแดงฉงชิ่ง พริกไทยเสฉวน และจิ๊กโฉ่วเปรี้ยวตัดเผ็ด',
+          ingredientsHighlight: ['บะหมี่ฉงชิ่ง', 'น้ำมันพริกเสฉวน', 'ผักกาดดอง', 'ถั่วลิสงคั่ว'],
+          hasCoriander: true,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'mala-skewers',
+          nameTh: 'หมาล่าเสียบไม้ปิ้งย่าง',
+          nameEn: 'Sichuan Mala BBQ Skewers',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 0,
+          emoji: '🍢',
+          accentGradient: 'linear-gradient(135deg, #FED7AA 0%, #FCA5A5 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ย่างถ่านหอมๆ ทาผงพริกหมาล่ายี่หร่าเผ็ดชาลิ้น จะเลือกหมูสามชั้น เห็ด หรือเบคอนพันเห็ดก็ฟิน',
+          ingredientsHighlight: ['ผงพริกหมาล่า', 'ผงยี่หร่าหอม', 'หมูสามชั้น & เห็ด', 'ย่างเตาถ่าน'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'tom-yum-clear',
+          nameTh: 'ต้มยำกุ้งน้ำใส',
+          nameEn: 'Clear Tom Yum Goong',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 5,
+          emoji: '🍲',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'น้ำใสซดคล่องคอ ไม่ใส่นมข้นจืดหรือครีม หอมสมุนไพรข่าตะไคร้ใบมะกรูด เปรี้ยวเผ็ดสะใจ!',
+          ingredientsHighlight: ['กุ้งแม่น้ำ', 'น้ำมะนาว', 'พริกขี้หนูทุบ', 'ข่าตะไคร้ใบมะกรูด'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'peruvian-ceviche',
+          nameTh: 'เซวิเช่ปลากะพงมะนาวพริกฮาบาเนโร (Ceviche)',
+          nameEn: 'Peruvian Classic Ceviche',
+          country: 'เปรู',
+          flag: '🇵🇪',
+          region: 'americas',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 5,
+          emoji: '🐟',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ปลาดิบสดหมักน้ำมะนาวเปรี้ยวจี๊ดและพริกอาจี้อามาริโย่ เย็นสดชื่น ไร้ครีมและมายองเนส 100%',
+          ingredientsHighlight: ['ปลากะพงสด', 'น้ำมะนาวเปรู', 'พริกสด', 'หอมแดงซอย'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'kimchi-jjigae',
+          nameTh: 'ซุปกิมจิเต้าหู้อ่อน (Kimchi Jjigae)',
+          nameEn: 'Kimchi Jjigae',
+          country: 'เกาหลีใต้',
+          flag: '🇰🇷',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 4,
+          emoji: '🥘',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FECACA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซุปเกาหลีรสเปรี้ยวเผ็ดจากกิมจิหมักได้ที่ ซดร้อนๆ กับเต้าหู้อ่อนและหมูสามชั้น (ไม่โปะชีส)',
+          ingredientsHighlight: ['กิมจิหมัก', 'พริกป่นโคชูการุ', 'เต้าหู้อ่อน', 'หมูสามชั้น'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'aguachile-verde',
+          nameTh: 'อากวาชิเล่กุ้งสดพริกเขียวเม็กซิกัน (Aguachile)',
+          nameEn: 'Mexican Aguachile Verde',
+          country: 'เม็กซิโก',
+          flag: '🇲🇽',
+          region: 'americas',
+          category: 'spicy-mala',
+          spice: 5,
+          sour: 5,
+          emoji: '🦐',
+          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กุ้งสดแช่ซอสพริกเขียวและน้ำมะนาวเม็กซิกัน รสจัดจ้านถึงขีดสุด สไตล์ยำแซ่บระดับโลก',
+          ingredientsHighlight: ['กุ้งสดกรอบ', 'พริกเซอราโนเขียว', 'น้ำมะนาวคั้นสด', 'แตงกวา & หอมแดง'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'bun-bo-hue',
+          nameTh: 'บุ๋นบ่อเหว้ ก๋วยเตี๋ยวเนื้อรสเผ็ดเปรี้ยวเวียดนาม (Bún Bò Huế)',
+          nameEn: 'Bún Bò Huế Spicy Vietnamese Beef Noodles',
+          country: 'เวียดนาม',
+          flag: '🇻🇳',
+          region: 'asia',
+          category: 'spicy-mala',
+          spice: 4,
+          sour: 3,
+          emoji: '🍲',
+          accentGradient: 'linear-gradient(135deg, #FED7AA 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ก๋วยเตี๋ยวน้ำซุปตะไคร้พริกเผารสจัดจ้าน บีบมะนาวสดเพิ่มความเปรี้ยวหอมสมุนไพรเวียดนาม',
+          ingredientsHighlight: ['น้ำซุปตะไคร้พริกเผา', 'เส้นขนมจีนใหญ่', 'เนื้อนุ่ม & หมูยอ', 'มะนาวสด'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
         {
           id: 'yum-woonsen',
           nameTh: 'ยำวุ้นเส้นหมูสับโบราณ',
@@ -1266,706 +1909,577 @@
           country: 'ไทย',
           flag: '🇹🇭',
           region: 'asia',
-          category: 'spicy-sour',
+          category: 'spicy-mala',
           spice: 4,
           sour: 5,
           emoji: '🥗',
           accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FED7AA 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'เปรี้ยวจี๊ดจากมะนาวแท้ เผ็ดจัดจ้านจากพริกขี้หนูสวน เส้นเหนียวนุ่ม ไม่มีส่วนผสมของครีมหรือมายองเนสเลย',
+          reasonTh: 'เปรี้ยวจี๊ดจากมะนาวแท้ เผ็ดจัดจ้านจากพริกขี้หนูสวน เส้นเหนียวนุ่ม ไม่มีครีมหรือมายองเนสเลย',
           ingredientsHighlight: ['วุ้นเส้น', 'มะนาวสด', 'พริกขี้หนู', 'หมูสับ'],
           hasCoriander: true,
           hasNuts: true,
           hasSeafood: true
         },
         {
-          id: 'tom-yum-clear',
-          nameTh: 'ต้มยำน้ำใสกุ้งแม่น้ำ',
-          nameEn: 'Clear Tom Yum Goong',
-          country: 'ไทย',
-          flag: '🇹🇭',
-          region: 'asia',
-          category: 'spicy-sour',
-          spice: 4,
-          sour: 5,
-          emoji: '🍲',
-          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF08A 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'เลือกแบบน้ำใสซดคล่องคอ ไม่ใส่นมข้นจืดหรือครีม หอมสมุนไพรข่าตะไคร้ใบมะกรูด เปรี้ยวเผ็ดสะใจ!',
-          ingredientsHighlight: ['กุ้งแม่น้ำ', 'น้ำมะนาว', 'พริกขี้หนูทุบ', 'ตะไคร้ใบมะกรูด'],
-          hasCoriander: true,
-          hasNuts: false,
-          hasSeafood: true
-        },
-        {
-          id: 'som-tum-pla-ra',
-          nameTh: 'ส้มตำปลาร้าพริกแห้ง',
-          nameEn: 'Spicy Thai Papaya Salad',
-          country: 'ไทย',
-          flag: '🇹🇭',
-          region: 'asia',
-          category: 'spicy-sour',
-          spice: 5,
-          sour: 4,
-          emoji: '🌶️',
-          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FEF08A 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'มะละกอกรอบๆ คลุกน้ำมะนาวมะเขือเทศและพริกแห้งหอมๆ แซ่บนัวแบบคลีนๆ ไม่มีชีสหรือซอสครีม',
-          ingredientsHighlight: ['มะละกอสับ', 'พริกแห้ง', 'มะนาว', 'มะเขือเทศ'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'kimchi-jjigae',
-          nameTh: 'ซุปกิมจิเต้าหู้อ่อน',
-          nameEn: 'Kimchi Jjigae',
-          country: 'เกาหลีใต้',
-          flag: '🇰🇷',
-          region: 'asia',
-          category: 'spicy-sour',
-          spice: 4,
-          sour: 4,
-          emoji: '🥘',
-          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FECACA 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ซุปเกาหลีรสเปรี้ยวเผ็ดจากกิมจิหมักได้ที่ ซดร้อนๆ กับเต้าหู้อ่อน (ไม่โปะชีส) อร่อยลงตัวมาก',
-          ingredientsHighlight: ['กิมจิหมัก', 'พริกป่นโคชูการุ', 'เต้าหู้อ่อน', 'หมูสามชั้น'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'bibim-guksu',
-          nameTh: 'บะหมี่เย็นเกาหลีคลุกซอสเผ็ดเปรี้ยว',
-          nameEn: 'Bibim-guksu Spicy Cold Noodles',
-          country: 'เกาหลีใต้',
-          flag: '🇰🇷',
-          region: 'asia',
-          category: 'spicy-sour',
-          spice: 3,
-          sour: 4,
-          emoji: '🍜',
-          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FECDD3 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'เส้นเล็กเหนียวหนึบคลุกซอสโคชูจังและน้ำส้มสายชูแอปเปิล สดชื่น เผ็ดเปรี้ยว กินเพลินสุดๆ',
-          ingredientsHighlight: ['เส้นโซเมียน', 'ซอสโคชูจัง', 'น้ำส้มแอปเปิล', 'แตงกวาซอย'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'bun-cha',
-          nameTh: 'บุ๋นจ๋าหมูย่างน้ำจิ้มเปรี้ยวหวานเผ็ด',
-          nameEn: 'Bun Cha Hanoi',
-          country: 'เวียดนาม',
-          flag: '🇻🇳',
-          region: 'asia',
-          category: 'spicy-sour',
-          spice: 3,
-          sour: 4,
-          emoji: '🥢',
-          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FEF9C3 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'หมูย่างหอมกลิ่นถ่าน จุ่มในน้ำซุปน้ำส้มสายชูพริกกระเทียมรสเปรี้ยวอมหวาน กินคู่เส้นขนมจีนเวียดนาม',
-          ingredientsHighlight: ['หมูย่าง', 'เส้นขนมจีน', 'น้ำจิ้มเปรี้ยวเผ็ด', 'ผักสด'],
-          hasCoriander: true,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'peruvian-ceviche',
-          nameTh: 'เซวิเช่ปลากะพงมะนาวพริกฮาบาเนโร',
-          nameEn: 'Peruvian Classic Ceviche',
-          country: 'เปรู',
-          flag: '🇵🇪',
-          region: 'americas',
-          category: 'spicy-sour',
-          spice: 4,
-          sour: 5,
-          emoji: '🐟',
-          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ปลาดิบสดๆ หมักด้วยน้ำมะนาวคั้นสด พริก และหอมแดงซอย เปรี้ยวซ่าถึงใจสไตล์อเมริกาใต้ ไม่มีครีมแน่นอน',
-          ingredientsHighlight: ['ปลากะพงสด', 'น้ำมะนาว', 'พริก', 'หอมแดง'],
-          hasCoriander: true,
-          hasNuts: false,
-          hasSeafood: true
-        },
-        {
-          id: 'aguachile-verde',
-          nameTh: 'อากวาชิเล่กุ้งสดพริกเขียวเม็กซิกัน',
-          nameEn: 'Mexican Aguachile Verde',
-          country: 'เม็กซิโก',
-          flag: '🇲🇽',
-          region: 'americas',
-          category: 'spicy-sour',
-          spice: 5,
-          sour: 5,
-          emoji: '🍤',
-          accentGradient: 'linear-gradient(135deg, #DCFCE7 0%, #FEF08A 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'คล้ายกุ้งแช่น้ำปลาเวอร์ชันเม็กซิโก! ปั่นพริกเขียวกับน้ำมะนาวสดจนหอม เผ็ดเปรี้ยวสดชื่นสุดๆ',
-          ingredientsHighlight: ['กุ้งสด', 'พริกฮาลาปิโน', 'น้ำมะนาว', 'แตงกวา'],
-          hasCoriander: true,
-          hasNuts: false,
-          hasSeafood: true
-        },
-        {
-          id: 'tacos-al-pastor',
-          nameTh: 'ทาโก้หมูย่างซัลซ่ามะนาวพริกสด',
-          nameEn: 'Street Tacos al Pastor (No Cheese/Cream)',
-          country: 'เม็กซิโก',
-          flag: '🇲🇽',
-          region: 'americas',
-          category: 'spicy-sour',
-          spice: 3,
-          sour: 4,
-          emoji: '🌮',
-          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'สูตรสตรีทฟู้ดแท้ไม่ใส่ชีสและซาวร์ครีม! มีแค่หมูย่างหอมเครื่องเทศ สับปะรด บีบมะนาว และซัลซ่าพริกสด',
-          ingredientsHighlight: ['แป้งตอร์ติญ่าข้าวโพด', 'หมูย่างสับปะรด', 'ซัลซ่าพริก', 'มะนาว'],
-          hasCoriander: true,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'yuzu-kosho-udon',
-          nameTh: 'อูด้งเย็นซอสยูซุพริกไทยญี่ปุ่น',
-          nameEn: 'Chilled Yuzu Kosho Udon',
-          country: 'ญี่ปุ่น',
-          flag: '🇯🇵',
-          region: 'asia',
-          category: 'spicy-sour',
-          spice: 3,
-          sour: 4,
-          emoji: '🍋',
-          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #ECFCCB 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'เส้นอูด้งเย็นหนึบหนับกับซอสส้มยูซุผสมพริกเขียวญี่ปุ่น (Yuzu Kosho) หอมเปรี้ยวเผ็ดปลายลิ้นแบบละมุน',
-          ingredientsHighlight: ['เส้นอูด้ง', 'ส้มยูซุ', 'พริกเขียวญี่ปุ่น', 'ซอสโชยุ'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'sambal-matah-chicken',
-          nameTh: 'ไก่ย่างซัมบัลมาตาห์มะนาวพริกสด',
-          nameEn: 'Ayam Bakar Sambal Matah',
-          country: 'อินโดนีเซีย',
-          flag: '🇮🇩',
-          region: 'asia',
-          category: 'spicy-sour',
-          spice: 4,
-          sour: 4,
-          emoji: '🍗',
-          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF9C3 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ไก่ย่างหนังกรอบราดยำพริกซอย หอมแดง ตะไคร้ และน้ำมะนาวแบบบาหลี หอมสดชื่น เผ็ดเปรี้ยวโดนใจ',
-          ingredientsHighlight: ['ไก่ย่าง', 'พริกซอย', 'ตะไคร้', 'น้ำมะนาว'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'fattoush-sumac',
-          nameTh: 'สลัดฟาตูชพริกป่นและซุมัคเปรี้ยวสดชื่น',
-          nameEn: 'Zesty Sumac Fattoush Salad',
-          country: 'เมดิเตอร์เรเนียน',
-          flag: '🇱🇧',
-          region: 'europe',
-          category: 'spicy-sour',
-          spice: 2,
-          sour: 5,
-          emoji: '🥗',
-          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FEF08A 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'สลัดผักกรอบคลุกน้ำสลัดเลมอน น้ำทับทิม และเครื่องเทศซุมัคเปรี้ยวหอม ไร้ชีสและไร้น้ำสลัดครีม 100%',
-          ingredientsHighlight: ['ผักสลัดกรอบ', 'เลมอนสด', 'ผงซุมัค', 'ขนมปังพิต้ากรอบ'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-
-        // --- MALA LOVER (7) ---
-        {
-          id: 'mala-xiang-guo',
-          nameTh: 'หมาล่าเซียงกั๋วผัดแห้งพริกเสฉวน',
-          nameEn: 'Mala Xiang Guo (Dry Stir-Fry)',
-          country: 'จีน',
-          flag: '🇨🇳',
-          region: 'asia',
-          category: 'mala',
-          spice: 5,
-          sour: 1,
-          emoji: '🔥',
-          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FFEDD5 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ผัดแห้งหอมกลิ่นพริกเสฉวนและฮวาเจียวชาลิ้น เลือกท็อปปิ้งเนื้อสัตว์และผักได้เต็มที่ ไม่มีชีสหรือครีม',
-          ingredientsHighlight: ['พริกเสฉวน', 'เม็ดฮวาเจียว', 'รากบัว', 'เนื้อสไลซ์'],
-          hasCoriander: true,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'mala-tang-clear',
-          nameTh: 'หมาล่าทั่งซุปใสพริกน้ำมันแดง',
-          nameEn: 'Mala Tang (Clear Chili Broth)',
-          country: 'จีน',
-          flag: '🇨🇳',
-          region: 'asia',
-          category: 'mala',
-          spice: 4,
-          sour: 1,
-          emoji: '🍲',
-          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FECACA 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'เลือกเป็นซุปใสหมาล่าพริกแดง (งดซุปกระดูกหมูผสมนมและงดซอสงาครีม) เผ็ดร้อนชาลิ้นสะใจ!',
-          ingredientsHighlight: ['ซุปหมาล่าใส', 'เส้นมันเทศ', 'ฟองเต้าหู้', 'เห็ดเข็มทอง'],
-          hasCoriander: true,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'chongqing-xiao-mian',
-          nameTh: 'บะหมี่เสี่ยวเมี่ยนฉงชิ่ง',
-          nameEn: 'Chongqing Xiao Mian',
-          country: 'จีน',
-          flag: '🇨🇳',
-          region: 'asia',
-          category: 'mala',
-          spice: 5,
-          sour: 2,
-          emoji: '🍜',
-          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'บะหมี่ซุปน้ำมันพริกหมาล่าต้นตำรับฉงชิ่ง เผ็ดชาหอมกระเทียมและน้ำมันพริกคั่ว ถูกใจสายหมาล่าแน่นอน',
-          ingredientsHighlight: ['เส้นบะหมี่ไข่', 'น้ำมันพริกคั่ว', 'ฮวาเจียว', 'ผักกวางตุ้ง'],
-          hasCoriander: true,
-          hasNuts: true,
-          hasSeafood: false
-        },
-        {
-          id: 'mala-skewers',
-          nameTh: 'หมาล่าเสียบไม้ปิ้งย่างพริกชา',
-          nameEn: 'Mala BBQ Skewers',
-          country: 'จีน',
-          flag: '🇨🇳',
-          region: 'asia',
-          category: 'mala',
-          spice: 4,
-          sour: 0,
-          emoji: '🍢',
-          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF9C3 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ปิ้งย่างเสียบไม้โรยผงหมาล่ายี่หร่าหอมๆ กินง่าย เพลินสุดๆ ไม่มีซอสมายองเนสหรือชีสมากวนใจ',
-          ingredientsHighlight: ['หมูสามชั้นย่าง', 'เห็ดออรินจิ', 'ผงหมาล่า', 'ยี่หร่า'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
           id: 'mapo-tofu',
           nameTh: 'เต้าหู้ผัดพริกหมาล่า (มาโปโทฟุ)',
-          nameEn: 'Authentic Sichuan Mapo Tofu',
+          nameEn: 'Sichuan Mapo Tofu',
           country: 'จีน',
           flag: '🇨🇳',
           region: 'asia',
-          category: 'mala',
+          category: 'spicy-mala',
           spice: 4,
           sour: 0,
-          emoji: '🌶️',
-          accentGradient: 'linear-gradient(135deg, #FECACA 0%, #FED7AA 100%)',
+          emoji: '🍲',
+          accentGradient: 'linear-gradient(135deg, #FECACA 0%, #FEF08A 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'เต้าหู้นุ่มละลายในปากคลุกซอสเต้าเจี้ยวพริกเสฉวนและพริกไทยหมาล่า กินกับข้าวสวยร้อนๆ ฟินมาก',
-          ingredientsHighlight: ['เต้าหู้นิ่ม', 'หมูสับ', 'พริกเต้าเจี้ยวเสฉวน', 'ฮวาเจียว'],
+          reasonTh: 'เต้าหู้นิ่มละลายในปากผัดพริกโต้วป้านเจี้ยงและพริกไทยหมาล่าหอมเผ็ดร้อน กินกับข้าวสวยร้อนๆ เด็ดมาก',
+          ingredientsHighlight: ['เต้าหู้นิ่ม', 'ซอสโต้วป้านเจี้ยง', 'พริกหมาล่า', 'หมูสับ'],
           hasCoriander: false,
           hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'suan-la-fen',
-          nameTh: 'วุ้นเส้นเสฉวนซอสหมาล่าเปรี้ยวเผ็ด',
-          nameEn: 'Suan La Fen (Hot & Sour Noodles)',
-          country: 'จีน',
-          flag: '🇨🇳',
-          region: 'asia',
-          category: 'mala',
-          spice: 4,
-          sour: 5,
-          emoji: '🥣',
-          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FECACA 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'รวมสองของโปรดไว้ในชามเดียว! ทั้งเผ็ดชาหมาล่าและเปรี้ยวจี๊ดจากจิ๊กโฉ่วดำ เส้นหนึบใสอร่อยมาก',
-          ingredientsHighlight: ['เส้นมันเทศหนึบ', 'จิ๊กโฉ่วดำ', 'พริกหมาล่า', 'ผักดองเสฉวน'],
-          hasCoriander: true,
-          hasNuts: true,
-          hasSeafood: false
-        },
-        {
-          id: 'sichuan-mouthwatering-chicken',
-          nameTh: 'ไก่แช่ซอสพริกน้ำมันงาหมาล่า',
-          nameEn: 'Kou Shui Ji (Sichuan Chicken)',
-          country: 'จีน',
-          flag: '🇨🇳',
-          region: 'asia',
-          category: 'mala',
-          spice: 4,
-          sour: 3,
-          emoji: '🍗',
-          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FEF9C3 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ไก่ต้มเนื้อนุ่มราดซอสน้ำมันพริกเสฉวน จิ๊กโฉ่ว และพริกไทยหมาล่า รสจัดจ้านถึงเครื่อง ไม่มีครีมเลย',
-          ingredientsHighlight: ['อกไก่/น่องไก่ต้ม', 'น้ำมันพริกหมาล่า', 'จิ๊กโฉ่ว', 'กระเทียมสับ'],
-          hasCoriander: true,
-          hasNuts: true,
           hasSeafood: false
         },
 
-        // --- MINT-CHOCO (6) ---
+        // ==========================================
+        // 3. CRISPY & FLOUR/DOUGH LOVERS ("ของกรอบ & เมนูแป้ง") — 8 dishes
+        // ==========================================
         {
-          id: 'mint-choco-sorbet',
-          nameTh: 'ดาร์กมิ้นท์ช็อกโกแลตซอร์เบท์ (ไร้ครีม)',
-          nameEn: 'Dark Mint-Choco Sorbet (Dairy-Free)',
-          country: 'อิตาลี',
-          flag: '🇮🇹',
+          id: 'crispy-pork-chili-salt',
+          nameTh: 'หมูกรอบคั่วพริกเกลือ',
+          nameEn: 'Crispy Pork Belly with Chili & Garlic Salt',
+          country: 'ไทย-จีน',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'crispy-dough',
+          spice: 3,
+          sour: 0,
+          emoji: '🥓',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'หมูกรอบหนังฟูกรอบกร๊วบ คั่วไฟแรงกับกระเทียมเจียว พริกขี้หนูซอย และเกลือ เคี้ยวเพลินสะใจ',
+          ingredientsHighlight: ['หมูกรอบหนังฟู', 'พริกขี้หนูซอย', 'กระเทียมเจียวกรอบ', 'ต้นหอม'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'crispy-pork-wontons',
+          nameTh: 'เกี๊ยวทอดกรอบไส้หมู',
+          nameEn: 'Crispy Fried Pork Wontons',
+          country: 'ไทย-จีน',
+          flag: '🥟',
+          region: 'asia',
+          category: 'crispy-dough',
+          spice: 1,
+          sour: 2,
+          emoji: '🥨',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FDE68A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'แผ่นเกี๊ยวทอดเหลืองกรอบฟู ไส้หมูสับปรุงรสสามเกลอ จิ้มน้ำจิ้มบ๊วยหรือน้ำจิ้มไก่หวานเปรี้ยว',
+          ingredientsHighlight: ['แผ่นเกี๊ยวทอดกรอบ', 'หมูเด้งปรุงรส', 'น้ำจิ้มบ๊วย/ไก่', 'ไร้ชีสและครีม'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'rad-na-mee-krob',
+          nameTh: 'ราดหน้าหมี่กรอบ',
+          nameEn: 'Crispy Egg Noodles with Thai Gravy',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'crispy-dough',
+          spice: 1,
+          sour: 1,
+          emoji: '🍜',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #ECFCCB 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เส้นหมี่ทอดกรอบฟูเป็นแพ ราดน้ำราดหน้าหมูหมักนุ่มร้อนๆ ทั้งกรอบทั้งชุ่มซอส เติมพริกน้ำส้มยิ่งฟิน',
+          ingredientsHighlight: ['เส้นหมี่ทอดกรอบ', 'หมูหมักนุ่ม', 'ยอดคะน้า', 'น้ำซุปเต้าเจี้ยว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'khao-man-gai-fried',
+          nameTh: 'ข้าวมันไก่ทอดกรอบ',
+          nameEn: 'Crispy Fried Chicken Rice',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'crispy-dough',
+          spice: 2,
+          sour: 2,
+          emoji: '🍗',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ไก่ชุบแป้งทอดกรอบนอกฉ่ำใน เสิร์ฟบนข้าวมันร้อนๆ คู่น้ำจิ้มไก่หวานเปรี้ยวเผ็ด ไม่มีซอสครีม/มาโย',
+          ingredientsHighlight: ['ไก่ทอดกรอบ', 'ข้าวมันหอม', 'น้ำจิ้มไก่เปรี้ยวหวาน', 'ซุปฟักร้อนๆ'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'crispy-roti-sugar-sweet',
+          nameTh: 'โรตีกรอบราดน้ำตาล/นมข้นหวานฉ่ำ',
+          nameEn: 'Crispy Roti with Sugar & Sweetened Condensed Milk',
+          country: 'ไทย-มาเลเซีย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'crispy-dough',
+          spice: 0,
+          sour: 0,
+          emoji: '🥞',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FDE68A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'แป้งโรตีทอดกรอบบางหอมเนย ราดนมข้นหวานและโรยน้ำตาลกรุบๆ หวานฉ่ำถึงใจ (ไม่ใส่วิปครีมหรือชีส)',
+          ingredientsHighlight: ['แป้งโรตีกรอบบาง', 'น้ำตาลทรายเกล็ด', 'นมข้นหวานฉ่ำ', 'ทอดกรอบร้อนๆ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'crispy-waffle-honey-banana',
+          nameTh: 'วาฟเฟิลกรอบราดน้ำผึ้ง-กล้วย',
+          nameEn: 'Crispy Waffle with Honey & Banana',
+          country: 'เบลเยียม',
+          flag: '🇧🇪',
           region: 'europe',
-          category: 'mint-choco',
+          category: 'crispy-dough',
           spice: 0,
           sour: 0,
-          emoji: '🍨',
-          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #D1FAE5 100%)',
+          emoji: '🧇',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FDE047 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ซอร์เบท์เบสน้ำและดาร์กโกโก้แท้ผสมใบเปปเปอร์มินต์ สดชื่นเย็นฉ่ำแบบไม่มีวิปครีมและไม่มีนมครีมเลย!',
-          ingredientsHighlight: ['ดาร์กโกโก้ 70%', 'ใบมินต์สด', 'เกล็ดดาร์กช็อกฯ', 'น้ำเชื่อมธรรมชาติ'],
+          reasonTh: 'วาฟเฟิลอบกรอบนอกนุ่มใน เสิร์ฟกับกล้วยหอมหั่นแว่นและราดน้ำผึ้งแท้ฉ่ำๆ ไร้ครีมและไอศกรีมนม',
+          ingredientsHighlight: ['วาฟเฟิลอบกรอบ', 'กล้วยหอมสด', 'น้ำผึ้งดอกไม้ป่า', 'ไร้วิปครีม'],
           hasCoriander: false,
           hasNuts: false,
           hasSeafood: false
         },
         {
-          id: 'iced-mint-dark-cocoa',
-          nameTh: 'ไอซ์ดาร์กโกโก้มิ้นท์สด (ไม่ใส่วิปครีม)',
-          nameEn: 'Iced Mint Dark Cocoa (No Cream)',
-          country: 'ฝรั่งเศส',
-          flag: '🇫🇷',
-          region: 'europe',
-          category: 'mint-choco',
-          spice: 0,
-          sour: 0,
-          emoji: '🥤',
-          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'โกโก้เข้มข้นชงกับน้ำแร่/นมข้าวโอ๊ตและไซรัปเปปเปอร์มินต์ สั่งแบบงดวิปครีมและงดครีมเทียม หอมเย็นชื่นใจ',
-          ingredientsHighlight: ['ดาร์กโกโก้แท้', 'เปปเปอร์มินต์', 'นมข้าวโอ๊ต', 'น้ำแข็ง'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'peppermint-choco-bark',
-          nameTh: 'ดาร์กช็อกโกแลตเปปเปอร์มินต์บาร์ค',
-          nameEn: 'Peppermint Dark Chocolate Bark',
-          country: 'สวิตเซอร์แลนด์',
-          flag: '🇨🇭',
-          region: 'europe',
-          category: 'mint-choco',
-          spice: 0,
-          sour: 0,
-          emoji: '🍫',
-          accentGradient: 'linear-gradient(135deg, #99F6E4 0%, #FEF9C3 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ดาร์กช็อกโกแลตแผ่นบางกรอบผสมกลิ่นเปปเปอร์มินต์แท้ เคี้ยวกรุบกรอบ ไม่มีไส้ครีมหรือไวท์ครีม',
-          ingredientsHighlight: ['ดาร์กช็อกโกแลต 72%', 'น้ำมันเปปเปอร์มินต์', 'โกโก้นิบส์', 'เกล็ดมินต์กรอบ'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'mint-choco-brownie',
-          nameTh: 'บราวนี่ดาร์กช็อกโกแลตมิ้นท์เนื้อหนึบ',
-          nameEn: 'Fudgy Mint-Choco Brownie Bites',
-          country: 'สหรัฐอเมริกา',
-          flag: '🇺🇸',
-          region: 'americas',
-          category: 'mint-choco',
-          spice: 0,
-          sour: 0,
-          emoji: '🟫',
-          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #FEF08A 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'บราวนี่ดาร์กช็อกโกแลตอบกรอบนอกหนึบในหอมกลิ่นมิ้นต์ ไม่โปะครีมชีสหรือบัตเตอร์ครีม อร่อยเข้มข้น!',
-          ingredientsHighlight: ['ดาร์กช็อกโกแลต', 'แป้งอัลมอนด์/สาลี', 'สารสกัดมินต์', 'ผงโกโก้'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'mint-choco-frappe-light',
-          nameTh: 'ดาร์กช็อกโกแลตมิ้นท์ปั่น (สูตรไร้ครีม)',
-          nameEn: 'Iced Mint Dark Choco Granita',
+          id: 'takoyaki-spicy-no-mayo',
+          nameTh: 'ทาโกะยากิซอสเผ็ด (ไม่ราดมายองเนส)',
+          nameEn: 'Crispy Takoyaki with Spicy Sauce (No Mayo)',
           country: 'ญี่ปุ่น',
           flag: '🇯🇵',
           region: 'asia',
-          category: 'mint-choco',
-          spice: 0,
-          sour: 0,
-          emoji: '🧋',
-          accentGradient: 'linear-gradient(135deg, #A7F3D0 0%, #CCFBF1 100%)',
+          category: 'crispy-dough',
+          spice: 2,
+          sour: 1,
+          emoji: '🐙',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF08A 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ปั่นเกล็ดน้ำแข็งละเอียดกับช็อกโกแลตเข้มข้นและมินต์เย็นซ่า ไม่ใส่วิปครีมด้านบน สดชื่นเบาๆ',
-          ingredientsHighlight: ['ดาร์กช็อกโกแลตชิพ', 'ใบมินต์', 'น้ำแข็งเกล็ด', 'โกโก้'],
+          reasonTh: 'ลูกทาโกะยากิแป้งกรอบนอกนุ่มในไส้ปลาหมึกยักษ์ ราดซอสทาโกะยากิสูตรเผ็ดและปลาแห้ง (ย้ำไม่ราดมายองเนส 100%)',
+          ingredientsHighlight: ['แป้งทาโกะยากิกรอบ', 'หนวดปลาหมึกยักษ์', 'ซอสเผ็ดเข้มข้น', 'ปลาโอแห้ง & สาหร่าย'],
           hasCoriander: false,
           hasNuts: false,
-          hasSeafood: false
+          hasSeafood: true
         },
         {
-          id: 'mint-choco-cookies',
-          nameTh: 'คุกกี้ดาร์กช็อกโกแลตชิพมิ้นท์อบกรอบ',
-          nameEn: 'Crispy Mint Dark Choco Cookies',
-          country: 'สหราชอาณาจักร',
-          flag: '🇬🇧',
-          region: 'europe',
-          category: 'mint-choco',
+          id: 'patongo-pandan-honey',
+          nameTh: 'ปาท่องโก๋กรอบจิ้มสังขยาใบเตย/น้ำผึ้ง',
+          nameEn: 'Crispy Chinese Dough Sticks with Pandan Custard / Honey',
+          country: 'ไทย-จีน',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'crispy-dough',
           spice: 0,
           sour: 0,
-          emoji: '🍪',
-          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #FEF9C3 100%)',
+          emoji: '🥨',
+          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FEF08A 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'คุกกี้กรอบหอมโกโก้และมินต์ แทรกดาร์กช็อกโกแลตชิพ ไม่มีไส้ครีมหวานเลี่ยน กินคู่ชาหรือน้ำเปล่าก็ฟิน',
-          ingredientsHighlight: ['ดาร์กช็อกชิพ', 'เปปเปอร์มินต์', 'ผงโกโก้', 'น้ำตาลทรายแดง'],
+          reasonTh: 'ปาท่องโก๋ทอดใหม่กรอบฟู ไม่อมน้ำมัน จิ้มสังขยาใบเตยหอมหวานหรือราดน้ำผึ้งฉ่ำๆ (ไร้ครีมและชีส)',
+          ingredientsHighlight: ['ปาท่องโก๋กรอบฟู', 'สังขยาใบเตยกะทิ', 'น้ำผึ้งหวานฉ่ำ', 'งาขาวคั่ว'],
           hasCoriander: false,
           hasNuts: false,
           hasSeafood: false
         },
 
-        // --- BANANA & LIGHT BANOFFEE (6) ---
+        // ==========================================
+        // 4. BANANA ALL-KINDS, MINT-CHOCO & EXTRA-SWEET ("กล้วย, มิ้นท์ช็อก & หวานฉ่ำ") — 14 dishes
+        // ==========================================
         {
           id: 'cream-free-banoffee',
-          nameTh: 'ดาร์กช็อกโกแลตบานอฟฟี่ทาร์ต (สูตรไร้ครีม)',
+          nameTh: 'บานอฟฟี่ทาร์ตสูตรไร้ครีม (บิสกิต+คาราเมลหวานฉ่ำ+กล้วย+ดาร์กช็อก)',
           nameEn: 'Cream-Free Dark Choco Banoffee Tart',
           country: 'สหราชอาณาจักร',
           flag: '🇬🇧',
           region: 'europe',
-          category: 'banana',
+          category: 'sweet-banana-mint',
           spice: 0,
           sour: 0,
           emoji: '🍌',
-          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FDE68A 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'บานอฟฟี่ฉบับพิเศษเพื่อคนไม่กินครีม! ใช้ฐานบิสกิตกรอบ + คาราเมลเคี่ยว + กล้วยหอมเต็มคำ + ดาร์กช็อกโกแลตกานาชน้ำแร่ ไม่มีวิปครีม 100%',
-          ingredientsHighlight: ['กล้วยหอมสุก', 'บิสกิตกรอบ', 'ซอสคาราเมล', 'ดาร์กช็อกโกแลต'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'caramel-banana-toast',
-          nameTh: 'โทสต์กล้วยหอมคาราเมลซินนามอน',
-          nameEn: 'Caramelized Banana Cinnamon Toast',
-          country: 'ฝรั่งเศส',
-          flag: '🇫🇷',
-          region: 'europe',
-          category: 'banana',
-          spice: 0,
-          sour: 0,
-          emoji: '🍞',
-          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FED7AA 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'ขนมปังปิ้งกรอบนอกนุ่มใน โปะกล้วยหอมเบิร์นคาราเมลหอมๆ โรยซินนามอน งดวิปครีมและครีมชีสทุกชนิด',
-          ingredientsHighlight: ['กล้วยหอม', 'ขนมปังโทสต์', 'คาราเมล', 'ซินนามอน'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'frozen-choco-banana',
-          nameTh: 'กล้วยหอมแช่แข็งเคลือบดาร์กช็อกโกแลต',
-          nameEn: 'Frozen Choco-Dipped Banana Bites',
-          country: 'สหรัฐอเมริกา',
-          flag: '🇺🇸',
-          region: 'americas',
-          category: 'banana',
-          spice: 0,
-          sour: 0,
-          emoji: '🍫',
           accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #E7E5E4 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'กล้วยหอมหวานธรรมชาติแช่แข็งจนเนื้อเนียนเหมือนไอศกรีม เคลือบดาร์กช็อกโกแลตกรอบๆ ไร้ครีม 100%',
-          ingredientsHighlight: ['กล้วยหอมแช่แข็ง', 'ดาร์กช็อกโกแลต', 'เกลือทะเลเล็กน้อย', 'โกโก้นิบส์'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'banana-turon',
-          nameTh: 'ปอเปี๊ยะกล้วยหอมทอดกรอบเคลือบคาราเมล',
-          nameEn: 'Crispy Banana Turon with Caramel',
-          country: 'ฟิลิปปินส์',
-          flag: '🇵🇭',
-          region: 'asia',
-          category: 'banana',
-          spice: 0,
-          sour: 0,
-          emoji: '🌯',
-          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'กล้วยหอมห่อแป้งบางทอดจนกรอบ เคลือบน้ำตาลคาราเมลกรุบกรอบ อร่อยหอมหวานแบบไม่ต้องพึ่งครีม',
-          ingredientsHighlight: ['กล้วยหอม', 'แป้งห่อกรอบ', 'น้ำตาลทรายแดง', 'งาขาว'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'oat-banana-pancake',
-          nameTh: 'แพนเค้กกล้วยหอมข้าวโอ๊ตดาร์กช็อกฯ',
-          nameEn: 'Oat & Banana Dark Choco Pancake',
-          country: 'แคนาดา',
-          flag: '🇨🇦',
-          region: 'americas',
-          category: 'banana',
-          spice: 0,
-          sour: 0,
-          emoji: '🥞',
-          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FED7AA 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'แพนเค้กเนื้อนุ่มทำจากกล้วยหอมบดและข้าวโอ๊ต ราดเมเปิลไซรัปและดาร์กช็อกโกแลต ไม่มีวิปครีมหรือครีมชีส',
-          ingredientsHighlight: ['กล้วยหอมบด', 'ข้าวโอ๊ต', 'ดาร์กช็อกชิพ', 'เมเปิลไซรัป'],
+          reasonTh: 'บานอฟฟี่ในฝันของคนไม่กินครีม! ฐานบิสกิตกรอบ ราดซอสคาราเมลหวานฉ่ำ กล้วยหอมเต็มชิ้น และดาร์กช็อกโกแลตกานาชไร้ครีม',
+          ingredientsHighlight: ['ฐานบิสกิตกรอบ', 'คาราเมลหวานฉ่ำ', 'กล้วยหอม', 'ดาร์กช็อกโกแลต'],
           hasCoriander: false,
           hasNuts: false,
           hasSeafood: false
         },
         {
           id: 'thai-grilled-banana',
-          nameTh: 'กล้วยปิ้งราดซอสคาราเมลน้ำตาลโตนด',
-          nameEn: 'Thai Grilled Banana (No Coconut Cream)',
+          nameTh: 'กล้วยปิ้งราดคาราเมลน้ำตาลมะพร้าวหวานเจี๊ยบ',
+          nameEn: 'Thai Charcoal-Grilled Banana with Coconut Caramel',
           country: 'ไทย',
           flag: '🇹🇭',
           region: 'asia',
-          category: 'banana',
+          category: 'sweet-banana-mint',
           spice: 0,
           sour: 0,
           emoji: '🍌',
-          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FDE68A 100%)',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FDE68A 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'กล้วยปิ้งหอมกลิ่นเตาถ่าน ราดซอสน้ำตาลโตนดเคี่ยวใส (ไม่ใส่กะทิข้นหรือครีม) หอมหวานกำลังดี',
-          ingredientsHighlight: ['กล้วยน้ำว้าปิ้ง', 'น้ำตาลโตนด', 'เกลือทะเล', 'ใบเตย'],
+          reasonTh: 'กล้วยน้ำว้าปิ้งเตาถ่านหอมนุ่มหนึบ ราดน้ำเชื่อมคาราเมลน้ำตาลมะพร้าวเคี่ยวข้นหวานเจี๊ยบ ไร้ครีม 100%',
+          ingredientsHighlight: ['กล้วยน้ำว้าปิ้ง', 'น้ำตาลมะพร้าวเคี่ยว', 'น้ำกะทิเล็กน้อย', 'เกลือปลายลิ้น'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'crispy-fried-banana',
+          nameTh: 'กล้วยทอดกรอบ (กล้วยแขกกรอบนอกนุ่มใน)',
+          nameEn: 'Thai Crispy Fried Bananas (Kluay Tod)',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🍌',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กล้วยชุบแป้งงาขาวมะพร้าวขูดทอดกรอบกริ๊บ ข้างในกล้วยหวานฉ่ำนุ่มละมุน เคี้ยวเพลินสุดๆ',
+          ingredientsHighlight: ['กล้วยน้ำว้าสุกพอดี', 'แป้งทอดกรอบงาขาว', 'มะพร้าวขูด', 'กากแป้งกรอบ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'kluay-buat-chi',
+          nameTh: 'กล้วยบวชชีน้ำกะทิหอมหวาน',
+          nameEn: 'Bananas in Sweet Coconut Milk',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🥥',
+          accentGradient: 'linear-gradient(135deg, #FFFEFA 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กล้วยน้ำว้าต้มในน้ำกะทิสดใบเตยหอมหวานมันกลมกล่อม (ใช้กะทิแท้ ไม่ใช่ครีมนม) กินอุ่นๆ หรือเย็นก็อร่อย',
+          ingredientsHighlight: ['กล้วยน้ำว้า', 'กะทิสดคั้น', 'ใบเตยหอม', 'น้ำตาลมะพร้าว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'banana-cake-crispy-crust',
+          nameTh: 'เค้กกล้วยหอมอบกรอบนอกนุ่มใน',
+          nameEn: 'Caramelized Crust Banana Cake',
+          country: 'นานาชาติ',
+          flag: '🧁',
+          region: 'europe',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🍌',
+          accentGradient: 'linear-gradient(135deg, #FDE68A 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เค้กกล้วยหอมเนื้อฉ่ำหน้ากรอบคาราเมลหวานหอม อบใหม่ๆ ไม่มีหน้าวิปครีมหรือครีมชีสฟรอสติ้ง',
+          ingredientsHighlight: ['กล้วยหอมสุกงอม', 'ผิวเค้กอบกรอบ', 'น้ำตาลทรายแดง', 'ไร้ครีมชีส'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'frozen-choco-banana',
+          nameTh: 'ช็อกโกแลตดาร์กเคลือบกล้วยแช่แข็ง',
+          nameEn: 'Frozen Dark Chocolate-Dipped Banana',
+          country: 'สหรัฐอเมริกา',
+          flag: '🇺🇸',
+          region: 'americas',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🍫',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #D6D3D1 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กล้วยหอมแช่แข็งเนื้อคล้ายไอศกรีม เคลือบดาร์กช็อกโกแลตกรุบกรอบด้านนอก หวานเย็นชื่นใจไร้ครีม 100%',
+          ingredientsHighlight: ['กล้วยหอมแช่แข็ง', 'ดาร์กช็อกโกแลตแท้', 'เกล็ดโกโก้นิบส์'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mint-choco-sorbet',
+          nameTh: 'ซอร์เบท์ดาร์กมิ้นท์ช็อกไร้ครีม',
+          nameEn: 'Cream-Free Dark Mint Choco Sorbet',
+          country: 'อิตาลี',
+          flag: '🇮🇹',
+          region: 'europe',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🍨',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #E7E5E4 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ไอศกรีมซอร์เบท์เบสน้ำและโกโก้แท้ หอมใบมินต์สดเย็นซ่า โรยดาร์กช็อกโกแลตชิพกรุบกรอบ ไม่มีนมและครีมเลย!',
+          ingredientsHighlight: ['ดาร์กโกโก้เข้มข้น', 'เปปเปอร์มินต์สด', 'ดาร์กช็อกชิพ', 'สูตรซอร์เบท์ไร้ครีม'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'iced-mint-dark-cocoa',
+          nameTh: 'โกโก้ดาร์กมิ้นท์เย็นหวานเข้มข้นไร้ครีม',
+          nameEn: 'Iced Sweet Dark Mint Cocoa (No Whip)',
+          country: 'เกาหลีใต้',
+          flag: '🇰🇷',
+          region: 'asia',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🥤',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #F5F5F4 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'โกโก้แท้ชงเข้มข้นหวานฉ่ำผสมไซรัปมินต์เย็นชื่นใจ ไม่โปะวิปครีมหรือโฟมชีสด้านบน',
+          ingredientsHighlight: ['ผงโกโก้ดาร์ก', 'ไซรัปเปปเปอร์มินต์', 'น้ำแข็งเกล็ด', 'ไร้วิปครีม'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mint-choco-brownie',
+          nameTh: 'บราวนี่มิ้นท์ช็อก',
+          nameEn: 'Fudgy Mint Dark Choco Brownie',
+          country: 'สหรัฐอเมริกา',
+          flag: '🇺🇸',
+          region: 'americas',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🟫',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #D6D3D1 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'บราวนี่เนื้อฟัดจ์หนึบเข้มข้น หวานฉ่ำตัดกลิ่นมินต์สดชื่น ไม่มีครีมชีสหรือบัตเตอร์ครีมให้กวนใจ',
+          ingredientsHighlight: ['ดาร์กช็อกโกแลต 70%', 'กลิ่นเปปเปอร์มินต์', 'เนื้อฟัดจ์หนึบ', 'ไร้ครีม'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'peppermint-choco-bark',
+          nameTh: 'เปปเปอร์มินต์ดาร์กช็อกโกแลตบาร์ก',
+          nameEn: 'Peppermint Dark Chocolate Bark',
+          country: 'สวิตเซอร์แลนด์',
+          flag: '🇨🇭',
+          region: 'europe',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🍫',
+          accentGradient: 'linear-gradient(135deg, #99F6E4 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'แผ่นดาร์กช็อกโกแลตกรุบกรอบโรยเกล็ดลูกอมเปปเปอร์มินต์สีขาวแดง เย็นซ่าหวานเข้มข้นเคี้ยวสนุก',
+          ingredientsHighlight: ['ดาร์กช็อกโกแลต', 'เกล็ดเปปเปอร์มินต์', 'เมล็ดโกโก้คั่ว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'crispy-roti-extra-sugar',
+          nameTh: 'โรตีกรอบราดน้ำตาลฉ่ำ',
+          nameEn: 'Extra-Sweet Crispy Sugar Roti',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🍯',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'สายหวานจัดต้องเลิฟ! โรตีทอดกรอบบางเฉียบ โรยน้ำตาลและราดไซรัป/คาราเมลหวานเจี๊ยบฉ่ำทุกแผ่น',
+          ingredientsHighlight: ['โรตีกรอบบาง', 'น้ำตาลทรายฉ่ำ', 'ซอสคาราเมลหวานจัด', 'ไร้ครีม'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'bingsu-fruit-sweet-syrup',
+          nameTh: 'บิงซู/น้ำแข็งไสผลไม้ไซรัปหวานจัด',
+          nameEn: 'Extra-Sweet Fruit Shaved Ice / Bingsu',
+          country: 'เกาหลี-ไทย',
+          flag: '🇰🇷',
+          region: 'asia',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 2,
+          emoji: '🍧',
+          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เกล็ดน้ำแข็งไสเนียนนุ่ม ราดไซรัปผลไม้รสหวานจัดฉ่ำๆ กับผลไม้สดและเจลลี่ (งดวิปครีมและชีสเค้กท็อปปิ้ง)',
+          ingredientsHighlight: ['น้ำแข็งไสเกล็ดหิมะ', 'ไซรัปผลไม้หวานจัด', 'ผลไม้สดตามฤดูกาล', 'ไร้วิปครีม'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'thai-golden-sweets',
+          nameTh: 'ทองหยิบ-ฝอยทอง-ขนมไทยหวานฉ่ำ',
+          nameEn: 'Thai Golden Egg-Yolk Desserts (Foi Thong & Thong Yip)',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🌼',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FACC15 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ขนมไทยสีทองอร่าม ฝอยทองเส้นนุ่ม ทองหยิบ ทองหยอด ชุ่มน้ำเชื่อมดอกมะลิหวานจัดถึงใจ ไร้ครีมนม 100%',
+          ingredientsHighlight: ['ฝอยทองหวานฉ่ำ', 'ทองหยิบ & ทองหยอด', 'น้ำเชื่อมกลิ่นมะลิ', 'ไร้ครีมและชีส'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'crispy-waffle-maple-caramel',
+          nameTh: 'วาฟเฟิลกรอบราดเมเปิ้ลไซรัป/คาราเมล',
+          nameEn: 'Crispy Waffle with Extra Maple Syrup & Caramel',
+          country: 'แคนาดา',
+          flag: '🇨🇦',
+          region: 'americas',
+          category: 'sweet-banana-mint',
+          spice: 0,
+          sour: 0,
+          emoji: '🧇',
+          accentGradient: 'linear-gradient(135deg, #FDE68A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'วาฟเฟิลอบกรอบสีเหลืองทอง ราดเมเปิ้ลไซรัปและคาราเมลแบบจัดเต็มหวานฉ่ำสะใจ ไม่โปะวิปครีม',
+          ingredientsHighlight: ['วาฟเฟิลกรอบ', 'เมเปิ้ลไซรัปเข้มข้น', 'ซอสคาราเมลหวานฉ่ำ', 'ไร้วิปครีม'],
           hasCoriander: false,
           hasNuts: false,
           hasSeafood: false
         },
 
-        // --- FRUITS (6) ---
+        // ==========================================
+        // 5. LIGHT DAY & FRUITS ("วันเบาๆ: กรีกโยเกิร์ต & ผลไม้") — 6 dishes
+        // ==========================================
+        {
+          id: 'greek-yogurt-granola-banana-honey',
+          nameTh: 'กรีกโยเกิร์ต + กราโนล่ากรอบ + กล้วยหอม + น้ำผึ้ง',
+          nameEn: 'Greek Yogurt with Crunchy Granola, Banana & Honey',
+          country: 'กรีซ',
+          flag: '🇬🇷',
+          region: 'europe',
+          category: 'light-fruit',
+          spice: 0,
+          sour: 2,
+          emoji: '🥣',
+          accentGradient: 'linear-gradient(135deg, #FFFEFA 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'คอมโบวันเบาๆ ที่ใช่ที่สุด! กรีกโยเกิร์ตเนื้อแน่นเปรี้ยวนิดๆ โรยกราโนล่ากรุบกรอบ กล้วยหอมหวาน และน้ำผึ้งฉ่ำ',
+          ingredientsHighlight: ['กรีกโยเกิร์ตเนื้อแน่น', 'กราโนล่ากรอบ', 'กล้วยหอม', 'น้ำผึ้งแท้'],
+          hasCoriander: false,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'greek-yogurt-granola-berries',
+          nameTh: 'กรีกโยเกิร์ต + กราโนล่า + เบอร์รีรวม',
+          nameEn: 'Greek Yogurt Bowl with Granola & Mixed Berries',
+          country: 'กรีซ',
+          flag: '🇬🇷',
+          region: 'europe',
+          category: 'light-fruit',
+          spice: 0,
+          sour: 3,
+          emoji: '🫐',
+          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #FFFEFA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กรีกโยเกิร์ตเย็นสดชื่นตัดความเปรี้ยวหวานของสตรอว์เบอร์รี บลูเบอร์รี และกราโนล่าอบกรอบ เบาสบายท้อง',
+          ingredientsHighlight: ['กรีกโยเกิร์ต', 'กราโนล่าอบกรอบ', 'เบอร์รีรวม', 'น้ำผึ้งเล็กน้อย'],
+          hasCoriander: false,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'smoothie-bowl-banana-granola',
+          nameTh: 'สมูทตี้โบลว์กล้วย-ผลไม้โรยกราโนล่ากรอบ',
+          nameEn: 'Banana & Berry Smoothie Bowl with Granola',
+          country: 'ออสเตรเลีย',
+          flag: '🇦🇺',
+          region: 'americas',
+          category: 'light-fruit',
+          spice: 0,
+          sour: 2,
+          emoji: '🍌',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FFE4E6 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'สมูทตี้กล้วยหอมปั่นเย็นจัดเนื้อเนียน (ไม่ใส่นมข้นหรือวิปครีม) ท็อปด้วยผลไม้สดและกราโนล่ากรอบเต็มชาม',
+          ingredientsHighlight: ['กล้วยหอมปั่นเย็น', 'เบอร์รี & กีวี', 'กราโนล่ากรอบ', 'เมล็ดเจีย'],
+          hasCoriander: false,
+          hasNuts: true,
+          hasSeafood: false
+        },
         {
           id: 'thai-spicy-fruit-salad',
-          nameTh: 'ยำผลไม้รวมพริกเกลือสดชื่น',
-          nameEn: 'Thai Spicy & Tangy Fruit Salad',
+          nameTh: 'ยำผลไม้พริกเกลือ',
+          nameEn: 'Thai Spicy Fruit Salad with Chili Salt',
           country: 'ไทย',
           flag: '🇹🇭',
           region: 'asia',
-          category: 'fruit',
+          category: 'light-fruit',
           spice: 3,
-          sour: 5,
-          emoji: '🍓',
-          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #FEF9C3 100%)',
+          sour: 4,
+          emoji: '🍏',
+          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FEF9C3 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'สตรอว์เบอร์รี่ มะม่วง ฝรั่ง และชมพู่ คลุกน้ำยำมะนาวพริกขี้หนู สดชื่น ตื่นตัว ไร้ครีมสลัด 100%',
-          ingredientsHighlight: ['สตรอว์เบอร์รี่', 'มะม่วงเปรี้ยว', 'พริกขี้หนู', 'น้ำมะนาว'],
+          reasonTh: 'ฝรั่ง มะม่วง สับปะรด แอปเปิล คลุกพริกเกลือและน้ำมะนาว เปรี้ยวหวานเค็มเผ็ด สดชื่นตื่นตัวทันที',
+          ingredientsHighlight: ['ผลไม้กรอบสด', 'พริกเกลือ', 'น้ำมะนาว', 'ไร้ครีมและมาโย'],
           hasCoriander: false,
           hasNuts: false,
           hasSeafood: false
         },
         {
           id: 'mango-chili-tajin',
-          nameTh: 'มะม่วงสุกโรยพริกป่นมะนาวตาฮิน',
-          nameEn: 'Mexican Mango Chili Tajín',
+          nameTh: 'มะม่วงพริกเกลือ Tajín',
+          nameEn: 'Fresh Mango with Chili Lime Tajín',
           country: 'เม็กซิโก',
           flag: '🇲🇽',
           region: 'americas',
-          category: 'fruit',
-          spice: 3,
+          category: 'light-fruit',
+          spice: 2,
           sour: 4,
           emoji: '🥭',
           accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'มะม่วงหวานฉ่ำบีบมะนาวสดและโรยผงพริกเกลือเม็กซิกัน (Tajín) หวานเปรี้ยวเผ็ดนิดๆ อร่อยติดใจมาก!',
-          ingredientsHighlight: ['มะม่วงสุก', 'ผงพริกตาฮิน', 'มะนาวสด', 'เกลือทะเล'],
+          reasonTh: 'มะม่วงแช่เย็นหั่นแท่ง บีบมะนาวและโรยผงพริกมะนาว Tajín สไตล์เม็กซิกัน เปรี้ยวเผ็ดหวานฉ่ำสดชื่น',
+          ingredientsHighlight: ['มะม่วงสุก/มันแช่เย็น', 'ผงพริก Tajín', 'น้ำมะนาวสด'],
           hasCoriander: false,
           hasNuts: false,
           hasSeafood: false
         },
         {
           id: 'yuzu-strawberry-granita',
-          nameTh: 'กรานิต้าสตรอว์เบอร์รี่ยูซุเกล็ดหิมะ',
+          nameTh: 'ยูซุสตรอว์เบอร์รีกรานิต้า',
           nameEn: 'Yuzu Strawberry Granita',
           country: 'ญี่ปุ่น',
           flag: '🇯🇵',
           region: 'asia',
-          category: 'fruit',
+          category: 'light-fruit',
           spice: 0,
           sour: 4,
           emoji: '🍧',
           accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #FEF9C3 100%)',
           avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'เกล็ดน้ำแข็งผลไม้แท้รสสตรอว์เบอร์รี่และส้มยูซุเปรี้ยวหอม สดชื่นเย็นฉ่ำ ไม่มีนมข้นหรือวิปครีมเลย',
-          ingredientsHighlight: ['สตรอว์เบอร์รี่สด', 'น้ำส้มยูซุ', 'น้ำผึ้ง', 'ใบมินต์'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'berry-mint-bowl',
-          nameTh: 'ชามเบอร์รี่สดมิ้นท์น้ำผึ้งมะนาว',
-          nameEn: 'Fresh Berry Mint & Honey Lime Bowl',
-          country: 'สเปน',
-          flag: '🇪🇸',
-          region: 'europe',
-          category: 'fruit',
-          spice: 0,
-          sour: 4,
-          emoji: '🫐',
-          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #CCFBF1 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'รวมเบอร์รี่สดเย็นๆ คลุกน้ำมะนาว น้ำผึ้ง และใบมินต์ซอย ไม่ใส่โยเกิร์ตหรือครีม กินแล้วสดชื่นสุดๆ',
-          ingredientsHighlight: ['บลูเบอร์รี่', 'สตรอว์เบอร์รี่', 'ใบมินต์ซอย', 'น้ำมะนาว'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'watermelon-chili-lime',
-          nameTh: 'แตงโมเย็นโรยเกลือมะนาวพริกป่น',
-          nameEn: 'Chilled Watermelon Chili Lime',
-          country: 'บราซิล',
-          flag: '🇧🇷',
-          region: 'americas',
-          category: 'fruit',
-          spice: 2,
-          sour: 3,
-          emoji: '🍉',
-          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #ECFCCB 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'แตงโมฉ่ำน้ำแช่เย็นจัด บีบมะนาวและแตะพริกเกลือเล็กน้อย หวานเย็นตัดเปรี้ยวเผ็ด สดชื่นทันใจ',
-          ingredientsHighlight: ['แตงโมแช่เย็น', 'มะนาว', 'พริกป่น', 'ใบสะระแหน่'],
-          hasCoriander: false,
-          hasNuts: false,
-          hasSeafood: false
-        },
-        {
-          id: 'pineapple-mint-carpaccio',
-          nameTh: 'สับปะรดฝานบางซอสมะนาวมิ้นท์พริกสด',
-          nameEn: 'Pineapple Mint & Chili Carpaccio',
-          country: 'คอสตาริกา',
-          flag: '🇨🇷',
-          region: 'americas',
-          category: 'fruit',
-          spice: 2,
-          sour: 5,
-          emoji: '🍍',
-          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #CCFBF1 100%)',
-          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
-          reasonTh: 'สับปะรดหวานอมเปรี้ยวฝานบาง ราดน้ำมะนาว ใบมินต์สับ และพริกแดงซอยละเอียด เบาสบายท้อง',
-          ingredientsHighlight: ['สับปะรดหวานฉ่ำ', 'ใบมินต์', 'น้ำมะนาว', 'พริกซอย'],
+          reasonTh: 'เกล็ดน้ำแข็งผลไม้แท้รสสตรอว์เบอร์รีและส้มยูซุเปรี้ยวหอม สดชื่นเย็นฉ่ำ ไม่มีนมข้นหรือวิปครีมเลย',
+          ingredientsHighlight: ['สตรอว์เบอร์รีสด', 'น้ำส้มยูซุ', 'น้ำผึ้ง', 'ใบมินต์'],
           hasCoriander: false,
           hasNuts: false,
           hasSeafood: false
@@ -1986,7 +2500,8 @@
         currentDish: null,
         isSpinning: false,
         modalTab: 'fav',
-        browseOpen: false
+        browseOpen: true,
+        browseTab: 'all'
       };
 
       // DOM Refs
@@ -1999,7 +2514,9 @@
         browseToggleBtn: document.getElementById('browseToggleBtn'),
         browseTitleText: document.getElementById('browseTitleText'),
         browseArrow: document.getElementById('browseArrow'),
-        browseGrid: document.getElementById('browseGrid'),
+        browseBody: document.getElementById('browseBody'),
+        browseCatTabs: document.getElementById('browseCatTabs'),
+        browseGroups: document.getElementById('browseGroups'),
         favCountBadge: document.getElementById('favCountBadge'),
         histCountBadge: document.getElementById('histCountBadge'),
         openFavBtn: document.getElementById('openFavBtn'),
@@ -2117,7 +2634,7 @@
         const fav = isFavorite(dish.id);
         const mapsQuery = encodeURIComponent(dish.nameTh + ' ' + dish.nameEn);
         const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapsQuery;
-        const mintClass = dish.category === 'mint-choco' ? ' mint' : '';
+        const mintClass = dish.id.indexOf('mint') !== -1 ? ' mint' : '';
 
         els.stageCard.innerHTML =
           '<div class="stage-banner" style="background:' + dish.accentGradient + ';">' +
@@ -2182,33 +2699,87 @@
         }
       }
 
-      function renderBrowseGrid() {
-        const pool = getFilteredDishes(false);
-        els.browseTitleText.textContent = '📋 ดูรายการอาหารทั้งหมดที่ผ่านเกณฑ์ (' + pool.length + ' เมนู)';
-        els.browseGrid.innerHTML = '';
+      function renderBrowseSection() {
+        const basePool = getFilteredDishes(true);
+        const concreteCats = CATEGORIES.filter(function (c) { return c.id !== 'all'; });
+        els.browseTitleText.textContent = '📂 ดูเมนูทั้งหมดแบ่งตามหมวดหมู่ (' + basePool.length + ' เมนู)';
 
-        if (!pool.length) {
-          els.browseGrid.innerHTML = '<div style="font-size:13px;color:var(--text-light);">ไม่มีเมนูที่ตรงกับเงื่อนไขปัจจุบัน</div>';
-          return;
-        }
-
-        pool.forEach(function (dish) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'mini-dish-btn';
-          btn.innerHTML =
-            '<span class="mini-dish-emoji">' + dish.emoji + '</span>' +
-            '<span class="mini-dish-info">' +
-              '<div class="mini-dish-name">' + dish.nameTh + '</div>' +
-              '<div class="mini-dish-meta">' + dish.flag + ' ' + dish.country + ' • ' + (CATEGORY_LABELS[dish.category] || '') + '</div>' +
-            '</span>';
-          btn.addEventListener('click', function () {
-            state.currentDish = dish;
-            renderStageCard(dish, true);
-            els.stageCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Render quick category tabs inside the browser
+        els.browseCatTabs.innerHTML = '';
+        CATEGORIES.forEach(function (cat) {
+          const count = cat.id === 'all'
+            ? basePool.length
+            : basePool.filter(function (d) { return d.category === cat.id; }).length;
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'browse-cat-tab' + (state.browseTab === cat.id ? ' active' : '');
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', String(state.browseTab === cat.id));
+          tab.textContent = cat.icon + ' ' + cat.title + ' (' + count + ')';
+          tab.addEventListener('click', function () {
+            state.browseTab = cat.id;
+            renderBrowseSection();
           });
-          els.browseGrid.appendChild(btn);
+          els.browseCatTabs.appendChild(tab);
         });
+
+        // Render grouped category sections
+        els.browseGroups.innerHTML = '';
+        const catsToRender = state.browseTab === 'all'
+          ? concreteCats
+          : concreteCats.filter(function (c) { return c.id === state.browseTab; });
+
+        let totalRendered = 0;
+        catsToRender.forEach(function (cat) {
+          const items = basePool.filter(function (d) { return d.category === cat.id; });
+          if (!items.length) return;
+          totalRendered += items.length;
+
+          const group = document.createElement('div');
+          group.className = 'browse-cat-group';
+
+          const header = document.createElement('div');
+          header.className = 'browse-cat-header';
+          header.innerHTML =
+            '<div class="browse-cat-title-wrap">' +
+              '<span class="browse-cat-icon">' + cat.icon + '</span>' +
+              '<div>' +
+                '<div class="browse-cat-title">' + cat.title + '</div>' +
+                '<div class="browse-cat-sub">' + cat.subtitle + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="browse-cat-count">' + items.length + ' เมนู</span>';
+          group.appendChild(header);
+
+          const grid = document.createElement('div');
+          grid.className = 'browse-grid';
+          items.forEach(function (dish) {
+            const isActive = state.currentDish && state.currentDish.id === dish.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mini-dish-btn' + (isActive ? ' active-dish' : '');
+            btn.innerHTML =
+              '<span class="mini-dish-emoji">' + dish.emoji + '</span>' +
+              '<span class="mini-dish-info">' +
+                '<div class="mini-dish-name">' + dish.nameTh + '</div>' +
+                '<div class="mini-dish-meta">' + dish.flag + ' ' + dish.country + ' • ' + dish.nameEn + '</div>' +
+              '</span>';
+            btn.addEventListener('click', function () {
+              state.currentDish = dish;
+              renderStageCard(dish, true);
+              renderBrowseSection();
+              els.stageCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            grid.appendChild(btn);
+          });
+
+          group.appendChild(grid);
+          els.browseGroups.appendChild(group);
+        });
+
+        if (!totalRendered) {
+          els.browseGroups.innerHTML = '<div style="font-size:13px;color:var(--text-light);padding:8px 4px;">ไม่มีเมนูที่ตรงกับตัวกรองปัจจุบัน ลองปรับตัวกรองเสริมหรือภูมิภาคดูนะคะ</div>';
+        }
       }
 
       function updatePoolUI() {
@@ -2218,7 +2789,7 @@
         renderCategoryChips();
         renderRegionPills();
         renderOptionalFilters();
-        renderBrowseGrid();
+        renderBrowseSection();
       }
 
       function ensureCurrentDishMatches() {
@@ -2280,6 +2851,7 @@
             els.stageCard.classList.remove('spinning');
             els.spinBtn.disabled = false;
             renderStageCard(winner, true);
+            renderBrowseSection();
             recordHistory(winner.id);
             launchFlowerPetals();
           }
@@ -2526,7 +3098,7 @@
 
       els.browseToggleBtn.addEventListener('click', function () {
         state.browseOpen = !state.browseOpen;
-        els.browseGrid.hidden = !state.browseOpen;
+        els.browseBody.hidden = !state.browseOpen;
         els.browseToggleBtn.setAttribute('aria-expanded', String(state.browseOpen));
         els.browseArrow.textContent = state.browseOpen ? '▲' : '▼';
       });
@@ -2546,6 +3118,7 @@
       const initialPool = getFilteredDishes(false);
       state.currentDish = initialPool.length ? initialPool[Math.floor(Math.random() * initialPool.length)] : null;
       renderStageCard(state.currentDish, false);
+      renderBrowseSection();
     })();
   </script>
 </body>
