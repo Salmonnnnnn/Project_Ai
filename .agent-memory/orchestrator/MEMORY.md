@@ -24,8 +24,8 @@
 - [x] i dear you — Personalized Global Food Randomizer (December 2026):
   - Standalone mobile-first web app deployed at `site/food-picker/index.html` (`https://salmonnnnnn.github.io/Project_Ai/food-picker/`).
   - Cute affectionate "i dear you" branding with yellow & white flower botanical theme (chamomile, daisy, buttercup SVGs + petal burst confetti).
-  - Strict No-Go Shield excluding cream, mayonnaise, and cheese across all 132 curated global dishes organized into 6 categories (`comfort`: 34, `spicy-mala`: 32, `crispy-dough`: 22, `sweet-banana-mint`: 28, `light-fruit`: 16) with an interactive Category Browser ("ดูเมนูทั้งหมดแบ่งตามหมวดหมู่").
-  - Verified by `verification-runner`: 0 JS syntax errors, 70/70 pytest passing (11/11 `./run_tests.sh`).
+  - Strict 5-exclusion No-Go Shield (`ไม่มีครีม`, `ไม่มีมายองเนส`, `ไม่มีชีส / ซอสชีส`, `ไม่มีไส้กรอก`, `ไม่มีซอสมะเขือเทศ`) across all **240 curated global dishes** organized into 6 categories (`comfort`: 59, `spicy-mala`: 60, `crispy-dough`: 38, `sweet-banana-mint`: 53, `light-fruit`: 30) with an interactive Category Browser ("ดูเมนูทั้งหมดแบ่งตามหมวดหมู่").
+  - Verified by `verification-runner`: 0 JS syntax errors, 0 banned ingredient violations, 70/70 pytest passing (11/11 `./run_tests.sh`).
 - [x] Pinterest SEO, Rich Pins Schema & In-App Profile Setup Guide Overhaul (November 2026):
   - Frontend UI Subagent (`frontend/pinterest-seo-and-profile-setup`):
     - Added Canonical URL (`https://salmonnnnnn.github.io/Project_Ai/`), absolute `og:url`, `og:site_name`, and absolute image URLs (`og:image`, `twitter:image`).
