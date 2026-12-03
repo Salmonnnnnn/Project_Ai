@@ -74,3 +74,8 @@
   - Replaced "Bloom & Bite" / "Global Picky-Eater Edition" branding across `<title>`, OpenGraph/Twitter meta tags, top bar `.brand-pill`, hero eyebrow pill (`🌼 i dear you • curated for you 💛🤍`), hero `<h1>` (`i dear you 🌼 วันนี้กินอะไรดีน้า?` with `Playfair Display` italic styling), hero subtitle, and Thai share message (`🌼 i dear you สุ่มเมนูนี้ให้เธอ: ...`).
   - Expanded `DISHES` from 58 to **132 unique dishes** (0 duplicate IDs), 100% free of heavy cream, mayonnaise, and cheese: `comfort` (34), `spicy-mala` (32), `crispy-dough` (22), `sweet-banana-mint` (28), `light-fruit` (16).
   - Verified `<script>` syntax via Node.js `new Function(...)` with 0 errors.
+- [x] 5-Item No-Go Shield & 240-Dish Expansion (`site/food-picker/index.html`, branch `frontend/food-picker-200-nogo`):
+  - Expanded No-Go Shield UI to all 5 active exclusions (`🚫 ไม่มีครีม`, `🚫 ไม่มีมายองเนส`, `🚫 ไม่มีชีส / ซอสชีส`, `🚫 ไม่มีไส้กรอก`, `🚫 ไม่มีซอสมะเขือเทศ`), updated `og:description`, `twitter:description`, hero subtitle, `CATEGORIES[0].subtitle`, `avoidBadge`, and `shareDish()` copy.
+  - Audited all 132 existing dishes and cleaned 3 dishes (`kuay-tiew-lod-song-krueng`, `banh-trang-nuong-no-cheese`, `french-fries-prik-kluea`) so zero dishes promote sausage/Chinese sausage (`ไส้กรอก`/`กุนเชียง`) or ketchup (`ซอสมะเขือเทศ`).
+  - Expanded `DISHES` from 132 to **240 unique dishes** (0 duplicate IDs): `comfort` (59), `spicy-mala` (60), `crispy-dough` (38), `sweet-banana-mint` (53), `light-fruit` (30).
+  - Verified `<script>` syntax via Node.js `new Function(...)` with 0 errors.
