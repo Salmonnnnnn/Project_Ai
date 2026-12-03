@@ -85,3 +85,7 @@
   - Updated `.shield-core-row` (with `.core-love-pill`), `.hero-desc`, `og:description`, `twitter:description`, `CATEGORIES`, `avoidBadge`, and `shareDish()`.
   - Expanded `DISHES` from 240 to **305 unique dishes** (0 duplicate IDs): `comfort` (71), `spicy-mala` (72), `crispy-dough` (50), `sweet-banana-mint` (73), `light-fruit` (39).
   - Verified `<script>` syntax via Node.js `new Function(...)` with 0 errors.
+- [x] URL Migration to `site/i-dear-you/index.html` (`frontend/i-dear-you-url`):
+  - Moved `site/food-picker/index.html` to `site/i-dear-you/index.html` with `<link rel="canonical" href="https://salmonnnnnn.github.io/Project_Ai/i-dear-you/" />` and `<meta property="og:url" content="https://salmonnnnnn.github.io/Project_Ai/i-dear-you/" />`.
+  - Replaced `site/food-picker/index.html` with an instant redirect (`<meta http-equiv="refresh" content="0; url=../i-dear-you/" />` + `window.location.replace("../i-dear-you/")`) for backward compatibility.
+  - Verified `<script>` syntax via Node.js `new Function(...)` (0 errors) and `DISHES.length === 305`.
