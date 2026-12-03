@@ -60,3 +60,9 @@
     - Added collapsible "📋 Pinterest Profile & Board Setup Guide" banner with 1-click copy buttons for Profile Name (`Affordable Aesthetic Living | Small Apartment Decor & Amazon Finds`), Profile Bio, and 4 core SEO boards.
     - Added 1-click "📋 Copy Pin" button to each product row in modal for copying preformatted Title, Description, and link if popups are blocked.
     - Verified clean JS syntax with Node AST parser. Commit `a93a5cf` on branch `frontend/pinterest-seo-and-profile-setup`.
+- [x] Standalone Global Food Randomizer for Picky Eaters (`site/food-picker/index.html`):
+  - Built mobile-first single-file web app ("Bloom & Bite — เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก") with Yellow & White Flowers botanical aesthetic (`#FFFEFA`, `#FDF8EB`, `#FACC15`, `#FEF08A`, `#FFFFFF`, `#65A30D`, `#0D9488`), inline SVG chamomile/daisy/buttercup accents, and Google Fonts (`Noto Sans Thai`, `Plus Jakarta Sans`, `Playfair Display`).
+  - Implemented active-by-default No-Go Shield (`🚫 ไม่มีครีม`, `🚫 ไม่มีมายองเนส`, `🚫 ไม่มีชีส`) plus `localStorage`-persisted optional filters (`ไม่ใส่ผักชี`, `ไม่ใส่ถั่ว`, `ไม่ใส่อาหารทะเล`).
+  - Curated 37 global dishes across 5 craving categories (`spicy-sour`, `mala`, `mint-choco`, `banana`, `fruit`) and 3 regions (`asia`, `americas`, `europe`), all strictly 100% cream/mayo/cheese-free (including cream-free Dark Choco Banoffee).
+  - Implemented animated slot-shuffle spinner with yellow & white flower petal canvas confetti burst, Google Maps search link, Thai share-copy toast, Favorites & Spin History drawer (`localStorage`), and OpenGraph meta tags.
+  - Verified clean JS syntax via Node `new Function` AST check.
