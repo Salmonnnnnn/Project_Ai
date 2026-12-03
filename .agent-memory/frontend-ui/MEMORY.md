@@ -66,3 +66,7 @@
   - Curated 37 global dishes across 5 craving categories (`spicy-sour`, `mala`, `mint-choco`, `banana`, `fruit`) and 3 regions (`asia`, `americas`, `europe`), all strictly 100% cream/mayo/cheese-free (including cream-free Dark Choco Banoffee).
   - Implemented animated slot-shuffle spinner with yellow & white flower petal canvas confetti burst, Google Maps search link, Thai share-copy toast, Favorites & Spin History drawer (`localStorage`), and OpenGraph meta tags.
   - Verified clean JS syntax via Node `new Function` AST check.
+- [x] Expanded Food Profile & Category Browser (`site/food-picker/index.html`, v2):
+  - Reorganized Craving Filter Chips & Category Browser into 6 categories: `🌍 สุ่มทั้งหมด (All)`, `🍜 เส้น & จานโปรด` (15), `🌶️ เผ็ดเปรี้ยว & ส้มตำ & หมาล่า` (15), `🥨 ของกรอบ & เมนูแป้ง` (8), `🍌 กล้วย, มิ้นท์ช็อก & หวานฉ่ำ` (14), and `🥣 วันเบาๆ: กรีกโยเกิร์ต & ผลไม้` (6) — 58 dishes total, 100% free of heavy cream, mayonnaise, and cheese.
+  - Added dedicated **"📂 ดูเมนูทั้งหมดแบ่งตามหมวดหมู่ (Browse by Category)"** section with category filter tabs, grouped headers (icon, Thai title, subtitle, item count), and clickable mini-cards with active-dish highlighting.
+  - Verified `<script>` block passes Node.js `new Function(...)` syntax check with 0 errors.
