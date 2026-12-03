@@ -21,6 +21,22 @@
 4. **Memory Synchronization**: Update corresponding `MEMORY.md` in `.agent-memory/` upon task completion.
 
 ## 📌 Active Initiatives & Roadmap
+- [x] Bloom & Bite — Global Food Randomizer for Picky Eaters (December 2026):
+  - Standalone mobile-first web app deployed at `site/food-picker/index.html` (`https://salmonnnnnn.github.io/Project_Ai/food-picker/`).
+  - Yellow & white flower botanical theme (chamomile, daisy, buttercup SVGs + petal burst confetti).
+  - Strict No-Go Shield excluding cream, mayonnaise, and cheese across all 37 curated global dishes (spicy-sour, mala, mint-choco, cream-free banana/banoffee, fresh fruits).
+  - Verified by `verification-runner`: 0 JS syntax errors, 70/70 pytest passing (11/11 `./run_tests.sh`).
+- [x] Pinterest SEO, Rich Pins Schema & In-App Profile Setup Guide Overhaul (November 2026):
+  - Frontend UI Subagent (`frontend/pinterest-seo-and-profile-setup`):
+    - Added Canonical URL (`https://salmonnnnnn.github.io/Project_Ai/`), absolute `og:url`, `og:site_name`, and absolute image URLs (`og:image`, `twitter:image`).
+    - Added Pinterest Domain Claim verification placeholder: `<meta name="p:domain_verify" content="PINTEREST_DOMAIN_VERIFICATION_KEY">`.
+    - Added complete Schema.org JSON-LD `@graph` (`WebSite` with SearchAction + `ItemList` indexing all 15 curated products) for automatic Google & Pinterest Rich Pins indexing.
+    - Added collapsible "📋 Pinterest Profile & Board Setup Guide" banner inside the 1-Click Pinterest Publisher modal with 1-click copy buttons for US High-Intent Profile Name, Bio, and 4 core public boards.
+    - Added fallback "📋 Copy Pin" button to every product card in the modal to safeguard against browser popup blockers.
+  - Quality Assurance:
+    - `verification-runner` audited and verified with 0 JS/AST syntax errors.
+    - 70/70 pytest tests passing (11/11 in `./run_tests.sh`, 3.0s).
+  - Git Integration: Merged into `main`, deployed to `gh-pages`, and pushed to remote GitHub.
 - [x] Affordable Aesthetic Living — Amazon Affiliate Curated Brand & Public Showcase (November 2026):
   - Validated business model: W-8BEN tax treaty (0% withholding for Thailand), Payoneer/Wise ACH setup, Amazon 180-day 3-sale rule, unit economics breakdown (45-140 clicks/day needed).
   - Designed complete brand launch kit: palette (`#FBF9F5`, `#E6DEC8`, `#8C7A6B`, `#2D2825`), social handles, bios, and 15 starter content scripts.
