@@ -1,7 +1,27 @@
 # 🧪 QA & Test Engineer Memory
 
 ## 🎯 Test Suite Status
-- **Last Verified**: 2026-12-03 21:22 +07 (`main`, branch `frontend/food-picker-200-nogo` @ `53c8bd2`)
+- **Last Verified**: 2026-12-03 21:53 +07 (`main`, branch `frontend/food-picker-v4-cream-nogo-fat` @ `d744c38`)
+- **Quality Gate Outcome**: **100% GREEN — 70/70 PYTEST TESTS PASSED (11/11 `./run_tests.sh`), 0 SYNTAX ERRORS, 305 DISHES & V4 NO-GO/CREAM RULES VERIFIED (VERDICT: PASS)**
+- **Changed Scope Verified (`git diff --name-status main...frontend/food-picker-v4-cream-nogo-fat`)**:
+  - Commit `d744c38`: `feat(food-picker): allow dessert cream/whip, ban pork fat (keep crispy pork), expand to 305 dishes`
+  - Files touched:
+    - `M site/food-picker/index.html`
+    - `M .agent-memory/frontend-ui/MEMORY.md`
+  - `site/index.html` and forbidden runtime files (`data/company_hq.db`, `obsidian_vault/`, `reports/`): **CONFIRMED UNTOUCHED IN BRANCH DIFF**
+- **Verified Requirements in `.worktrees/frontend-food-picker-v4-cream-nogo-fat/site/food-picker/index.html`**:
+  - **`.shield-core-row` Rules**: Present with `ไม่กินมันหมู (หมูกรอบกินได้!)`, `ไม่มีมายองเนส`, `ไม่มีชีส / ซอสชีส`, `ไม่มีไส้กรอก`, `ไม่มีซอสมะเขือเทศ`, `ไม่มีครีมคาว`, and `.core-love-pill` `ของหวานกินครีม/วิปครีมได้!` — **VERIFIED**
+  - **JavaScript Syntax Check**: 1 inline `<script>` block passed Node.js `new Function(...)` check with **0 errors** — **VERIFIED**
+  - **Dish Database (305 dishes)**:
+    - `DISHES.length = 305` (>= 300), **305 unique IDs (0 duplicates)** — **VERIFIED**
+    - No-Go ingredient check: **0 dishes promote `มันหมู`/`หมูสามชั้น`/`ขาหมูคากิ`/`แคบหมู`/`คอหมู`/`เบคอน`, mayonnaise, cheese/cheese sauce, sausage, ketchup, or savory cream** (22 dishes feature allowed `หมูกรอบ`; 32 dessert/fruit dishes feature sweet cream/whip; all other keyword matches are explicit negations/disclaimers such as `ไร้ชีส`, `ไม่ราดมายองเนส`, `ไม่ต้องพึ่งครีมซอส`, or substring `mayongchid`) — **VERIFIED**
+- **Automated Test Results**:
+  - `./run_tests.sh` (`tests/test_committee.py`): **11/11 PASSED** (`0.59s`, Exit Code: 0)
+  - `venv/bin/pytest tests/ -v`: **70/70 PASSED** (`2.86s`, Exit Code: 0)
+
+---
+
+### Previous Verification: 2026-12-03 21:22 +07 (`main`, branch `frontend/food-picker-200-nogo` @ `53c8bd2`)
 - **Quality Gate Outcome**: **100% GREEN — 70/70 PYTEST TESTS PASSED (11/11 `./run_tests.sh`), 0 SYNTAX ERRORS, 240 DISHES & 5 NO-GO EXCLUSIONS VERIFIED (VERDICT: PASS)**
 - **Changed Scope Verified (`git diff --name-status main...frontend/food-picker-200-nogo`)**:
   - Commit `53c8bd240b9e5c92688467a719a1051613895c63`: `frontend/food-picker-200-nogo`

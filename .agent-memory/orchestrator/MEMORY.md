@@ -24,7 +24,7 @@
 - [x] i dear you — Personalized Global Food Randomizer (December 2026):
   - Standalone mobile-first web app deployed at `site/food-picker/index.html` (`https://salmonnnnnn.github.io/Project_Ai/food-picker/`).
   - Cute affectionate "i dear you" branding with yellow & white flower botanical theme (chamomile, daisy, buttercup SVGs + petal burst confetti).
-  - Strict 5-exclusion No-Go Shield (`ไม่มีครีม`, `ไม่มีมายองเนส`, `ไม่มีชีส / ซอสชีส`, `ไม่มีไส้กรอก`, `ไม่มีซอสมะเขือเทศ`) across all **240 curated global dishes** organized into 6 categories (`comfort`: 59, `spicy-mala`: 60, `crispy-dough`: 38, `sweet-banana-mint`: 53, `light-fruit`: 30) with an interactive Category Browser ("ดูเมนูทั้งหมดแบ่งตามหมวดหมู่").
+  - Tailored dietary rules across **305 curated global dishes** (`comfort`: 71, `spicy-mala`: 72, `crispy-dough`: 50, `sweet-banana-mint`: 73, `light-fruit`: 39): excludes pork fat (`มันหมู`/`หมูสามชั้น`/`ขาหมูคากิ`/`แคบหมู`/`คอหมู`) while allowing crispy pork (`หมูกรอบ`), excludes savory cream, mayonnaise, cheese/cheese sauce, sausage, and ketchup, while allowing sweet cream & whipped cream in desserts.
   - Verified by `verification-runner`: 0 JS syntax errors, 0 banned ingredient violations, 70/70 pytest passing (11/11 `./run_tests.sh`).
 - [x] Pinterest SEO, Rich Pins Schema & In-App Profile Setup Guide Overhaul (November 2026):
   - Frontend UI Subagent (`frontend/pinterest-seo-and-profile-setup`):
