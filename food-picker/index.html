@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🌼 Bloom &amp; Bite — เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก (ฉบับพิเศษ)</title>
+
+  <!-- OpenGraph & Social Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🌼 Bloom &amp; Bite — เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก (ฉบับพิเศษ)" />
+  <meta property="og:description" content="สุ่มเมนูอร่อยทั่วโลกแบบไร้ครีม ไร้ชีส ไร้มายองเนส 100%! จัดเต็มทั้งเผ็ดเปรี้ยว หมาล่า มิ้นท์ช็อก บานอฟฟี่ไร้ครีม และผลไม้สดชื่น 💛🤍" />
+  <meta property="og:locale" content="th_TH" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🌼 Bloom &amp; Bite — เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก (ฉบับพิเศษ)" />
+  <meta name="twitter:description" content="สุ่มเมนูอร่อยทั่วโลกแบบไร้ครีม ไร้ชีส ไร้มายองเนส 100%! เผ็ดเปรี้ยว หมาล่า มิ้นท์ช็อก กล้วย &amp; ผลไม้สดชื่น 🌼" />
+  <meta name="theme-color" content="#FEF9C3" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-ivory: #FFFEFA;
+      --bg-cream: #FDF8EB;
+      --yellow-soft: #FEF9C3;
+      --yellow-petal: #FEF08A;
+      --yellow-buttercup: #FACC15;
+      --yellow-gold: #CA8A04;
+      --white-floral: #FFFFFF;
+      --text-charcoal: #292524;
+      --text-muted: #57534E;
+      --text-light: #78716C;
+      --sage: #65A30D;
+      --sage-bg: #ECFCCB;
+      --mint-choco: #0D9488;
+      --mint-bg: #CCFBF1;
+      --spicy-orange: #EA580C;
+      --spicy-bg: #FFEDD5;
+      --berry-rose: #E11D48;
+      --berry-bg: #FFE4E6;
+      --border-warm: rgba(202, 138, 4, 0.18);
+      --shadow-soft: 0 10px 30px -8px rgba(120, 90, 20, 0.10);
+      --shadow-card: 0 18px 42px -12px rgba(161, 98, 7, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--bg-ivory) 0%, var(--bg-cream) 52%, #FFFDF5 100%);
+      color: var(--text-charcoal);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating floral background accents */
+    .floral-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-flower {
+      position: absolute;
+      opacity: 0.42;
+      animation: gentleFloat 9s ease-in-out infinite;
+    }
+
+    .bg-flower.f1 { top: 4%; left: -18px; width: 92px; animation-delay: 0s; }
+    .bg-flower.f2 { top: 14%; right: -16px; width: 106px; animation-delay: -2.5s; }
+    .bg-flower.f3 { bottom: 24%; left: 3%; width: 68px; animation-delay: -5s; opacity: 0.32; }
+    .bg-flower.f4 { bottom: 8%; right: 4%; width: 84px; animation-delay: -3.5s; opacity: 0.36; }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    /* Confetti Canvas */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 88px;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-warm);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      box-shadow: 0 2px 10px rgba(202, 138, 4, 0.08);
+    }
+
+    .brand-pill span.en-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--yellow-gold);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white-floral);
+      border: 1px solid var(--border-warm);
+      color: var(--text-charcoal);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(41, 37, 36, 0.05);
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .icon-pill-btn:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-buttercup);
+      transform: translateY(-1px);
+    }
+
+    .count-badge {
+      background: var(--yellow-soft);
+      color: var(--yellow-gold);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Hero Header */
+    .hero-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFFDF0 58%, #FEF9C3 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .hero-flowers-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-flower-svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 3px 6px rgba(202, 138, 4, 0.15));
+      animation: gentleSway 4.5s ease-in-out infinite;
+    }
+
+    .hero-flower-svg.center {
+      width: 44px;
+      height: 44px;
+      animation-delay: -1.2s;
+    }
+
+    .hero-flower-svg.right {
+      animation-delay: -2.4s;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(5deg) scale(1.06); }
+    }
+
+    .hero-subtitle-en {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--yellow-gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: clamp(22px, 5.4vw, 29px);
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--text-charcoal);
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* No-Go Shield Card */
+    .shield-card {
+      background: var(--white-floral);
+      border: 1.5px solid rgba(101, 163, 13, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px -6px rgba(101, 163, 13, 0.08);
+    }
+
+    .shield-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shield-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .shield-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-bg);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .shield-core-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .core-ban-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .shield-optional-label {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .optional-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FAFAF9;
+      border: 1px solid #E7E5E4;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .toggle-chip.active {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-buttercup);
+      color: var(--text-charcoal);
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.25);
+    }
+
+    /* Craving Mode & Region Filters */
+    .filters-section {
+      margin-bottom: 16px;
+    }
+
+    .filter-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .pool-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow-gold);
+      background: var(--yellow-soft);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white-floral);
+      border: 1.5px solid #E7E5E4;
+      color: var(--text-charcoal);
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .cat-chip:hover {
+      border-color: var(--yellow-buttercup);
+      transform: translateY(-1px);
+    }
+
+    .cat-chip.active {
+      background: linear-gradient(135deg, #FEF08A 0%, #FACC15 100%);
+      border-color: #EAB308;
+      color: #292524;
+      font-weight: 700;
+      box-shadow: 0 6px 16px -4px rgba(234, 179, 8, 0.45);
+    }
+
+    .cat-chip.active[data-cat="mint-choco"] {
+      background: linear-gradient(135deg, #CCFBF1 0%, #5EEAD4 100%);
+      border-color: var(--mint-choco);
+      color: #134E4A;
+      box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.3);
+    }
+
+    .cat-chip .chip-count {
+      font-size: 11px;
+      opacity: 0.78;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .region-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .region-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .region-pill {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #E7E5E4;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .region-pill.active {
+      background: var(--text-charcoal);
+      border-color: var(--text-charcoal);
+      color: var(--white-floral);
+    }
+
+    /* Main Spin CTA */
+    .spin-cta-wrap {
+      margin-bottom: 18px;
+    }
+
+    .btn-spin-main {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #FDE047 0%, #FACC15 55%, #EAB308 100%);
+      color: #292524;
+      border: 2px solid #FEF08A;
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -6px rgba(234, 179, 8, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-spin-main:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -6px rgba(234, 179, 8, 0.58), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-spin-main:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-spin-main:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .btn-spin-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+
+    /* Result Stage Card */
+    .stage-card {
+      background: var(--white-floral);
+      border: 1.5px solid rgba(250, 204, 21, 0.5);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: transform 0.25s ease;
+    }
+
+    .stage-card.spinning {
+      animation: slotPulse 0.22s ease-in-out infinite alternate;
+    }
+
+    @keyframes slotPulse {
+      from { transform: scale(0.992); }
+      to { transform: scale(1.006); }
+    }
+
+    .stage-card.winner-pop {
+      animation: winnerBounce 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes winnerBounce {
+      0% { transform: scale(0.95); }
+      55% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
+    .stage-banner {
+      padding: 26px 20px 20px;
+      text-align: center;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .stage-top-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .cat-tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .cat-tag-badge.mint {
+      color: var(--mint-choco);
+      background: #F0FDFA;
+    }
+
+    .dish-emoji-wrap {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.12);
+    }
+
+    .dish-name-th {
+      font-size: clamp(21px, 5vw, 26px);
+      font-weight: 800;
+      color: var(--text-charcoal);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .dish-name-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .avoid-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white-floral);
+      border: 1px solid rgba(101, 163, 13, 0.35);
+      color: #3F6212;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(101, 163, 13, 0.1);
+    }
+
+    .stage-body {
+      padding: 18px 20px 20px;
+      background: var(--white-floral);
+    }
+
+    .meters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meter-box {
+      background: var(--bg-ivory);
+      border: 1px solid #F5F5F4;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .meter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .meter-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .meter-dot {
+      height: 8px;
+      flex: 1;
+      border-radius: var(--radius-pill);
+      background: #E7E5E4;
+    }
+
+    .meter-dot.filled-spice {
+      background: linear-gradient(90deg, #FB923C, #EA580C);
+    }
+
+    .meter-dot.filled-sour {
+      background: linear-gradient(90deg, #FACC15, #84CC16);
+    }
+
+    .reason-box {
+      background: linear-gradient(135deg, #FFFEFA 0%, #FEFCE8 100%);
+      border-left: 4px solid var(--yellow-buttercup);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text-charcoal);
+      margin-bottom: 14px;
+    }
+
+    .ingredients-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .ing-pill {
+      background: #F5F5F4;
+      color: var(--text-muted);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .result-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1.5px solid #E7E5E4;
+      background: var(--white-floral);
+      color: var(--text-charcoal);
+      transition: all 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-buttercup);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.fav-active {
+      background: #FEF9C3;
+      border-color: #EAB308;
+      color: #854D0E;
+    }
+
+    .action-btn.primary-share {
+      background: var(--text-charcoal);
+      border-color: var(--text-charcoal);
+      color: var(--white-floral);
+    }
+
+    .action-btn.primary-share:hover {
+      background: #44403C;
+      border-color: #44403C;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      margin: 10px 0 6px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Browse All Safe Pool Accordion */
+    .browse-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .browse-toggle-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      cursor: pointer;
+    }
+
+    .browse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .mini-dish-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: var(--bg-ivory);
+      border: 1px solid #F0EDE6;
+      border-radius: 13px;
+      padding: 9px 11px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .mini-dish-btn:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-buttercup);
+    }
+
+    .mini-dish-emoji {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .mini-dish-info {
+      min-width: 0;
+    }
+
+    .mini-dish-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-dish-meta {
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+
+    /* Drawer / Modal for Favorites & History */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 37, 36, 0.42);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 82vh;
+      background: var(--bg-ivory);
+      border: 1.5px solid var(--yellow-petal);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetUp 0.24s ease-out;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 12px;
+      background: var(--white-floral);
+      border-bottom: 1px solid #F5F5F4;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-tab {
+      background: #F5F5F4;
+      border: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-tab.active {
+      background: var(--yellow-soft);
+      color: var(--text-charcoal);
+    }
+
+    .modal-close {
+      background: #F5F5F4;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--text-charcoal);
+    }
+
+    .modal-body {
+      padding: 14px 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .saved-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--white-floral);
+      border: 1px solid #F0EDE6;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+
+    .saved-item-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .saved-item-emoji {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .saved-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .saved-item-sub {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .remove-btn {
+      background: #FEF2F2;
+      color: #DC2626;
+      border: none;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-charcoal);
+      color: var(--white-floral);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-light);
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Yellow & White Flowers Ambient Layer -->
+  <div class="floral-bg-layer" aria-hidden="true">
+    <!-- White Daisy SVG -->
+    <svg class="bg-flower f1" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1"/>
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" transform="rotate(315)"/>
+        <circle cx="0" cy="0" r="13" fill="#FACC15"/>
+      </g>
+    </svg>
+    <!-- Yellow Buttercup SVG -->
+    <svg class="bg-flower f2" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <circle cx="0" cy="-22" r="18" fill="#FEF08A"/>
+        <circle cx="21" cy="-7" r="18" fill="#FDE047"/>
+        <circle cx="13" cy="18" r="18" fill="#FEF08A"/>
+        <circle cx="-13" cy="18" r="18" fill="#FDE047"/>
+        <circle cx="-21" cy="-7" r="18" fill="#FEF08A"/>
+        <circle cx="0" cy="0" r="12" fill="#EAB308"/>
+      </g>
+    </svg>
+    <!-- Chamomile SVG -->
+    <svg class="bg-flower f3" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <ellipse cx="0" cy="-25" rx="8" ry="18" fill="#FFFFFF"/>
+        <ellipse cx="0" cy="-25" rx="8" ry="18" fill="#FFFFFF" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-25" rx="8" ry="18" fill="#FFFFFF" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-25" rx="8" ry="18" fill="#FFFFFF" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-25" rx="8" ry="18" fill="#FFFFFF" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-25" rx="8" ry="18" fill="#FFFFFF" transform="rotate(300)"/>
+        <circle cx="0" cy="0" r="11" fill="#FACC15"/>
+      </g>
+    </svg>
+    <!-- Yellow Daisy SVG -->
+    <svg class="bg-flower f4" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A"/>
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-24" rx="9" ry="18" fill="#FEF08A" transform="rotate(315)"/>
+        <circle cx="0" cy="0" r="11" fill="#FFFFFF"/>
+        <circle cx="0" cy="0" r="6" fill="#EAB308"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Yellow & White Petal Burst Canvas -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Top Utility Bar -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span>🌼</span>
+        <span class="en-title">Bloom &amp; Bite</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-pill-btn" id="openFavBtn" aria-label="เปิดเมนูโปรด">
+          <span>💛 โปรด</span>
+          <span class="count-badge" id="favCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-pill-btn" id="openHistBtn" aria-label="เปิดประวัติการสุ่ม">
+          <span>🕘 ประวัติ</span>
+          <span class="count-badge" id="histCountBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Header -->
+    <section class="hero-card">
+      <div class="hero-flowers-row" aria-hidden="true">
+        <!-- White Daisy -->
+        <svg class="hero-flower-svg" viewBox="0 0 100 100">
+          <g transform="translate(50,50)">
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(45)"/>
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(90)"/>
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(135)"/>
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(225)"/>
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(270)"/>
+            <ellipse cx="0" cy="-26" rx="10" ry="20" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(315)"/>
+            <circle cx="0" cy="0" r="13" fill="#FACC15"/>
+          </g>
+        </svg>
+        <!-- Buttercup Center -->
+        <svg class="hero-flower-svg center" viewBox="0 0 100 100">
+          <g transform="translate(50,50)">
+            <circle cx="0" cy="-21" r="18" fill="#FEF08A" stroke="#FACC15" stroke-width="1"/>
+            <circle cx="20" cy="-6" r="18" fill="#FDE047" stroke="#FACC15" stroke-width="1"/>
+            <circle cx="12" cy="17" r="18" fill="#FEF08A" stroke="#FACC15" stroke-width="1"/>
+            <circle cx="-12" cy="17" r="18" fill="#FDE047" stroke="#FACC15" stroke-width="1"/>
+            <circle cx="-20" cy="-6" r="18" fill="#FEF08A" stroke="#FACC15" stroke-width="1"/>
+            <circle cx="0" cy="0" r="12" fill="#FFFFFF"/>
+            <circle cx="0" cy="0" r="6" fill="#EAB308"/>
+          </g>
+        </svg>
+        <!-- White Chamomile -->
+        <svg class="hero-flower-svg right" viewBox="0 0 100 100">
+          <g transform="translate(50,50)">
+            <ellipse cx="0" cy="-25" rx="9" ry="19" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+            <ellipse cx="0" cy="-25" rx="9" ry="19" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-25" rx="9" ry="19" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-25" rx="9" ry="19" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-25" rx="9" ry="19" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-25" rx="9" ry="19" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5" transform="rotate(300)"/>
+            <circle cx="0" cy="0" r="11" fill="#FACC15"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-subtitle-en">Global Picky-Eater Edition</div>
+      <h1 class="hero-title">เว็ปสุ่มอาหารทั่วโลกสำหรับคนกินยาก 🌼</h1>
+      <p class="hero-desc">
+        คัดมาเฉพาะเมนูที่ใช่ทั่วโลก — แซ่บ เผ็ดเปรี้ยว หมาล่า มิ้นท์ช็อก บานอฟฟี่ไร้ครีม และผลไม้สดชื่น ปลอดภัยไร้ครีม ชีส มายองเนส 100%
+      </p>
+    </section>
+
+    <!-- No-Go Shield -->
+    <section class="shield-card" aria-label="เกราะป้องกันของไม่กิน">
+      <div class="shield-header">
+        <div class="shield-title">
+          <span>🛡️</span>
+          <span>เกราะป้องกันของไม่กิน (No-Go Shield)</span>
+        </div>
+        <span class="shield-status">เปิดใช้งานอัตโนมัติ</span>
+      </div>
+      <div class="shield-core-row">
+        <span class="core-ban-pill">🚫 ไม่มีครีม (No Cream)</span>
+        <span class="core-ban-pill">🚫 ไม่มีมายองเนส (No Mayo)</span>
+        <span class="core-ban-pill">🚫 ไม่มีชีส (No Cheese)</span>
+      </div>
+      <div class="shield-optional-label">
+        <span>ตัวกรองเสริม (กดเปิด/ปิดเพิ่มได้):</span>
+      </div>
+      <div class="optional-toggles">
+        <button type="button" class="toggle-chip" id="toggleNoCoriander" data-filter="noCoriander">
+          <span>🌿 ไม่ใส่ผักชี</span>
+        </button>
+        <button type="button" class="toggle-chip" id="toggleNoNuts" data-filter="noNuts">
+          <span>🥜 ไม่ใส่ถั่ว</span>
+        </button>
+        <button type="button" class="toggle-chip" id="toggleNoSeafood" data-filter="noSeafood">
+          <span>🦐 ไม่ใส่อาหารทะเล</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Craving & Region Filters -->
+    <section class="filters-section" aria-label="เลือกโหมดความอยากกิน">
+      <div class="filter-label-row">
+        <span class="filter-label">✨ วันนี้อยากกินแนวไหน?</span>
+        <span class="pool-counter" id="poolCounter">พร้อมสุ่ม 37 เมนู</span>
+      </div>
+      <div class="category-chips" id="categoryChips"></div>
+      <div class="region-row" id="regionPills">
+        <button type="button" class="region-pill active" data-region="all">🌏 ทุกภูมิภาค</button>
+        <button type="button" class="region-pill" data-region="asia">🥢 เอเชีย</button>
+        <button type="button" class="region-pill" data-region="americas">🌮 อเมริกา &amp; เม็กซิโก</button>
+        <button type="button" class="region-pill" data-region="europe">🏛️ ยุโรป &amp; เมดิเตอร์เรเนียน</button>
+      </div>
+    </section>
+
+    <!-- Big Spin CTA -->
+    <div class="spin-cta-wrap">
+      <button type="button" class="btn-spin-main" id="spinBtn">
+        <span>🌼</span>
+        <span>สุ่มเมนูเลย!</span>
+        <span class="btn-spin-sub">(Spin the Dish)</span>
+      </button>
+    </div>
+
+    <!-- Dish Result Stage -->
+    <section class="stage-card" id="stageCard" aria-live="polite"></section>
+
+    <!-- Browse All Matching Dishes -->
+    <section class="browse-card">
+      <button type="button" class="browse-toggle-btn" id="browseToggleBtn" aria-expanded="false">
+        <span id="browseTitleText">📋 ดูรายการอาหารทั้งหมดที่ผ่านเกณฑ์</span>
+        <span id="browseArrow">▼</span>
+      </button>
+      <div class="browse-grid" id="browseGrid" hidden></div>
+    </section>
+
+    <footer class="footer-note">
+      🌼 จัดทำพิเศษด้วยธีมดอกไม้สีเหลืองและสีขาว — กินอร่อยแบบสบายใจ 100% 💛🤍
+    </footer>
+  </main>
+
+  <!-- Favorites & History Modal -->
+  <div class="modal-backdrop" id="drawerModal" role="dialog" aria-modal="true" aria-label="เมนูโปรดและประวัติ">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab active" id="tabFav" data-tab="fav">💛 เมนูโปรด</button>
+          <button type="button" class="modal-tab" id="tabHist" data-tab="hist">🕘 ประวัติการสุ่ม</button>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        filters: 'bloom_bite_extra_filters_v1',
+        favorites: 'bloom_bite_favorites_v1',
+        history: 'bloom_bite_history_v1'
+      };
+
+      const CATEGORIES = [
+        { id: 'all', label: '🌍 สุ่มทั้งหมด' },
+        { id: 'spicy-sour', label: '🌶️ เผ็ดเปรี้ยว' },
+        { id: 'mala', label: '🔥 หมาล่า' },
+        { id: 'mint-choco', label: '🍫🌿 มิ้นท์ช็อก' },
+        { id: 'banana', label: '🍌 กล้วย & บานอฟฟี่' },
+        { id: 'fruit', label: '🍓 ผลไม้สดชื่น' }
+      ];
+
+      const CATEGORY_LABELS = {
+        'spicy-sour': '🌶️ เผ็ดเปรี้ยว',
+        'mala': '🔥 หมาล่า',
+        'mint-choco': '🍫🌿 มิ้นท์ช็อก',
+        'banana': '🍌 กล้วย & บานอฟฟี่',
+        'fruit': '🍓 ผลไม้สดชื่น'
+      };
+
+      const REGION_LABELS = {
+        asia: 'เอเชีย',
+        americas: 'อเมริกา & เม็กซิโก',
+        europe: 'ยุโรป & เมดิเตอร์เรเนียน'
+      };
+
+      // 37 Curated Global Dishes — strictly 100% Cream-Free, Mayo-Free, Cheese-Free
+      const DISHES = [
+        // --- SPICY & SOUR (12) ---
+        {
+          id: 'yum-woonsen',
+          nameTh: 'ยำวุ้นเส้นหมูสับโบราณ',
+          nameEn: 'Thai Spicy Glass Noodle Salad',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 4,
+          sour: 5,
+          emoji: '🥗',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เปรี้ยวจี๊ดจากมะนาวแท้ เผ็ดจัดจ้านจากพริกขี้หนูสวน เส้นเหนียวนุ่ม ไม่มีส่วนผสมของครีมหรือมายองเนสเลย',
+          ingredientsHighlight: ['วุ้นเส้น', 'มะนาวสด', 'พริกขี้หนู', 'หมูสับ'],
+          hasCoriander: true,
+          hasNuts: true,
+          hasSeafood: true
+        },
+        {
+          id: 'tom-yum-clear',
+          nameTh: 'ต้มยำน้ำใสกุ้งแม่น้ำ',
+          nameEn: 'Clear Tom Yum Goong',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 4,
+          sour: 5,
+          emoji: '🍲',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เลือกแบบน้ำใสซดคล่องคอ ไม่ใส่นมข้นจืดหรือครีม หอมสมุนไพรข่าตะไคร้ใบมะกรูด เปรี้ยวเผ็ดสะใจ!',
+          ingredientsHighlight: ['กุ้งแม่น้ำ', 'น้ำมะนาว', 'พริกขี้หนูทุบ', 'ตะไคร้ใบมะกรูด'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'som-tum-pla-ra',
+          nameTh: 'ส้มตำปลาร้าพริกแห้ง',
+          nameEn: 'Spicy Thai Papaya Salad',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 5,
+          sour: 4,
+          emoji: '🌶️',
+          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'มะละกอกรอบๆ คลุกน้ำมะนาวมะเขือเทศและพริกแห้งหอมๆ แซ่บนัวแบบคลีนๆ ไม่มีชีสหรือซอสครีม',
+          ingredientsHighlight: ['มะละกอสับ', 'พริกแห้ง', 'มะนาว', 'มะเขือเทศ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'kimchi-jjigae',
+          nameTh: 'ซุปกิมจิเต้าหู้อ่อน',
+          nameEn: 'Kimchi Jjigae',
+          country: 'เกาหลีใต้',
+          flag: '🇰🇷',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 4,
+          sour: 4,
+          emoji: '🥘',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FECACA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซุปเกาหลีรสเปรี้ยวเผ็ดจากกิมจิหมักได้ที่ ซดร้อนๆ กับเต้าหู้อ่อน (ไม่โปะชีส) อร่อยลงตัวมาก',
+          ingredientsHighlight: ['กิมจิหมัก', 'พริกป่นโคชูการุ', 'เต้าหู้อ่อน', 'หมูสามชั้น'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'bibim-guksu',
+          nameTh: 'บะหมี่เย็นเกาหลีคลุกซอสเผ็ดเปรี้ยว',
+          nameEn: 'Bibim-guksu Spicy Cold Noodles',
+          country: 'เกาหลีใต้',
+          flag: '🇰🇷',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 3,
+          sour: 4,
+          emoji: '🍜',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FECDD3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เส้นเล็กเหนียวหนึบคลุกซอสโคชูจังและน้ำส้มสายชูแอปเปิล สดชื่น เผ็ดเปรี้ยว กินเพลินสุดๆ',
+          ingredientsHighlight: ['เส้นโซเมียน', 'ซอสโคชูจัง', 'น้ำส้มแอปเปิล', 'แตงกวาซอย'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'bun-cha',
+          nameTh: 'บุ๋นจ๋าหมูย่างน้ำจิ้มเปรี้ยวหวานเผ็ด',
+          nameEn: 'Bun Cha Hanoi',
+          country: 'เวียดนาม',
+          flag: '🇻🇳',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 3,
+          sour: 4,
+          emoji: '🥢',
+          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'หมูย่างหอมกลิ่นถ่าน จุ่มในน้ำซุปน้ำส้มสายชูพริกกระเทียมรสเปรี้ยวอมหวาน กินคู่เส้นขนมจีนเวียดนาม',
+          ingredientsHighlight: ['หมูย่าง', 'เส้นขนมจีน', 'น้ำจิ้มเปรี้ยวเผ็ด', 'ผักสด'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'peruvian-ceviche',
+          nameTh: 'เซวิเช่ปลากะพงมะนาวพริกฮาบาเนโร',
+          nameEn: 'Peruvian Classic Ceviche',
+          country: 'เปรู',
+          flag: '🇵🇪',
+          region: 'americas',
+          category: 'spicy-sour',
+          spice: 4,
+          sour: 5,
+          emoji: '🐟',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ปลาดิบสดๆ หมักด้วยน้ำมะนาวคั้นสด พริก และหอมแดงซอย เปรี้ยวซ่าถึงใจสไตล์อเมริกาใต้ ไม่มีครีมแน่นอน',
+          ingredientsHighlight: ['ปลากะพงสด', 'น้ำมะนาว', 'พริก', 'หอมแดง'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'aguachile-verde',
+          nameTh: 'อากวาชิเล่กุ้งสดพริกเขียวเม็กซิกัน',
+          nameEn: 'Mexican Aguachile Verde',
+          country: 'เม็กซิโก',
+          flag: '🇲🇽',
+          region: 'americas',
+          category: 'spicy-sour',
+          spice: 5,
+          sour: 5,
+          emoji: '🍤',
+          accentGradient: 'linear-gradient(135deg, #DCFCE7 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'คล้ายกุ้งแช่น้ำปลาเวอร์ชันเม็กซิโก! ปั่นพริกเขียวกับน้ำมะนาวสดจนหอม เผ็ดเปรี้ยวสดชื่นสุดๆ',
+          ingredientsHighlight: ['กุ้งสด', 'พริกฮาลาปิโน', 'น้ำมะนาว', 'แตงกวา'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: true
+        },
+        {
+          id: 'tacos-al-pastor',
+          nameTh: 'ทาโก้หมูย่างซัลซ่ามะนาวพริกสด',
+          nameEn: 'Street Tacos al Pastor (No Cheese/Cream)',
+          country: 'เม็กซิโก',
+          flag: '🇲🇽',
+          region: 'americas',
+          category: 'spicy-sour',
+          spice: 3,
+          sour: 4,
+          emoji: '🌮',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'สูตรสตรีทฟู้ดแท้ไม่ใส่ชีสและซาวร์ครีม! มีแค่หมูย่างหอมเครื่องเทศ สับปะรด บีบมะนาว และซัลซ่าพริกสด',
+          ingredientsHighlight: ['แป้งตอร์ติญ่าข้าวโพด', 'หมูย่างสับปะรด', 'ซัลซ่าพริก', 'มะนาว'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'yuzu-kosho-udon',
+          nameTh: 'อูด้งเย็นซอสยูซุพริกไทยญี่ปุ่น',
+          nameEn: 'Chilled Yuzu Kosho Udon',
+          country: 'ญี่ปุ่น',
+          flag: '🇯🇵',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 3,
+          sour: 4,
+          emoji: '🍋',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #ECFCCB 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เส้นอูด้งเย็นหนึบหนับกับซอสส้มยูซุผสมพริกเขียวญี่ปุ่น (Yuzu Kosho) หอมเปรี้ยวเผ็ดปลายลิ้นแบบละมุน',
+          ingredientsHighlight: ['เส้นอูด้ง', 'ส้มยูซุ', 'พริกเขียวญี่ปุ่น', 'ซอสโชยุ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'sambal-matah-chicken',
+          nameTh: 'ไก่ย่างซัมบัลมาตาห์มะนาวพริกสด',
+          nameEn: 'Ayam Bakar Sambal Matah',
+          country: 'อินโดนีเซีย',
+          flag: '🇮🇩',
+          region: 'asia',
+          category: 'spicy-sour',
+          spice: 4,
+          sour: 4,
+          emoji: '🍗',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ไก่ย่างหนังกรอบราดยำพริกซอย หอมแดง ตะไคร้ และน้ำมะนาวแบบบาหลี หอมสดชื่น เผ็ดเปรี้ยวโดนใจ',
+          ingredientsHighlight: ['ไก่ย่าง', 'พริกซอย', 'ตะไคร้', 'น้ำมะนาว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'fattoush-sumac',
+          nameTh: 'สลัดฟาตูชพริกป่นและซุมัคเปรี้ยวสดชื่น',
+          nameEn: 'Zesty Sumac Fattoush Salad',
+          country: 'เมดิเตอร์เรเนียน',
+          flag: '🇱🇧',
+          region: 'europe',
+          category: 'spicy-sour',
+          spice: 2,
+          sour: 5,
+          emoji: '🥗',
+          accentGradient: 'linear-gradient(135deg, #ECFCCB 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'สลัดผักกรอบคลุกน้ำสลัดเลมอน น้ำทับทิม และเครื่องเทศซุมัคเปรี้ยวหอม ไร้ชีสและไร้น้ำสลัดครีม 100%',
+          ingredientsHighlight: ['ผักสลัดกรอบ', 'เลมอนสด', 'ผงซุมัค', 'ขนมปังพิต้ากรอบ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+
+        // --- MALA LOVER (7) ---
+        {
+          id: 'mala-xiang-guo',
+          nameTh: 'หมาล่าเซียงกั๋วผัดแห้งพริกเสฉวน',
+          nameEn: 'Mala Xiang Guo (Dry Stir-Fry)',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'mala',
+          spice: 5,
+          sour: 1,
+          emoji: '🔥',
+          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FFEDD5 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ผัดแห้งหอมกลิ่นพริกเสฉวนและฮวาเจียวชาลิ้น เลือกท็อปปิ้งเนื้อสัตว์และผักได้เต็มที่ ไม่มีชีสหรือครีม',
+          ingredientsHighlight: ['พริกเสฉวน', 'เม็ดฮวาเจียว', 'รากบัว', 'เนื้อสไลซ์'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mala-tang-clear',
+          nameTh: 'หมาล่าทั่งซุปใสพริกน้ำมันแดง',
+          nameEn: 'Mala Tang (Clear Chili Broth)',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'mala',
+          spice: 4,
+          sour: 1,
+          emoji: '🍲',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FECACA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เลือกเป็นซุปใสหมาล่าพริกแดง (งดซุปกระดูกหมูผสมนมและงดซอสงาครีม) เผ็ดร้อนชาลิ้นสะใจ!',
+          ingredientsHighlight: ['ซุปหมาล่าใส', 'เส้นมันเทศ', 'ฟองเต้าหู้', 'เห็ดเข็มทอง'],
+          hasCoriander: true,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'chongqing-xiao-mian',
+          nameTh: 'บะหมี่เสี่ยวเมี่ยนฉงชิ่ง',
+          nameEn: 'Chongqing Xiao Mian',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'mala',
+          spice: 5,
+          sour: 2,
+          emoji: '🍜',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'บะหมี่ซุปน้ำมันพริกหมาล่าต้นตำรับฉงชิ่ง เผ็ดชาหอมกระเทียมและน้ำมันพริกคั่ว ถูกใจสายหมาล่าแน่นอน',
+          ingredientsHighlight: ['เส้นบะหมี่ไข่', 'น้ำมันพริกคั่ว', 'ฮวาเจียว', 'ผักกวางตุ้ง'],
+          hasCoriander: true,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'mala-skewers',
+          nameTh: 'หมาล่าเสียบไม้ปิ้งย่างพริกชา',
+          nameEn: 'Mala BBQ Skewers',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'mala',
+          spice: 4,
+          sour: 0,
+          emoji: '🍢',
+          accentGradient: 'linear-gradient(135deg, #FFEDD5 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ปิ้งย่างเสียบไม้โรยผงหมาล่ายี่หร่าหอมๆ กินง่าย เพลินสุดๆ ไม่มีซอสมายองเนสหรือชีสมากวนใจ',
+          ingredientsHighlight: ['หมูสามชั้นย่าง', 'เห็ดออรินจิ', 'ผงหมาล่า', 'ยี่หร่า'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mapo-tofu',
+          nameTh: 'เต้าหู้ผัดพริกหมาล่า (มาโปโทฟุ)',
+          nameEn: 'Authentic Sichuan Mapo Tofu',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'mala',
+          spice: 4,
+          sour: 0,
+          emoji: '🌶️',
+          accentGradient: 'linear-gradient(135deg, #FECACA 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เต้าหู้นุ่มละลายในปากคลุกซอสเต้าเจี้ยวพริกเสฉวนและพริกไทยหมาล่า กินกับข้าวสวยร้อนๆ ฟินมาก',
+          ingredientsHighlight: ['เต้าหู้นิ่ม', 'หมูสับ', 'พริกเต้าเจี้ยวเสฉวน', 'ฮวาเจียว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'suan-la-fen',
+          nameTh: 'วุ้นเส้นเสฉวนซอสหมาล่าเปรี้ยวเผ็ด',
+          nameEn: 'Suan La Fen (Hot & Sour Noodles)',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'mala',
+          spice: 4,
+          sour: 5,
+          emoji: '🥣',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FECACA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'รวมสองของโปรดไว้ในชามเดียว! ทั้งเผ็ดชาหมาล่าและเปรี้ยวจี๊ดจากจิ๊กโฉ่วดำ เส้นหนึบใสอร่อยมาก',
+          ingredientsHighlight: ['เส้นมันเทศหนึบ', 'จิ๊กโฉ่วดำ', 'พริกหมาล่า', 'ผักดองเสฉวน'],
+          hasCoriander: true,
+          hasNuts: true,
+          hasSeafood: false
+        },
+        {
+          id: 'sichuan-mouthwatering-chicken',
+          nameTh: 'ไก่แช่ซอสพริกน้ำมันงาหมาล่า',
+          nameEn: 'Kou Shui Ji (Sichuan Chicken)',
+          country: 'จีน',
+          flag: '🇨🇳',
+          region: 'asia',
+          category: 'mala',
+          spice: 4,
+          sour: 3,
+          emoji: '🍗',
+          accentGradient: 'linear-gradient(135deg, #FEE2E2 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ไก่ต้มเนื้อนุ่มราดซอสน้ำมันพริกเสฉวน จิ๊กโฉ่ว และพริกไทยหมาล่า รสจัดจ้านถึงเครื่อง ไม่มีครีมเลย',
+          ingredientsHighlight: ['อกไก่/น่องไก่ต้ม', 'น้ำมันพริกหมาล่า', 'จิ๊กโฉ่ว', 'กระเทียมสับ'],
+          hasCoriander: true,
+          hasNuts: true,
+          hasSeafood: false
+        },
+
+        // --- MINT-CHOCO (6) ---
+        {
+          id: 'mint-choco-sorbet',
+          nameTh: 'ดาร์กมิ้นท์ช็อกโกแลตซอร์เบท์ (ไร้ครีม)',
+          nameEn: 'Dark Mint-Choco Sorbet (Dairy-Free)',
+          country: 'อิตาลี',
+          flag: '🇮🇹',
+          region: 'europe',
+          category: 'mint-choco',
+          spice: 0,
+          sour: 0,
+          emoji: '🍨',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #D1FAE5 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ซอร์เบท์เบสน้ำและดาร์กโกโก้แท้ผสมใบเปปเปอร์มินต์ สดชื่นเย็นฉ่ำแบบไม่มีวิปครีมและไม่มีนมครีมเลย!',
+          ingredientsHighlight: ['ดาร์กโกโก้ 70%', 'ใบมินต์สด', 'เกล็ดดาร์กช็อกฯ', 'น้ำเชื่อมธรรมชาติ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'iced-mint-dark-cocoa',
+          nameTh: 'ไอซ์ดาร์กโกโก้มิ้นท์สด (ไม่ใส่วิปครีม)',
+          nameEn: 'Iced Mint Dark Cocoa (No Cream)',
+          country: 'ฝรั่งเศส',
+          flag: '🇫🇷',
+          region: 'europe',
+          category: 'mint-choco',
+          spice: 0,
+          sour: 0,
+          emoji: '🥤',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'โกโก้เข้มข้นชงกับน้ำแร่/นมข้าวโอ๊ตและไซรัปเปปเปอร์มินต์ สั่งแบบงดวิปครีมและงดครีมเทียม หอมเย็นชื่นใจ',
+          ingredientsHighlight: ['ดาร์กโกโก้แท้', 'เปปเปอร์มินต์', 'นมข้าวโอ๊ต', 'น้ำแข็ง'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'peppermint-choco-bark',
+          nameTh: 'ดาร์กช็อกโกแลตเปปเปอร์มินต์บาร์ค',
+          nameEn: 'Peppermint Dark Chocolate Bark',
+          country: 'สวิตเซอร์แลนด์',
+          flag: '🇨🇭',
+          region: 'europe',
+          category: 'mint-choco',
+          spice: 0,
+          sour: 0,
+          emoji: '🍫',
+          accentGradient: 'linear-gradient(135deg, #99F6E4 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ดาร์กช็อกโกแลตแผ่นบางกรอบผสมกลิ่นเปปเปอร์มินต์แท้ เคี้ยวกรุบกรอบ ไม่มีไส้ครีมหรือไวท์ครีม',
+          ingredientsHighlight: ['ดาร์กช็อกโกแลต 72%', 'น้ำมันเปปเปอร์มินต์', 'โกโก้นิบส์', 'เกล็ดมินต์กรอบ'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mint-choco-brownie',
+          nameTh: 'บราวนี่ดาร์กช็อกโกแลตมิ้นท์เนื้อหนึบ',
+          nameEn: 'Fudgy Mint-Choco Brownie Bites',
+          country: 'สหรัฐอเมริกา',
+          flag: '🇺🇸',
+          region: 'americas',
+          category: 'mint-choco',
+          spice: 0,
+          sour: 0,
+          emoji: '🟫',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #FEF08A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'บราวนี่ดาร์กช็อกโกแลตอบกรอบนอกหนึบในหอมกลิ่นมิ้นต์ ไม่โปะครีมชีสหรือบัตเตอร์ครีม อร่อยเข้มข้น!',
+          ingredientsHighlight: ['ดาร์กช็อกโกแลต', 'แป้งอัลมอนด์/สาลี', 'สารสกัดมินต์', 'ผงโกโก้'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mint-choco-frappe-light',
+          nameTh: 'ดาร์กช็อกโกแลตมิ้นท์ปั่น (สูตรไร้ครีม)',
+          nameEn: 'Iced Mint Dark Choco Granita',
+          country: 'ญี่ปุ่น',
+          flag: '🇯🇵',
+          region: 'asia',
+          category: 'mint-choco',
+          spice: 0,
+          sour: 0,
+          emoji: '🧋',
+          accentGradient: 'linear-gradient(135deg, #A7F3D0 0%, #CCFBF1 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ปั่นเกล็ดน้ำแข็งละเอียดกับช็อกโกแลตเข้มข้นและมินต์เย็นซ่า ไม่ใส่วิปครีมด้านบน สดชื่นเบาๆ',
+          ingredientsHighlight: ['ดาร์กช็อกโกแลตชิพ', 'ใบมินต์', 'น้ำแข็งเกล็ด', 'โกโก้'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mint-choco-cookies',
+          nameTh: 'คุกกี้ดาร์กช็อกโกแลตชิพมิ้นท์อบกรอบ',
+          nameEn: 'Crispy Mint Dark Choco Cookies',
+          country: 'สหราชอาณาจักร',
+          flag: '🇬🇧',
+          region: 'europe',
+          category: 'mint-choco',
+          spice: 0,
+          sour: 0,
+          emoji: '🍪',
+          accentGradient: 'linear-gradient(135deg, #CCFBF1 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'คุกกี้กรอบหอมโกโก้และมินต์ แทรกดาร์กช็อกโกแลตชิพ ไม่มีไส้ครีมหวานเลี่ยน กินคู่ชาหรือน้ำเปล่าก็ฟิน',
+          ingredientsHighlight: ['ดาร์กช็อกชิพ', 'เปปเปอร์มินต์', 'ผงโกโก้', 'น้ำตาลทรายแดง'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+
+        // --- BANANA & LIGHT BANOFFEE (6) ---
+        {
+          id: 'cream-free-banoffee',
+          nameTh: 'ดาร์กช็อกโกแลตบานอฟฟี่ทาร์ต (สูตรไร้ครีม)',
+          nameEn: 'Cream-Free Dark Choco Banoffee Tart',
+          country: 'สหราชอาณาจักร',
+          flag: '🇬🇧',
+          region: 'europe',
+          category: 'banana',
+          spice: 0,
+          sour: 0,
+          emoji: '🍌',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FDE68A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'บานอฟฟี่ฉบับพิเศษเพื่อคนไม่กินครีม! ใช้ฐานบิสกิตกรอบ + คาราเมลเคี่ยว + กล้วยหอมเต็มคำ + ดาร์กช็อกโกแลตกานาชน้ำแร่ ไม่มีวิปครีม 100%',
+          ingredientsHighlight: ['กล้วยหอมสุก', 'บิสกิตกรอบ', 'ซอสคาราเมล', 'ดาร์กช็อกโกแลต'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'caramel-banana-toast',
+          nameTh: 'โทสต์กล้วยหอมคาราเมลซินนามอน',
+          nameEn: 'Caramelized Banana Cinnamon Toast',
+          country: 'ฝรั่งเศส',
+          flag: '🇫🇷',
+          region: 'europe',
+          category: 'banana',
+          spice: 0,
+          sour: 0,
+          emoji: '🍞',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'ขนมปังปิ้งกรอบนอกนุ่มใน โปะกล้วยหอมเบิร์นคาราเมลหอมๆ โรยซินนามอน งดวิปครีมและครีมชีสทุกชนิด',
+          ingredientsHighlight: ['กล้วยหอม', 'ขนมปังโทสต์', 'คาราเมล', 'ซินนามอน'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'frozen-choco-banana',
+          nameTh: 'กล้วยหอมแช่แข็งเคลือบดาร์กช็อกโกแลต',
+          nameEn: 'Frozen Choco-Dipped Banana Bites',
+          country: 'สหรัฐอเมริกา',
+          flag: '🇺🇸',
+          region: 'americas',
+          category: 'banana',
+          spice: 0,
+          sour: 0,
+          emoji: '🍫',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #E7E5E4 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กล้วยหอมหวานธรรมชาติแช่แข็งจนเนื้อเนียนเหมือนไอศกรีม เคลือบดาร์กช็อกโกแลตกรอบๆ ไร้ครีม 100%',
+          ingredientsHighlight: ['กล้วยหอมแช่แข็ง', 'ดาร์กช็อกโกแลต', 'เกลือทะเลเล็กน้อย', 'โกโก้นิบส์'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'banana-turon',
+          nameTh: 'ปอเปี๊ยะกล้วยหอมทอดกรอบเคลือบคาราเมล',
+          nameEn: 'Crispy Banana Turon with Caramel',
+          country: 'ฟิลิปปินส์',
+          flag: '🇵🇭',
+          region: 'asia',
+          category: 'banana',
+          spice: 0,
+          sour: 0,
+          emoji: '🌯',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กล้วยหอมห่อแป้งบางทอดจนกรอบ เคลือบน้ำตาลคาราเมลกรุบกรอบ อร่อยหอมหวานแบบไม่ต้องพึ่งครีม',
+          ingredientsHighlight: ['กล้วยหอม', 'แป้งห่อกรอบ', 'น้ำตาลทรายแดง', 'งาขาว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'oat-banana-pancake',
+          nameTh: 'แพนเค้กกล้วยหอมข้าวโอ๊ตดาร์กช็อกฯ',
+          nameEn: 'Oat & Banana Dark Choco Pancake',
+          country: 'แคนาดา',
+          flag: '🇨🇦',
+          region: 'americas',
+          category: 'banana',
+          spice: 0,
+          sour: 0,
+          emoji: '🥞',
+          accentGradient: 'linear-gradient(135deg, #FEF9C3 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'แพนเค้กเนื้อนุ่มทำจากกล้วยหอมบดและข้าวโอ๊ต ราดเมเปิลไซรัปและดาร์กช็อกโกแลต ไม่มีวิปครีมหรือครีมชีส',
+          ingredientsHighlight: ['กล้วยหอมบด', 'ข้าวโอ๊ต', 'ดาร์กช็อกชิพ', 'เมเปิลไซรัป'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'thai-grilled-banana',
+          nameTh: 'กล้วยปิ้งราดซอสคาราเมลน้ำตาลโตนด',
+          nameEn: 'Thai Grilled Banana (No Coconut Cream)',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'banana',
+          spice: 0,
+          sour: 0,
+          emoji: '🍌',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FDE68A 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'กล้วยปิ้งหอมกลิ่นเตาถ่าน ราดซอสน้ำตาลโตนดเคี่ยวใส (ไม่ใส่กะทิข้นหรือครีม) หอมหวานกำลังดี',
+          ingredientsHighlight: ['กล้วยน้ำว้าปิ้ง', 'น้ำตาลโตนด', 'เกลือทะเล', 'ใบเตย'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+
+        // --- FRUITS (6) ---
+        {
+          id: 'thai-spicy-fruit-salad',
+          nameTh: 'ยำผลไม้รวมพริกเกลือสดชื่น',
+          nameEn: 'Thai Spicy & Tangy Fruit Salad',
+          country: 'ไทย',
+          flag: '🇹🇭',
+          region: 'asia',
+          category: 'fruit',
+          spice: 3,
+          sour: 5,
+          emoji: '🍓',
+          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'สตรอว์เบอร์รี่ มะม่วง ฝรั่ง และชมพู่ คลุกน้ำยำมะนาวพริกขี้หนู สดชื่น ตื่นตัว ไร้ครีมสลัด 100%',
+          ingredientsHighlight: ['สตรอว์เบอร์รี่', 'มะม่วงเปรี้ยว', 'พริกขี้หนู', 'น้ำมะนาว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'mango-chili-tajin',
+          nameTh: 'มะม่วงสุกโรยพริกป่นมะนาวตาฮิน',
+          nameEn: 'Mexican Mango Chili Tajín',
+          country: 'เม็กซิโก',
+          flag: '🇲🇽',
+          region: 'americas',
+          category: 'fruit',
+          spice: 3,
+          sour: 4,
+          emoji: '🥭',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #FED7AA 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'มะม่วงหวานฉ่ำบีบมะนาวสดและโรยผงพริกเกลือเม็กซิกัน (Tajín) หวานเปรี้ยวเผ็ดนิดๆ อร่อยติดใจมาก!',
+          ingredientsHighlight: ['มะม่วงสุก', 'ผงพริกตาฮิน', 'มะนาวสด', 'เกลือทะเล'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'yuzu-strawberry-granita',
+          nameTh: 'กรานิต้าสตรอว์เบอร์รี่ยูซุเกล็ดหิมะ',
+          nameEn: 'Yuzu Strawberry Granita',
+          country: 'ญี่ปุ่น',
+          flag: '🇯🇵',
+          region: 'asia',
+          category: 'fruit',
+          spice: 0,
+          sour: 4,
+          emoji: '🍧',
+          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #FEF9C3 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'เกล็ดน้ำแข็งผลไม้แท้รสสตรอว์เบอร์รี่และส้มยูซุเปรี้ยวหอม สดชื่นเย็นฉ่ำ ไม่มีนมข้นหรือวิปครีมเลย',
+          ingredientsHighlight: ['สตรอว์เบอร์รี่สด', 'น้ำส้มยูซุ', 'น้ำผึ้ง', 'ใบมินต์'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'berry-mint-bowl',
+          nameTh: 'ชามเบอร์รี่สดมิ้นท์น้ำผึ้งมะนาว',
+          nameEn: 'Fresh Berry Mint & Honey Lime Bowl',
+          country: 'สเปน',
+          flag: '🇪🇸',
+          region: 'europe',
+          category: 'fruit',
+          spice: 0,
+          sour: 4,
+          emoji: '🫐',
+          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #CCFBF1 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'รวมเบอร์รี่สดเย็นๆ คลุกน้ำมะนาว น้ำผึ้ง และใบมินต์ซอย ไม่ใส่โยเกิร์ตหรือครีม กินแล้วสดชื่นสุดๆ',
+          ingredientsHighlight: ['บลูเบอร์รี่', 'สตรอว์เบอร์รี่', 'ใบมินต์ซอย', 'น้ำมะนาว'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'watermelon-chili-lime',
+          nameTh: 'แตงโมเย็นโรยเกลือมะนาวพริกป่น',
+          nameEn: 'Chilled Watermelon Chili Lime',
+          country: 'บราซิล',
+          flag: '🇧🇷',
+          region: 'americas',
+          category: 'fruit',
+          spice: 2,
+          sour: 3,
+          emoji: '🍉',
+          accentGradient: 'linear-gradient(135deg, #FFE4E6 0%, #ECFCCB 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'แตงโมฉ่ำน้ำแช่เย็นจัด บีบมะนาวและแตะพริกเกลือเล็กน้อย หวานเย็นตัดเปรี้ยวเผ็ด สดชื่นทันใจ',
+          ingredientsHighlight: ['แตงโมแช่เย็น', 'มะนาว', 'พริกป่น', 'ใบสะระแหน่'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        },
+        {
+          id: 'pineapple-mint-carpaccio',
+          nameTh: 'สับปะรดฝานบางซอสมะนาวมิ้นท์พริกสด',
+          nameEn: 'Pineapple Mint & Chili Carpaccio',
+          country: 'คอสตาริกา',
+          flag: '🇨🇷',
+          region: 'americas',
+          category: 'fruit',
+          spice: 2,
+          sour: 5,
+          emoji: '🍍',
+          accentGradient: 'linear-gradient(135deg, #FEF08A 0%, #CCFBF1 100%)',
+          avoidBadge: '✅ ไร้ครีม • ไร้ชีส • ไร้มายองเนส',
+          reasonTh: 'สับปะรดหวานอมเปรี้ยวฝานบาง ราดน้ำมะนาว ใบมินต์สับ และพริกแดงซอยละเอียด เบาสบายท้อง',
+          ingredientsHighlight: ['สับปะรดหวานฉ่ำ', 'ใบมินต์', 'น้ำมะนาว', 'พริกซอย'],
+          hasCoriander: false,
+          hasNuts: false,
+          hasSeafood: false
+        }
+      ];
+
+      // State
+      const state = {
+        category: 'all',
+        region: 'all',
+        extraFilters: loadJSON(STORAGE_KEYS.filters, {
+          noCoriander: false,
+          noNuts: false,
+          noSeafood: false
+        }),
+        favorites: loadJSON(STORAGE_KEYS.favorites, []),
+        history: loadJSON(STORAGE_KEYS.history, []),
+        currentDish: null,
+        isSpinning: false,
+        modalTab: 'fav',
+        browseOpen: false
+      };
+
+      // DOM Refs
+      const els = {
+        categoryChips: document.getElementById('categoryChips'),
+        regionPills: document.getElementById('regionPills'),
+        poolCounter: document.getElementById('poolCounter'),
+        spinBtn: document.getElementById('spinBtn'),
+        stageCard: document.getElementById('stageCard'),
+        browseToggleBtn: document.getElementById('browseToggleBtn'),
+        browseTitleText: document.getElementById('browseTitleText'),
+        browseArrow: document.getElementById('browseArrow'),
+        browseGrid: document.getElementById('browseGrid'),
+        favCountBadge: document.getElementById('favCountBadge'),
+        histCountBadge: document.getElementById('histCountBadge'),
+        openFavBtn: document.getElementById('openFavBtn'),
+        openHistBtn: document.getElementById('openHistBtn'),
+        drawerModal: document.getElementById('drawerModal'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        tabFav: document.getElementById('tabFav'),
+        tabHist: document.getElementById('tabHist'),
+        modalBody: document.getElementById('modalBody'),
+        toast: document.getElementById('toast'),
+        petalCanvas: document.getElementById('petalCanvas')
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota errors gracefully
+        }
+      }
+
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function getFilteredDishes(ignoreCategory) {
+        return DISHES.filter(function (dish) {
+          if (state.extraFilters.noCoriander && dish.hasCoriander) return false;
+          if (state.extraFilters.noNuts && dish.hasNuts) return false;
+          if (state.extraFilters.noSeafood && dish.hasSeafood) return false;
+          if (state.region !== 'all' && dish.region !== state.region) return false;
+          if (!ignoreCategory && state.category !== 'all' && dish.category !== state.category) return false;
+          return true;
+        });
+      }
+
+      function renderOptionalFilters() {
+        document.querySelectorAll('.toggle-chip').forEach(function (btn) {
+          const key = btn.getAttribute('data-filter');
+          btn.classList.toggle('active', Boolean(state.extraFilters[key]));
+        });
+      }
+
+      function renderCategoryChips() {
+        const baseDishes = getFilteredDishes(true);
+        els.categoryChips.innerHTML = '';
+
+        CATEGORIES.forEach(function (cat) {
+          const count = cat.id === 'all'
+            ? baseDishes.length
+            : baseDishes.filter(function (d) { return d.category === cat.id; }).length;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-chip' + (state.category === cat.id ? ' active' : '');
+          btn.setAttribute('data-cat', cat.id);
+          btn.innerHTML = '<span>' + cat.label + '</span><span class="chip-count">' + count + '</span>';
+          btn.addEventListener('click', function () {
+            state.category = cat.id;
+            updatePoolUI();
+            ensureCurrentDishMatches();
+          });
+          els.categoryChips.appendChild(btn);
+        });
+      }
+
+      function renderRegionPills() {
+        els.regionPills.querySelectorAll('.region-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-region') === state.region);
+        });
+      }
+
+      function renderDots(level, filledClass) {
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+          html += '<span class="meter-dot ' + (i <= level ? filledClass : '') + '"></span>';
+        }
+        return html;
+      }
+
+      function isFavorite(dishId) {
+        return state.favorites.indexOf(dishId) !== -1;
+      }
+
+      function renderStageCard(dish, isWinnerAnimation) {
+        if (!dish) {
+          els.stageCard.innerHTML =
+            '<div class="empty-state">' +
+              '<div style="font-size:44px;">🌼</div>' +
+              '<h3>ไม่พบเมนูที่ตรงกับตัวกรองทั้งหมด</h3>' +
+              '<p>ลองปิดตัวกรองเสริมบางตัว หรือเปลี่ยนหมวดอาหาร/ภูมิภาคดูนะคะ</p>' +
+              '<button type="button" class="action-btn" id="resetFiltersBtn">🔄 รีเซ็ตตัวกรองทั้งหมด</button>' +
+            '</div>';
+          const resetBtn = document.getElementById('resetFiltersBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', resetAllFilters);
+          }
+          return;
+        }
+
+        const fav = isFavorite(dish.id);
+        const mapsQuery = encodeURIComponent(dish.nameTh + ' ' + dish.nameEn);
+        const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + mapsQuery;
+        const mintClass = dish.category === 'mint-choco' ? ' mint' : '';
+
+        els.stageCard.innerHTML =
+          '<div class="stage-banner" style="background:' + dish.accentGradient + ';">' +
+            '<div class="stage-top-badges">' +
+              '<span class="country-badge">' + dish.flag + ' ' + dish.country + ' • ' + (REGION_LABELS[dish.region] || '') + '</span>' +
+              '<span class="cat-tag-badge' + mintClass + '">' + (CATEGORY_LABELS[dish.category] || '') + '</span>' +
+            '</div>' +
+            '<div class="dish-emoji-wrap">' + dish.emoji + '</div>' +
+            '<h2 class="dish-name-th">' + dish.nameTh + '</h2>' +
+            '<div class="dish-name-en">' + dish.nameEn + '</div>' +
+            '<div class="avoid-verified-pill">' + dish.avoidBadge + '</div>' +
+          '</div>' +
+          '<div class="stage-body">' +
+            '<div class="meters-grid">' +
+              '<div class="meter-box">' +
+                '<div class="meter-label"><span>🌶️ ความเผ็ด</span><span>' + dish.spice + '/5</span></div>' +
+                '<div class="meter-dots">' + renderDots(dish.spice, 'filled-spice') + '</div>' +
+              '</div>' +
+              '<div class="meter-box">' +
+                '<div class="meter-label"><span>🍋 ความเปรี้ยว</span><span>' + dish.sour + '/5</span></div>' +
+                '<div class="meter-dots">' + renderDots(dish.sour, 'filled-sour') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="reason-box">💛 <strong>ทำไมเมนูนี้ถึงใช่:</strong> ' + dish.reasonTh + '</div>' +
+            '<div class="ingredients-row">' +
+              dish.ingredientsHighlight.map(function (item) {
+                return '<span class="ing-pill">✨ ' + item + '</span>';
+              }).join('') +
+            '</div>' +
+            '<div class="result-actions-grid">' +
+              '<button type="button" class="action-btn" id="spinAgainBtn">🎲 สุ่มใหม่อีกที</button>' +
+              '<button type="button" class="action-btn ' + (fav ? 'fav-active' : '') + '" id="toggleFavBtn">' +
+                (fav ? '💛 อยู่ในเมนูโปรดแล้ว' : '💛 เก็บเข้าเมนูโปรด') +
+              '</button>' +
+              '<a class="action-btn" href="' + mapsUrl + '" target="_blank" rel="noopener noreferrer">📍 หาร้านใกล้ฉัน</a>' +
+              '<button type="button" class="action-btn primary-share" id="shareResultBtn">💌 แชร์ผลสุ่ม</button>' +
+            '</div>' +
+          '</div>';
+
+        if (isWinnerAnimation) {
+          els.stageCard.classList.remove('winner-pop');
+          void els.stageCard.offsetWidth;
+          els.stageCard.classList.add('winner-pop');
+        }
+
+        const spinAgainBtn = document.getElementById('spinAgainBtn');
+        const toggleFavBtn = document.getElementById('toggleFavBtn');
+        const shareResultBtn = document.getElementById('shareResultBtn');
+
+        if (spinAgainBtn) {
+          spinAgainBtn.addEventListener('click', spinDish);
+        }
+        if (toggleFavBtn) {
+          toggleFavBtn.addEventListener('click', function () {
+            toggleFavorite(dish.id);
+          });
+        }
+        if (shareResultBtn) {
+          shareResultBtn.addEventListener('click', function () {
+            shareDish(dish);
+          });
+        }
+      }
+
+      function renderBrowseGrid() {
+        const pool = getFilteredDishes(false);
+        els.browseTitleText.textContent = '📋 ดูรายการอาหารทั้งหมดที่ผ่านเกณฑ์ (' + pool.length + ' เมนู)';
+        els.browseGrid.innerHTML = '';
+
+        if (!pool.length) {
+          els.browseGrid.innerHTML = '<div style="font-size:13px;color:var(--text-light);">ไม่มีเมนูที่ตรงกับเงื่อนไขปัจจุบัน</div>';
+          return;
+        }
+
+        pool.forEach(function (dish) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mini-dish-btn';
+          btn.innerHTML =
+            '<span class="mini-dish-emoji">' + dish.emoji + '</span>' +
+            '<span class="mini-dish-info">' +
+              '<div class="mini-dish-name">' + dish.nameTh + '</div>' +
+              '<div class="mini-dish-meta">' + dish.flag + ' ' + dish.country + ' • ' + (CATEGORY_LABELS[dish.category] || '') + '</div>' +
+            '</span>';
+          btn.addEventListener('click', function () {
+            state.currentDish = dish;
+            renderStageCard(dish, true);
+            els.stageCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          els.browseGrid.appendChild(btn);
+        });
+      }
+
+      function updatePoolUI() {
+        const pool = getFilteredDishes(false);
+        els.poolCounter.textContent = 'พร้อมสุ่ม ' + pool.length + ' เมนู';
+        els.spinBtn.disabled = pool.length === 0 || state.isSpinning;
+        renderCategoryChips();
+        renderRegionPills();
+        renderOptionalFilters();
+        renderBrowseGrid();
+      }
+
+      function ensureCurrentDishMatches() {
+        const pool = getFilteredDishes(false);
+        if (!pool.length) {
+          state.currentDish = null;
+          renderStageCard(null, false);
+          return;
+        }
+        const stillInPool = state.currentDish && pool.some(function (d) { return d.id === state.currentDish.id; });
+        if (!stillInPool) {
+          state.currentDish = pool[0];
+          renderStageCard(state.currentDish, false);
+        }
+      }
+
+      function resetAllFilters() {
+        state.category = 'all';
+        state.region = 'all';
+        state.extraFilters = { noCoriander: false, noNuts: false, noSeafood: false };
+        saveJSON(STORAGE_KEYS.filters, state.extraFilters);
+        updatePoolUI();
+        ensureCurrentDishMatches();
+        showToast('รีเซ็ตตัวกรองเรียบร้อยแล้ว 🌼');
+      }
+
+      function spinDish() {
+        if (state.isSpinning) return;
+        const pool = getFilteredDishes(false);
+        if (!pool.length) {
+          showToast('ไม่มีเมนูที่ตรงกับตัวกรอง ลองปรับตัวกรองดูนะคะ');
+          return;
+        }
+
+        state.isSpinning = true;
+        els.spinBtn.disabled = true;
+        els.stageCard.classList.add('spinning');
+
+        // Pick final winner (prefer different from current if pool > 1)
+        let candidates = pool;
+        if (pool.length > 1 && state.currentDish) {
+          candidates = pool.filter(function (d) { return d.id !== state.currentDish.id; });
+        }
+        const winner = candidates[Math.floor(Math.random() * candidates.length)];
+
+        const steps = pool.length === 1 ? 4 : 12;
+        let step = 0;
+
+        function nextTick() {
+          if (step < steps) {
+            const tempDish = pool[Math.floor(Math.random() * pool.length)];
+            renderStageCard(tempDish, false);
+            step += 1;
+            const delay = 55 + step * 16;
+            setTimeout(nextTick, delay);
+          } else {
+            state.isSpinning = false;
+            state.currentDish = winner;
+            els.stageCard.classList.remove('spinning');
+            els.spinBtn.disabled = false;
+            renderStageCard(winner, true);
+            recordHistory(winner.id);
+            launchFlowerPetals();
+          }
+        }
+
+        nextTick();
+      }
+
+      function toggleFavorite(dishId) {
+        const idx = state.favorites.indexOf(dishId);
+        if (idx === -1) {
+          state.favorites.unshift(dishId);
+          showToast('บันทึกเข้าเมนูโปรดแล้ว 💛');
+        } else {
+          state.favorites.splice(idx, 1);
+          showToast('นำออกจากเมนูโปรดแล้ว');
+        }
+        saveJSON(STORAGE_KEYS.favorites, state.favorites);
+        updateBadges();
+        if (state.currentDish && state.currentDish.id === dishId) {
+          renderStageCard(state.currentDish, false);
+        }
+        if (els.drawerModal.classList.contains('open')) {
+          renderModalBody();
+        }
+      }
+
+      function recordHistory(dishId) {
+        state.history = [dishId].concat(state.history.filter(function (id) { return id !== dishId; })).slice(0, 20);
+        saveJSON(STORAGE_KEYS.history, state.history);
+        updateBadges();
+      }
+
+      function updateBadges() {
+        els.favCountBadge.textContent = String(state.favorites.length);
+        els.histCountBadge.textContent = String(state.history.length);
+      }
+
+      function shareDish(dish) {
+        const text = 'วันนี้สุ่มได้: ' + dish.nameTh + ' ' + dish.flag + ' (ไร้ครีม/ชีส/มายองเนส 100%!) 🌼';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('คัดลอกผลสุ่มแล้ว ส่งให้เพื่อนได้เลย 💌');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('คัดลอกผลสุ่มแล้ว ส่งให้เพื่อนได้เลย 💌');
+        } catch (err) {
+          showToast(text);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function openModal(tab) {
+        state.modalTab = tab;
+        els.tabFav.classList.toggle('active', tab === 'fav');
+        els.tabHist.classList.toggle('active', tab === 'hist');
+        renderModalBody();
+        els.drawerModal.classList.add('open');
+      }
+
+      function closeModal() {
+        els.drawerModal.classList.remove('open');
+      }
+
+      function renderModalBody() {
+        const ids = state.modalTab === 'fav' ? state.favorites : state.history;
+        if (!ids.length) {
+          els.modalBody.innerHTML =
+            '<div style="text-align:center;padding:28px 12px;color:var(--text-light);">' +
+              '<div style="font-size:36px;margin-bottom:8px;">' + (state.modalTab === 'fav' ? '💛' : '🕘') + '</div>' +
+              '<div style="font-size:14px;">' + (state.modalTab === 'fav' ? 'ยังไม่มีเมนูโปรด ลองสุ่มแล้วกดเก็บไว้ดูนะคะ' : 'ยังไม่มีประวัติการสุ่ม กดปุ่มสุ่มเมนูเลย!') + '</div>' +
+            '</div>';
+          return;
+        }
+
+        els.modalBody.innerHTML = '';
+        ids.forEach(function (id) {
+          const dish = DISHES.find(function (d) { return d.id === id; });
+          if (!dish) return;
+          const row = document.createElement('div');
+          row.className = 'saved-item-row';
+
+          const main = document.createElement('div');
+          main.className = 'saved-item-main';
+          main.innerHTML =
+            '<span class="saved-item-emoji">' + dish.emoji + '</span>' +
+            '<div>' +
+              '<div class="saved-item-title">' + dish.nameTh + '</div>' +
+              '<div class="saved-item-sub">' + dish.flag + ' ' + dish.country + ' • ' + (CATEGORY_LABELS[dish.category] || '') + '</div>' +
+            '</div>';
+          main.addEventListener('click', function () {
+            state.currentDish = dish;
+            renderStageCard(dish, true);
+            closeModal();
+          });
+          row.appendChild(main);
+
+          if (state.modalTab === 'fav') {
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'remove-btn';
+            rm.textContent = 'ลบ';
+            rm.addEventListener('click', function () {
+              toggleFavorite(dish.id);
+            });
+            row.appendChild(rm);
+          }
+
+          els.modalBody.appendChild(row);
+        });
+      }
+
+      // Yellow & White Flower Petal Confetti System
+      let petalAnimId = null;
+      let petals = [];
+
+      function launchFlowerPetals() {
+        const canvas = els.petalCanvas;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ['#FACC15', '#FEF08A', '#FDE047', '#FFFFFF', '#FFFBEB'];
+        const originX = window.innerWidth / 2;
+        const originY = Math.min(window.innerHeight * 0.45, 360);
+
+        petals = [];
+        for (let i = 0; i < 46; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 7;
+          petals.push({
+            x: originX + (Math.random() - 0.5) * 60,
+            y: originY + (Math.random() - 0.5) * 30,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            size: 6 + Math.random() * 6,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.18,
+            color: colors[i % colors.length],
+            isFlower: i % 4 === 0,
+            alpha: 1
+          });
+        }
+
+        if (petalAnimId) cancelAnimationFrame(petalAnimId);
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          let alive = false;
+
+          petals.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.16; // gentle gravity
+            p.vx *= 0.985;
+            p.rotation += p.vRot;
+            p.alpha -= 0.011;
+
+            if (p.alpha <= 0) return;
+            alive = true;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+
+            if (p.isFlower) {
+              // Tiny 5-petal yellow/white blossom
+              for (let k = 0; k < 5; k++) {
+                ctx.rotate((Math.PI * 2) / 5);
+                ctx.beginPath();
+                ctx.ellipse(0, -p.size * 0.55, p.size * 0.34, p.size * 0.52, 0, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+              }
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.28, 0, Math.PI * 2);
+              ctx.fillStyle = '#EAB308';
+              ctx.fill();
+            } else {
+              // Single flower petal
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 0.52, p.size, 0, 0, Math.PI * 2);
+              ctx.fillStyle = p.color;
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(202, 138, 4, 0.22)';
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+
+            ctx.restore();
+          });
+
+          if (alive) {
+            petalAnimId = requestAnimationFrame(drawFrame);
+          } else {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            petalAnimId = null;
+          }
+        }
+
+        petalAnimId = requestAnimationFrame(drawFrame);
+      }
+
+      // Wire static event listeners
+      document.querySelectorAll('.toggle-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-filter');
+          state.extraFilters[key] = !state.extraFilters[key];
+          saveJSON(STORAGE_KEYS.filters, state.extraFilters);
+          updatePoolUI();
+          ensureCurrentDishMatches();
+        });
+      });
+
+      els.regionPills.querySelectorAll('.region-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.region = btn.getAttribute('data-region');
+          updatePoolUI();
+          ensureCurrentDishMatches();
+        });
+      });
+
+      els.spinBtn.addEventListener('click', spinDish);
+
+      els.browseToggleBtn.addEventListener('click', function () {
+        state.browseOpen = !state.browseOpen;
+        els.browseGrid.hidden = !state.browseOpen;
+        els.browseToggleBtn.setAttribute('aria-expanded', String(state.browseOpen));
+        els.browseArrow.textContent = state.browseOpen ? '▲' : '▼';
+      });
+
+      els.openFavBtn.addEventListener('click', function () { openModal('fav'); });
+      els.openHistBtn.addEventListener('click', function () { openModal('hist'); });
+      els.closeModalBtn.addEventListener('click', closeModal);
+      els.drawerModal.addEventListener('click', function (e) {
+        if (e.target === els.drawerModal) closeModal();
+      });
+      els.tabFav.addEventListener('click', function () { openModal('fav'); });
+      els.tabHist.addEventListener('click', function () { openModal('hist'); });
+
+      // Initial render
+      updateBadges();
+      updatePoolUI();
+      const initialPool = getFilteredDishes(false);
+      state.currentDish = initialPool.length ? initialPool[Math.floor(Math.random() * initialPool.length)] : null;
+      renderStageCard(state.currentDish, false);
+    })();
+  </script>
+</body>
+</html>
