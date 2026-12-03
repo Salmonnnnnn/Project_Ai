@@ -89,3 +89,9 @@
   - Moved `site/food-picker/index.html` to `site/i-dear-you/index.html` with `<link rel="canonical" href="https://salmonnnnnn.github.io/Project_Ai/i-dear-you/" />` and `<meta property="og:url" content="https://salmonnnnnn.github.io/Project_Ai/i-dear-you/" />`.
   - Replaced `site/food-picker/index.html` with an instant redirect (`<meta http-equiv="refresh" content="0; url=../i-dear-you/" />` + `window.location.replace("../i-dear-you/")`) for backward compatibility.
   - Verified `<script>` syntax via Node.js `new Function(...)` (0 errors) and `DISHES.length === 305`.
+- [x] Editorial Redesign of `site/i-dear-you/index.html` (`frontend/i-dear-you-worldclass-ui`):
+  - Replaced robotic/over-eager copy and No-Go Shield banner with natural, understated Thai editorial copy (`i dear you — วันนี้กินอะไรดี`, `วันนี้กินอะไรดี?`, `เลือกหมวดที่อยากทาน แล้วกดสุ่มเมนูได้เลย`, natural share copy `วันนี้สุ่มได้เมนู "${dish.nameTh}" — ไปกินกันมั้ย?`) and updated `canonical`/`og:url` to `https://salmonnnnnn.github.io/i-dear-you/`.
+  - Applied refined botanical editorial aesthetic (`#FAF8F4` paper background, `#FFFFFF` cards with `1px solid #ECE8DF` borders, `#1C1917` / `#78716C` typography, `#EAB308`/`#FEF9C3`/`#854D0E` marigold + `#4D7C0F`/`#F7FEE7` sage accents, subtle corner chamomile/daisy SVG motifs).
+  - Built sticky glass top bar with live search (`ค้นหาเมนู...`), `ตัวกรอง` preferences modal (optional coriander/nuts/seafood toggles, region filter, understated `"คัดเฉพาะเมนูที่ทานได้ไว้ให้แล้ว"` note), and `เมนูโปรด` drawer with history tab.
+  - Added dual-mode hero randomizer (`สุ่ม 1 เมนู` | `สุ่ม 3 ตัวเลือก`) with smooth roulette transition, petal burst canvas, minimal 5-bar spice/sour meters, and paginated menu directory (`สำรวจเมนูทั้งหมด`, 18 cards/page + `"ดูเพิ่มเติม"`).
+  - Verified `<script>` syntax via Node.js `new Function(...)` (0 errors) and `DISHES.length === 305` (305 unique IDs).
