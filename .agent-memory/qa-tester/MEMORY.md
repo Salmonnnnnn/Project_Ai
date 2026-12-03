@@ -1,7 +1,28 @@
 # 🧪 QA & Test Engineer Memory
 
 ## 🎯 Test Suite Status
-- **Last Verified**: 2026-12-03 20:34 +07 (`main`, branch `frontend/global-food-picker` @ `af59900`)
+- **Last Verified**: 2026-12-03 20:50 +07 (`main`, branch `frontend/food-picker-v2` @ `a6df0a7`)
+- **Quality Gate Outcome**: **100% GREEN — 70/70 PYTEST TESTS PASSED (11/11 `./run_tests.sh`), 0 SYNTAX ERRORS, FOOD PICKER V2 VERIFIED (VERDICT: PASS)**
+- **Changed Scope Verified (`git diff --name-status main...frontend/food-picker-v2`)**:
+  - Commit `a6df0a7`: `feat(food-picker): expand dish profile to 58 items and add 6-category browser`
+  - Files touched:
+    - `M site/food-picker/index.html`
+    - `M .agent-memory/frontend-ui/MEMORY.md`
+  - `site/index.html` and forbidden runtime files (`data/company_hq.db`, `obsidian_vault/`, `reports/`): **CONFIRMED UNTOUCHED IN BRANCH DIFF**
+- **Verified Requirements in `.worktrees/frontend-food-picker-v2/site/food-picker/index.html`**:
+  - **JavaScript Syntax Check**: 1 `<script>` block (73,049 chars) passed Node.js `new Function(...)` check with **0 errors** — **VERIFIED**
+  - **6 Categories & Category Browser**: `CATEGORIES` has 6 entries (`all`, `comfort`, `spicy-mala`, `crispy-dough`, `sweet-banana-mint`, `light-fruit`); `"ดูเมนูทั้งหมดแบ่งตามหมวดหมู่"` Category Browser (`#browseTitleText`, `section.browse-card`) present — **VERIFIED**
+  - **Dish Database (58 dishes)**:
+    - `comfort`: 15, `spicy-mala`: 15, `crispy-dough`: 8, `sweet-banana-mint`: 14, `light-fruit`: 6 (total = 58) — **VERIFIED**
+    - Requested favorites covered: ก๋วยเตี๋ยว, ราเมง, สเต๊กพริกไทยดำ, ข้าวมันไก่, สุกี้, ราดหน้า, ขนมจีบ-ซาลาเปา, ส้มตำ, หมาล่า, ของกรอบ, เมนูแป้ง, กล้วยทุกชนิด, มิ้นท์ช็อก, ขนมหวานจัด, กรีกโยเกิร์ต+กราโนล่า+กล้วย — **VERIFIED**
+    - Cream/Mayo/Cheese check: **0 dishes promote heavy cream, mayonnaise, or cheese** (all mentions are explicit negations/disclaimers such as `"ไร้ครีม • ไร้ชีส • ไร้มายองเนส"` or `takoyaki-spicy-no-mayo`) — **VERIFIED**
+- **Automated Test Results**:
+  - `./run_tests.sh` (`tests/test_committee.py`): **11/11 PASSED** (`0.56s`, Exit Code: 0)
+  - `venv/bin/pytest tests/ -v`: **70/70 PASSED** (`2.80s`, Exit Code: 0 — `test_committee`: 11, `test_free_llm_quota`: 5, `test_mt5_bridge`: 21, `test_social_hub`: 33)
+
+---
+
+### Previous Verification: 2026-12-03 20:34 +07 (`main`, branch `frontend/global-food-picker` @ `af59900`)
 - **Quality Gate Outcome**: **100% GREEN — 70/70 PYTEST TESTS PASSED (11/11 `./run_tests.sh`), 0 SYNTAX ERRORS, BLOOM & BITE GLOBAL FOOD PICKER VERIFIED (VERDICT: PASS)**
 - **Changed Scope Verified (`git diff --name-status main...frontend/global-food-picker`)**:
   - Commit `af59900`: `feat(frontend): add standalone Bloom & Bite global food picker web app`

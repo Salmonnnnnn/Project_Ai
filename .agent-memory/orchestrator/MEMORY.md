@@ -24,7 +24,7 @@
 - [x] Bloom & Bite — Global Food Randomizer for Picky Eaters (December 2026):
   - Standalone mobile-first web app deployed at `site/food-picker/index.html` (`https://salmonnnnnn.github.io/Project_Ai/food-picker/`).
   - Yellow & white flower botanical theme (chamomile, daisy, buttercup SVGs + petal burst confetti).
-  - Strict No-Go Shield excluding cream, mayonnaise, and cheese across all 37 curated global dishes (spicy-sour, mala, mint-choco, cream-free banana/banoffee, fresh fruits).
+  - Strict No-Go Shield excluding cream, mayonnaise, and cheese across all 58 curated global dishes organized into 6 categories (`comfort`, `spicy-mala`, `crispy-dough`, `sweet-banana-mint`, `light-fruit`) with an interactive Category Browser ("ดูเมนูทั้งหมดแบ่งตามหมวดหมู่").
   - Verified by `verification-runner`: 0 JS syntax errors, 70/70 pytest passing (11/11 `./run_tests.sh`).
 - [x] Pinterest SEO, Rich Pins Schema & In-App Profile Setup Guide Overhaul (November 2026):
   - Frontend UI Subagent (`frontend/pinterest-seo-and-profile-setup`):
