@@ -70,3 +70,7 @@
   - Reorganized Craving Filter Chips & Category Browser into 6 categories: `🌍 สุ่มทั้งหมด (All)`, `🍜 เส้น & จานโปรด` (15), `🌶️ เผ็ดเปรี้ยว & ส้มตำ & หมาล่า` (15), `🥨 ของกรอบ & เมนูแป้ง` (8), `🍌 กล้วย, มิ้นท์ช็อก & หวานฉ่ำ` (14), and `🥣 วันเบาๆ: กรีกโยเกิร์ต & ผลไม้` (6) — 58 dishes total, 100% free of heavy cream, mayonnaise, and cheese.
   - Added dedicated **"📂 ดูเมนูทั้งหมดแบ่งตามหมวดหมู่ (Browse by Category)"** section with category filter tabs, grouped headers (icon, Thai title, subtitle, item count), and clickable mini-cards with active-dish highlighting.
   - Verified `<script>` block passes Node.js `new Function(...)` syntax check with 0 errors.
+- [x] "i dear you" Rebrand & 132-Dish Expansion (`site/food-picker/index.html`, branch `frontend/i-dear-you-food-picker`):
+  - Replaced "Bloom & Bite" / "Global Picky-Eater Edition" branding across `<title>`, OpenGraph/Twitter meta tags, top bar `.brand-pill`, hero eyebrow pill (`🌼 i dear you • curated for you 💛🤍`), hero `<h1>` (`i dear you 🌼 วันนี้กินอะไรดีน้า?` with `Playfair Display` italic styling), hero subtitle, and Thai share message (`🌼 i dear you สุ่มเมนูนี้ให้เธอ: ...`).
+  - Expanded `DISHES` from 58 to **132 unique dishes** (0 duplicate IDs), 100% free of heavy cream, mayonnaise, and cheese: `comfort` (34), `spicy-mala` (32), `crispy-dough` (22), `sweet-banana-mint` (28), `light-fruit` (16).
+  - Verified `<script>` syntax via Node.js `new Function(...)` with 0 errors.
