@@ -79,3 +79,9 @@
   - Audited all 132 existing dishes and cleaned 3 dishes (`kuay-tiew-lod-song-krueng`, `banh-trang-nuong-no-cheese`, `french-fries-prik-kluea`) so zero dishes promote sausage/Chinese sausage (`ไส้กรอก`/`กุนเชียง`) or ketchup (`ซอสมะเขือเทศ`).
   - Expanded `DISHES` from 132 to **240 unique dishes** (0 duplicate IDs): `comfort` (59), `spicy-mala` (60), `crispy-dough` (38), `sweet-banana-mint` (53), `light-fruit` (30).
   - Verified `<script>` syntax via Node.js `new Function(...)` with 0 errors.
+- [x] Dietary Rules v4 & 305-Dish Expansion (`site/food-picker/index.html`, branch `frontend/food-picker-v4-cream-nogo-fat`):
+  - Updated dietary rules: desserts (`sweet-banana-mint` / sweet treats) now allow and celebrate cream & whipped cream (`🍦 ของหวานกินครีม/วิปครีมได้!`), while savory dishes remain cream-free (`🚫 ไม่มีครีมคาว`).
+  - Added pork fat exclusion (`🚫 ไม่กินมันหมู (หมูกรอบกินได้!)`) while keeping and celebrating crispy pork (`หมูกรอบ`). Replaced/cleaned all fatty pork dishes (`ขาหมูคากิ`, `หมูสามชั้น`, `คอหมูย่าง/ทอด`, `แคบหมู`, `เบคอน`) with lean pork (`หมูสันในไร้มัน`), beef, chicken, seafood, or `หมูกรอบ`.
+  - Updated `.shield-core-row` (with `.core-love-pill`), `.hero-desc`, `og:description`, `twitter:description`, `CATEGORIES`, `avoidBadge`, and `shareDish()`.
+  - Expanded `DISHES` from 240 to **305 unique dishes** (0 duplicate IDs): `comfort` (71), `spicy-mala` (72), `crispy-dough` (50), `sweet-banana-mint` (73), `light-fruit` (39).
+  - Verified `<script>` syntax via Node.js `new Function(...)` with 0 errors.
