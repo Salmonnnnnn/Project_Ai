@@ -1,8 +1,8 @@
 # 🧪 QA & Test Engineer Memory
 
 ## 🎯 Test Suite Status
-- **Last Verified**: 2026-12-25 18:52 +07 (`orchestrator/for-norn-chom` @ `001a98b`)
-- **Quality Gate Outcome**: **100% GREEN — `tsc -b && vite build` 0 ERRORS, 15/15 HEADLESS CHROME E2E & MOBILE CHECKS PASSED, 70/70 PYTEST TESTS PASSED (11/11 `./run_tests.sh`) (VERDICT: PASS)**
+- **Last Verified**: 2026-12-25 20:50 +07 (`orchestrator/for-norn-chom` @ `74ffe50`)
+- **Quality Gate Outcome**: **100% GREEN — `tsc -b && vite build` 0 ERRORS, `Nong Chompoo` / `น้องชม` & EXPANDED LETTER VERIFIED IN HEADLESS CHROME (`390x844`), 70/70 PYTEST TESTS PASSED (11/11 `./run_tests.sh`) (VERDICT: PASS)**
 - **Changed Scope Verified (`git diff --stat main..orchestrator/for-norn-chom`)**:
   - Commit `001a98b`: `feat(for-norn-chom): complete premium interactive birthday experience` (39 files added inside `for-norn-chom/`, 6,076 insertions, 0 existing repo files touched; `node_modules/` and `dist/` gitignored).
 - **Verified Requirements in `for-norn-chom/`**:

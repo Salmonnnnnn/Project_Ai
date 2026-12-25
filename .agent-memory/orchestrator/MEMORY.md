@@ -21,7 +21,7 @@
 4. **Memory Synchronization**: Update corresponding `MEMORY.md` in `.agent-memory/` upon task completion.
 
 ## 📌 Active Initiatives & Roadmap
-- [x] For Norn Chom — Premium Interactive Birthday Website (`for-norn-chom/`, December 2026):
+- [x] For Nong Chompoo — Premium Interactive Birthday Website (`for-norn-chom/`, deployed to `https://salmonnnnnn.github.io/Project_Ai/for-nong-chompoo/`, December 2026):
   - Standalone Pink Luxury Editorial React + Vite + TypeScript + Tailwind CSS v4 + Motion + Web Audio interactive birthday website for Chompoo (`26 December 2026`, `Asia/Bangkok`) in `for-norn-chom/` (ready for Vercel deployment via `vercel.json`).
   - Complete 6-scene experience (`WelcomeSection` + `Asia/Bangkok` `Countdown`, `BirthdayHero`, `BirthdayCake`, `GiftBox`, `EnvelopeLetter`, `FinalSurprise` with full Replay reset) + procedural Web Audio sweet piano synthesizer & persistent `MusicPlayer`.
   - Verified by `verification-runner`: `npm run build` 0 errors, 15/15 headless Chrome E2E & mobile responsive (`375x812`, `390x844`, `1440x900`) checks passed with 0 console errors and 0 overflow, 70/70 pytest passing (11/11 `./run_tests.sh`).
