@@ -2,14 +2,19 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { MusicContext, type MusicApi, type MusicSource, type MusicStatus } from '../hooks/useMusic'
 import { PianoSynth, getAudioContextCtor } from '../lib/pianoSynth'
 
-const MUSIC_FILE = `${import.meta.env.BASE_URL}music/piano.mp3`
+const MUSIC_MANIFEST = `${import.meta.env.BASE_URL}music/manifest.json`
 const DEFAULT_VOLUME = 0.6
 
 type FileState = 'checking' | 'yes' | 'no'
 
+interface MusicManifest {
+  file?: string | null
+}
+
 /**
  * Owns all audio. Lives at the app root, so it never unmounts while scrolling.
- * - If /music/piano.mp3 exists (real audio content-type) → HTMLAudioElement loop.
+ * - Reads music/manifest.json (always 200 on static hosts — zero 404s).
+ * - If manifest.file points to a valid audio file → HTMLAudioElement loop.
  * - Otherwise → original Web Audio piano synth (see lib/pianoSynth.ts).
  * No sound is ever produced before `start()` is called from the ENTER click.
  */
@@ -39,15 +44,42 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     setSource(s)
   }, [])
 
-  // Detect an optional real music file (Vite/Vercel SPA fallbacks return HTML, so check content-type).
+  // Detect an optional real music file via manifest.json (avoids 404s on GitHub Pages & Vercel).
   useEffect(() => {
     const controller = new AbortController()
-    fetch(MUSIC_FILE, { method: 'HEAD', signal: controller.signal, cache: 'no-store' })
-      .then((res) => {
+
+    const detectMusicFile = async () => {
+      try {
+        const manifestRes = await fetch(MUSIC_MANIFEST, {
+          method: 'GET',
+          signal: controller.signal,
+          cache: 'no-store',
+        })
+        if (!manifestRes.ok || controller.signal.aborted) {
+          fileRef.current = 'no'
+          return
+        }
+
+        const data = (await manifestRes.json()) as MusicManifest | null
         if (controller.signal.aborted) return
-        const type = res.headers.get('content-type') ?? ''
-        if (res.ok && /audio|mpeg|octet-stream/i.test(type) && !/html/i.test(type)) {
-          const el = new Audio(MUSIC_FILE)
+
+        const configuredFile = typeof data?.file === 'string' ? data.file.trim() : ''
+        if (configuredFile.length === 0) {
+          fileRef.current = 'no'
+          return
+        }
+
+        const resolvedUrl = `${import.meta.env.BASE_URL}music/${configuredFile.replace(/^\/+/, '')}`
+        const headRes = await fetch(resolvedUrl, {
+          method: 'HEAD',
+          signal: controller.signal,
+          cache: 'no-store',
+        })
+        if (controller.signal.aborted) return
+
+        const type = headRes.headers.get('content-type') ?? ''
+        if (headRes.ok && /audio|mpeg|octet-stream/i.test(type) && !/html/i.test(type)) {
+          const el = new Audio(resolvedUrl)
           el.loop = true
           el.preload = 'auto'
           el.volume = volumeRef.current
@@ -62,15 +94,17 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         } else {
           fileRef.current = 'no'
         }
-      })
-      .catch(() => {
+      } catch {
         if (controller.signal.aborted) return
         fileRef.current = 'no'
-      })
-      .finally(() => {
-        if (controller.signal.aborted) return
-        if (fileRef.current === 'no' && !getAudioContextCtor()) setStatus('unavailable')
-      })
+      } finally {
+        if (!controller.signal.aborted && fileRef.current === 'no' && !getAudioContextCtor()) {
+          setStatus('unavailable')
+        }
+      }
+    }
+
+    void detectMusicFile()
 
     return () => {
       controller.abort()

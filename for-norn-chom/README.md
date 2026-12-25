@@ -38,7 +38,7 @@
   - Handwritten Letter Script: `Charm`
 - **Audio Engine**:
   - **Built-in Web Audio Piano Synth (`src/lib/pianoSynth.ts`)**: บรรเลงเพลงเปียโนต้นฉบับ *"Little World"* (F major, 72 BPM, 16-bar loop พร้อม soft dynamics & convolution reverb) ทันทีโดยไม่ต้องมีไฟล์เสียงภายนอก และปลดล็อกเสียงบน iOS Safari ภายใน user click gesture
-  - **Optional MP3 Override**: รองรับการวางไฟล์ `public/music/piano.mp3` เพื่อใช้เพลงที่ต้องการแทนอัตโนมัติ
+  - **Optional MP3 Override**: รองรับการวางไฟล์ `public/music/piano.mp3` แล้วตั้งค่า `"file": "piano.mp3"` ใน `public/music/manifest.json` เพื่อใช้เพลงที่ต้องการแทนอัตโนมัติ (โดยไม่เกิด Network 404 บน GitHub Pages หรือ Vercel เมื่อไม่ได้ใส่ไฟล์ MP3)
 - **Icons & Artwork**: Custom bespoke SVG illustrations (`Rose`, `Ribbon`, `Pearl`, `Cake`, `GiftBox`, `Envelope`, `WaxSeal`) + `lucide-react`
 
 ---
@@ -57,6 +57,7 @@ for-norn-chom/
 ├── public/
 │   ├── favicon.svg                 # Custom pastel-pink heart & pearl emblem
 │   └── music/
+│       ├── manifest.json           # Zero-404 optional audio manifest ("file": null by default)
 │       └── README.md               # Instructions for optional piano.mp3 drop-in track
 └── src/
     ├── main.tsx                    # Self-hosted @fontsource imports + React root mount
@@ -123,8 +124,8 @@ npm run preview
 
 - **ไม่ต้องใช้ไฟล์ `.env` หรือ API Keys ใดๆ (Zero Secrets Required)** — เว็บไซต์นี้ทำงานแบบ Static Client-Side 100% ปลอดภัยและพร้อม Deploy ทันทีโดยไม่ต้องตั้งค่า Environment Variables
 - **การเปลี่ยนเพลงพื้นหลังเป็นไฟล์ MP3 ของตัวเอง (Optional Drop-in Audio)**:
-  - ค่าเริ่มต้นจะบรรเลงเพลงเปียโนต้นฉบับผ่าน Web Audio API โดยอัตโนมัติ
-  - หากต้องการใช้ไฟล์เพลง MP3 ของตนเอง เพียงนำไฟล์ชื่อ `piano.mp3` ไปวางไว้ที่ `public/music/piano.mp3` ระบบจะตรวจจับ `Content-Type` และสลับไปเล่นไฟล์ `piano.mp3` แบบวนลูปให้อัตโนมัติ
+  - ค่าเริ่มต้น (`"file": null` ใน `public/music/manifest.json`) จะบรรเลงเพลงเปียโนต้นฉบับผ่าน Web Audio API โดยอัตโนมัติแบบ Zero-404 บนทุก Static Host
+  - หากต้องการใช้ไฟล์เพลง MP3 ของตนเอง เพียงนำไฟล์ชื่อ `piano.mp3` ไปวางไว้ที่ `public/music/piano.mp3` และแก้ไข `public/music/manifest.json` เป็น `{ "file": "piano.mp3" }` ระบบจะตรวจสอบไฟล์เสียงและสลับไปเล่นไฟล์ `piano.mp3` แบบวนลูปให้อัตโนมัติ
 - **การจำลองเวลาเพื่อทดสอบสถานะก่อนถึงวันเกิด / วันเกิดจริง / หลังวันเกิด (`Asia/Bangkok`)**:
   - สามารถใส่ Query Parameter `?now=` (รูปแบบ ISO-8601 พร้อม Timezone `+07:00`) ต่อท้าย URL เพื่อทดสอบสถานะของ `Countdown` ได้ทุกช่วงเวลา:
     - **ก่อนวันเกิด (Countdown กำลังนับถอยหลัง)**:
