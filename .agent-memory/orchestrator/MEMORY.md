@@ -21,6 +21,10 @@
 4. **Memory Synchronization**: Update corresponding `MEMORY.md` in `.agent-memory/` upon task completion.
 
 ## 📌 Active Initiatives & Roadmap
+- [x] For Norn Chom — Premium Interactive Birthday Website (`for-norn-chom/`, December 2026):
+  - Standalone Pink Luxury Editorial React + Vite + TypeScript + Tailwind CSS v4 + Motion + Web Audio interactive birthday website for Chompoo (`26 December 2026`, `Asia/Bangkok`) in `for-norn-chom/` (ready for Vercel deployment via `vercel.json`).
+  - Complete 6-scene experience (`WelcomeSection` + `Asia/Bangkok` `Countdown`, `BirthdayHero`, `BirthdayCake`, `GiftBox`, `EnvelopeLetter`, `FinalSurprise` with full Replay reset) + procedural Web Audio sweet piano synthesizer & persistent `MusicPlayer`.
+  - Verified by `verification-runner`: `npm run build` 0 errors, 15/15 headless Chrome E2E & mobile responsive (`375x812`, `390x844`, `1440x900`) checks passed with 0 console errors and 0 overflow, 70/70 pytest passing (11/11 `./run_tests.sh`).
 - [x] i dear you — Personalized Global Food Randomizer (December 2026):
   - Standalone mobile-first editorial botanical web app deployed at `site/i-dear-you/index.html` (`https://salmonnnnnn.github.io/i-dear-you/` and `https://salmonnnnnn.github.io/Project_Ai/i-dear-you/`) with instant redirect from `site/food-picker/index.html`.
   - World-class editorial UI (`#FAF8F4` alabaster, `#FFFFFF` cards, marigold & botanical sage accents, sticky glass top bar, dual-mode `สุ่ม 1 เมนู` | `สุ่ม 3 ตัวเลือก` randomizer, search bar, `ตัวกรอง` preferences modal, `เมนูโปรด` drawer, paginated directory).
