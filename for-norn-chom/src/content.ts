@@ -27,7 +27,7 @@ export const content = {
     before: 'Until your birthday',
     units: { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' },
     todayTitle: 'Today is your day',
-    todaySub: 'วันนี้เป็นวันของน้อนชมนะ',
+    todaySub: 'วันนี้เป็นวันของน้องชมนะ',
     afterTitle: 'Birthday celebrated',
     afterSub: `· ${BIRTHDAY.shortDate}`,
     bangkokPrefix: 'Bangkok',
@@ -36,8 +36,8 @@ export const content = {
   hero: {
     label: 'N° 02 — The Celebration',
     title: 'Happy Birthday',
-    subtitle: 'To the sweetest girl, Norn Chom.',
-    thaiTitle: 'สุขสันต์วันเกิดนะน้อนชม',
+    subtitle: 'To the sweetest girl, Nong Chompoo.',
+    thaiTitle: 'สุขสันต์วันเกิดนะน้องชม',
     thaiBody: 'วันนี้เป็นวันของคนเก่งและคนน่ารักที่สุดอีกหนึ่งคนแล้วนะ',
     button: "Let's Celebrate",
   },
@@ -68,29 +68,31 @@ export const content = {
   letter: {
     label: 'N° 05 — A Letter For You',
     title: 'A letter, sealed with care',
-    to: 'To: My Norn Chom',
+    to: 'To: My Nong Chompoo',
     note: "Open when you're ready.",
     open: 'Open the Letter',
     reread: 'Read it again',
     close: 'Close letter',
     /** Keep the blank lines — each paragraph is separated by an empty line. */
-    body: `ถึงน้อนชมมม
+    body: `ถึงน้องชมมม
 
 สุขสันต์วันเกิดนะคับบบ 🎂
 
-โตขึ้นอีกปีแล้วนะะ ปีนี้ก็ขอให้เป็นปีที่ใจดีกับน้อนชมมากๆ เลย ขอให้มีแต่เรื่องดีๆ เข้ามาในชีวิต ไม่ว่าจะตั้งใจทำอะไรไว้ก็ขอให้สมหวังทุกอย่างเลยนะ
+โตขึ้นอีกปีแล้วนะะ ตอนนี้เรียกน้องชมพู่ไม่ได้แล้วด้วย เพราะอายุเท่ากันแล้วเนี่ย ปีนี้ก็ขอให้เป็นปีที่ใจดีกับน้องชมมากๆ เลย ขอให้มีแต่เรื่องดีๆ เข้ามาในชีวิต ไม่ว่าจะตั้งใจทำอะไรไว้ก็ขอให้สมหวังทุกอย่างเลยนะ
 
 ขอให้ได้กินของอร่อยๆ บ่อยๆ ได้ไปเที่ยวในที่ที่อยากไป เจอแต่ผู้คนที่น่ารัก และมีรอยยิ้มในทุกๆ วันเลยนะ
 
-แล้วก็ขอให้ปีนี้ไม่ค่อยมีเรื่องให้ปวดหัวนะ แต่ถ้าอยากปวดหัวก็ปวดหัวกับคนที่ชอบแกล้งน้อนชมคนนี้ก็พอ 55555
+แล้วก็ขอให้ปีนี้ไม่ค่อยมีเรื่องให้ปวดหัวนะ แต่ถ้าอยากปวดหัวก็ปวดหัวกับคนที่ชอบแกล้งน้องชมคนนี้ก็พอ 55555
 
-อย่าลืมดูแลตัวเองดีๆ ด้วยนะ พักผ่อนเยอะๆ อย่าดื้อเกินไป แล้วก็อย่าลืมยิ้มเยอะๆ เพราะเวลาน้อนชมยิ้มมันน่ารักมากจริงๆ
+อย่าลืมดูแลตัวเองดีๆ ด้วยนะ พักผ่อนเยอะๆ อย่าดื้อเกินไป แล้วก็อย่าลืมยิ้มเยอะๆ เพราะเวลาน้องชมยิ้มมันน่ารักมากจริงๆ
+
+จริงๆ เว็บนี้ตั้งใจทำให้มากๆ เลยนะ อยากทำให้ดีกว่านี้ด้วยซ้ำ แต่ไม่ค่อยมีรูปกับยังไม่รู้จักน้องชมดีพอเลย หวังว่าจะชอบของขวัญชิ้นเล็กๆ ชิ้นนี้นะคับ
 
 สุดท้ายนี้ ขอให้วันเกิดปีนี้เป็นอีกหนึ่งวันที่น่าจดจำ ขอให้ได้พบเจอแต่ความสุข และขอให้ทุกวันหลังจากนี้มีแต่เรื่องที่ทำให้หัวใจพองโตนะ
 
 ขอบคุณที่เข้ามาเป็นความน่ารักของปีนี้นะคับ
 
-Happy Birthday, Norn Chom. 🤍
+Happy Birthday, Nong Chompoo. 🤍
 
 With love,
 Someone who thinks you're special.`,

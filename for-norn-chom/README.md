@@ -1,13 +1,13 @@
-# For Norn Chom — 26 December 2026
+# For Nong Chompoo — 26 December 2026
 
 > *"A little world made just for you."*
-> เว็บไซต์เซอร์ไพรส์วันเกิดแบบ Interactive Editorial สำหรับ **น้อนชม (Chompoo / Norn Chom)** — `26 December 2026` (`Asia/Bangkok`, UTC+7)
+> เว็บไซต์เซอร์ไพรส์วันเกิดแบบ Interactive Editorial สำหรับ **น้องชม (Chompoo / Nong Chompoo)** — `26 December 2026` (`Asia/Bangkok`, UTC+7)
 
 ---
 
 ## Overview · ภาพรวมโปรเจกต์
 
-**For Norn Chom** คือเว็บไซต์อวยพรวันเกิดสไตล์ **Pink Luxury Editorial** (โทนสี `#F7DDE5`, `#FCEEF0`, `#FFF9F4`, `#FFFFFF`, `#D7A9B5`, `#9B6578`) ที่ออกแบบให้เหมือนเปิดกล่องของขวัญและการ์ดระดับไฮเอนด์บนเว็บ ผ่านประสบการณ์ต่อเนื่อง 6 บท (Single-Page Editorial Journey):
+**For Nong Chompoo** คือเว็บไซต์อวยพรวันเกิดสไตล์ **Pink Luxury Editorial** (โทนสี `#F7DDE5`, `#FCEEF0`, `#FFF9F4`, `#FFFFFF`, `#D7A9B5`, `#9B6578`) ที่ออกแบบให้เหมือนเปิดกล่องของขวัญและการ์ดระดับไฮเอนด์บนเว็บ ผ่านประสบการณ์ต่อเนื่อง 6 บท (Single-Page Editorial Journey):
 
 1. **N° 01 — Welcome Gate (`WelcomeSection` + `Countdown`)**
    หน้าต้อนรับแบบเต็มจอพร้อมดอกกุหลาบสีขาว/ชมพู ริบบิ้นผ้าซาติน สายไข่มุก และนาฬิกานับถอยหลังแบบเรียลไทม์สู่วันที่ `26 ธันวาคม 2026 00:00` ตามเวลา `Asia/Bangkok`
@@ -130,7 +130,7 @@ npm run preview
   - สามารถใส่ Query Parameter `?now=` (รูปแบบ ISO-8601 พร้อม Timezone `+07:00`) ต่อท้าย URL เพื่อทดสอบสถานะของ `Countdown` ได้ทุกช่วงเวลา:
     - **ก่อนวันเกิด (Countdown กำลังนับถอยหลัง)**:
       `http://localhost:5173/?now=2026-12-25T23:58:30%2B07:00`
-    - **ตรงกับวันเกิด (`26 December 2026` — "Today is your day / วันนี้เป็นวันของน้อนชมนะ")**:
+    - **ตรงกับวันเกิด (`26 December 2026` — "Today is your day / วันนี้เป็นวันของน้องชมนะ")**:
       `http://localhost:5173/?now=2026-12-26T09:00:00%2B07:00`
     - **หลังผ่านวันเกิดไปแล้ว ("Birthday celebrated · 26.12.2026")**:
       `http://localhost:5173/?now=2026-12-27T12:00:00%2B07:00`
@@ -151,7 +151,7 @@ npm run preview
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
    - **Environment Variables**: *ไม่ต้องระบุ*
-4. กด **Deploy** — รอประมาณ 30–60 วินาทีจะได้ลิงก์ HTTPS พร้อมส่งเป็นของขวัญวันเกิดให้น้อนชมได้ทันที
+4. กด **Deploy** — รอประมาณ 30–60 วินาทีจะได้ลิงก์ HTTPS พร้อมส่งเป็นของขวัญวันเกิดให้น้องชมได้ทันที
 
 ### วิธีที่ 2: Deploy ผ่าน Vercel CLI จากเครื่องโดยตรง
 
